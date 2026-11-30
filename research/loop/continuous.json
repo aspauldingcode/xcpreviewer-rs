@@ -19618,7 +19618,7 @@
     }
   },
   "libre_canvas_27_checkpoint": {
-    "updated_at": "2026-11-23T23:07:02.677274+00:00",
+    "updated_at": "2026-11-30T14:57:53.501548+00:00",
     "evidence": "research/evidence/libre-canvas-27-2026-11-14",
     "deployment_target": "arm64-apple-macos27.0",
     "sdk_version": "27.2",
@@ -19656,6 +19656,8 @@
     "revalidation_checks": "17 canvas unit/owned-I/O tests, 6 watcher tests, JavaScript syntax and clean diff pass; historical native browser tests not rerun.",
     "restart_evidence": "research/evidence/libre-canvas-restart-2026-11-23",
     "startup_cleanup": "Owned-group decoder deadline helper: success/failure/descendant-pipe timeout controls pass. Real earlier Cargo lock timeout retained; no user build termination.",
-    "detached_restart_evidence": "research/evidence/libre-canvas-restart-2026-11-23/detached-restart.json"
+    "detached_restart_evidence": "research/evidence/libre-canvas-restart-2026-11-23/detached-restart.json",
+    "clock_import_fix": "Production browser clock allowlist fixed;4 synthetic boundary tests and actual Chromium native-counter/PNG checks pass.",
+    "clock_import_evidence": "research/evidence/libre-canvas-clock-import"
   }
 }

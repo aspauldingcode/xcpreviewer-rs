@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-11-30T14:57:53.501548+00:00",
+  "failure": "Unsupported preview engine import: clock_time_get",
+  "cause": "rebuilt stable Rust WASI decoder added clock_time_get; browser host allowlist lacked it",
+  "host_tests": "4 synthetic clock/import boundary tests pass",
+  "browser": "actual Chromium159; production worker and rebuilt decoder; no intercepted imports",
+  "canvas_extent": [
+    1200,
+    800
+  ],
+  "diagnostic": "",
+  "before_and_restored_glyph_sha256": "14270b4850220e30815a0ddc6e67da432db186261f92d52e5051abd5db159c61",
+  "plus_glyph_sha256": "4511df33362e07f8eeac5a5b5ca87590eef1c95e44b52a476b3216949319b7b4",
+  "plus_changes_and_minus_restores": true,
+  "png_button_download": "counter-one@2x.png",
+  "clock_function_call_count": "not instrumented; invocation semantics tested separately by synthetic host tests",
+  "retained_tooling_failures": [
+    "Google Chrome unavailable; installed isolated Playwright Chromium",
+    "install-browser rejected session option; retried without session option"
+  ],
+  "native_ios_or_private_protocol_parity": false
+}

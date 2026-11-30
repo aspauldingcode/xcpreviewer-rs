@@ -1,4 +1,4 @@
-// Bounded stdin/stdout-only WASI host for the owned canvas-frame executable.
+// Bounded stdin/stdout and clock WASI host for the owned canvas-frame executable.
 // No filesystem, sockets, environment variables, or arbitrary import stubs.
 self.onmessage=async({data})=>{try{
  const input=new Uint8Array(data.input);if(input.length>64*1024*1024)throw Error('Preview file exceeds 64 MiB');
@@ -7,6 +7,12 @@ self.onmessage=async({data})=>{try{
  const view=()=>new DataView(memory.buffer);
  class Exit extends Error{constructor(code){super('Preview exit '+code);this.code=code}}
  const wasi={
+  clock_time_get:(clock,precision,result)=>{
+   if(clock!==0&&clock!==1)return 28; // Unsupported clock ID: EINVAL.
+   range(result,8);
+   const milliseconds=clock===0?Date.now():performance.now();
+   view().setBigUint64(result,BigInt(Math.floor(milliseconds*1000000)),true);return 0;
+  },
   environ_sizes_get:(count,size)=>{view().setUint32(count,0,true);view().setUint32(size,0,true);return 0},environ_get:()=>0,
   fd_read:(fd,iov,count,result)=>{if(fd!==0)return 8;count>>>=0;if(count>1024)return 28;let n=0;for(let i=0;i<count;i++){const p=view().getUint32(iov+i*8,true),size=view().getUint32(iov+i*8+4,true),buffer=range(p,size),amount=Math.min(size,input.length-position);buffer.set(input.subarray(position,position+amount));position+=amount;n+=amount;}view().setUint32(result,n,true);return 0},
   fd_write:(fd,iov,count,result)=>{if(fd!==1&&fd!==2)return 8;count>>>=0;if(count>1024)return 28;let n=0;for(let i=0;i<count;i++){const p=view().getUint32(iov+i*8,true),size=view().getUint32(iov+i*8+4,true),bytes=range(p,size);if(fd===1){total+=size;if(total>70*1024*1024)throw Error('Preview output exceeds limit');chunks.push(bytes.slice())}else{diagnostic+=size;if(diagnostic>65536)throw Error('Preview diagnostic exceeds limit');errors.push(bytes.slice())}n+=size;}view().setUint32(result,n,true);return 0},
