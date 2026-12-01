@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-01T18:20:45.802005+00:00",
+  "classification": "actual Chromium/WASM -> owned AppKit input -> SwiftUI raster",
+  "scheme": "light",
+  "native_scale": 2,
+  "deployment_target": "arm64-apple-macos27.0",
+  "sdk": "27.2",
+  "four_input_requests_accepted": true,
+  "same_host_source_generation_during_four_actions": true,
+  "revisions": [
+    20,
+    21,
+    22,
+    23
+  ],
+  "event_sequences": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "play_and_save_changed_tested_pixels": true,
+  "png_download_1200x800_visually_inspected": true,
+  "png_labels": [
+    "Now playing",
+    "Pause",
+    "Saved"
+  ],
+  "final_view_visually_observed": [
+    "Paused",
+    "Play",
+    "Save"
+  ],
+  "exact_label_region_restoration_passed": false,
+  "failure": "Native label region did not restore",
+  "root_cause": "Unqualified: baseline/restored pixel arrays were not retained by this harness; do not infer whether the mismatch is glyph or material pixels.",
+  "canvas_preference_restored": "dark; ready and no browser diagnostic",
+  "production_code_changed": false,
+  "native_ios_recapture_exercised": false,
+  "next": "Retain baseline/restored pixels and changed-pixel bounds in a diagnostic harness before changing product code or relaxing the assertion."
+}
