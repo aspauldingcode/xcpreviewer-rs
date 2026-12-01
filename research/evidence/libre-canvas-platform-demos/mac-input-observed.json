@@ -1,0 +1,32 @@
+{
+  "classification": "actual browser click -> owned AppKit events -> GlassWorkspace state -> native raster",
+  "before": {
+    "artifact": "9218959ffaf44c3d5664e5b51277be177ad15583e12812f90e9fed07514c9735",
+    "glyph": "7782f90f58a7820b8e4cdd9178ed3e62ca079371f16b1231f15f96b10bddfe14"
+  },
+  "after": {
+    "artifact": "9218959ffaf44c3d5664e5b51277be177ad15583e12812f90e9fed07514c9735",
+    "glyph": "7782f90f58a7820b8e4cdd9178ed3e62ca079371f16b1231f15f96b10bddfe14"
+  },
+  "receipts": [
+    {
+      "ok": true,
+      "events": [
+        "leftMouseDown",
+        "leftMouseUp"
+      ],
+      "event_sequence": 6
+    },
+    {
+      "ok": true,
+      "events": [
+        "leftMouseDown",
+        "leftMouseUp"
+      ],
+      "event_sequence": 8
+    }
+  ],
+  "play_changes_status_pixels": true,
+  "same_status_pixels_after_two_clicks": true,
+  "glass_compositor_parity_claimed": false
+}

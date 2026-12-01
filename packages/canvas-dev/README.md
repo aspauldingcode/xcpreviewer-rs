@@ -49,3 +49,27 @@ node --check packages/canvas-dev/app.js
 Synthetic builders/catalogs and owned child-I/O controls are labeled separately from native rendering. `native-file-check.py --project --output /private/tmp/project-refresh.json` performs bounded native filesystem changes only in disposable copies. `browser-theme-check.js` exercises independent themes with an adaptive native fixture on port57949; `browser-counter-check.js` exercises the sample counter and selected iPhone mask on port57948. They are Playwright CLI `run-code --filename` functions. The reconnect check uses intercepted API faults and navigates away before removing interception. Reload checks edit files: run only on disposable samples.
 
 [Final OS/SDK27 evidence](../../research/evidence/libre-canvas-27-2026-11-14/README.md) distinguishes measured behavior, failures and open contracts. Native operations use the exclusive controller lock and bounded owned-process deadlines; only owned helpers are closed. Native input is authenticated, coordinate-bounded and tied to the accepted host identity. No full Canvas or all-target milestone is closed by these checks.
+
+## Physical iOS27+ previews and demo gallery
+
+The iOS producer compiles against the **iPhoneOS27+ SDK** and runs an owned app on an explicitly selected **physical iOS27+ device**. It uses UIKit window capture, so iOS navigation, controls and safe-area layout are rendered by iOS. It does not substitute Mac widgets, boot a Simulator, or supply virtual devices. The device must be paired, developer-enabled, available and usable for app launch. Running a preview installs/foregrounds the owned Libre Canvas app. Only an existing unexpired development profile/certificate authorizing that device and bundle is used; no account or provisioning profile is changed.
+
+```sh
+# Desktop Liquid Glass music workspace (Play/Pause and Save state).
+PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
+  examples/canvas-demos/MacGlass.swift --native-factory makePreview --port 57950
+
+# iOS navigation/list/segmented-control demo on YOUR paired device.
+PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
+  examples/canvas-demos/IOSTasks.swift --native-factory makePreview \
+  --platform ios --ios-device YOUR_DEVICE_IDENTIFIER --port 57951
+
+# iOS form, toggles and slider demo.
+PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
+  examples/canvas-demos/IOSSettings.swift --native-factory makePreview \
+  --platform ios --ios-device YOUR_DEVICE_IDENTIFIER --port 57952
+```
+
+List paired devices with `xcrun devicectl list devices`. Each demo's **Canvas** Light/Dark/Auto control drives the native environment; each **UI** appearance control remains independent. Auto resolves the browser preference. Appearance/source changes rebuild and relaunch the owned iOS app, then replace the accepted snapshot; previous pixels remain while building or on failure. This is a rebuild-based device snapshot backend, not live injection or streaming. Browser touch forwarding and state preservation across rebuilds are not implemented; interact with controls on the physical device. Snapshots are the app window: system status overlays, hardware bezel and camera artwork are not included. Physical screen geometry is used; a different iPhone cannot be emulated by choosing another mask. The requested 1x/2x raster density is applied by the native UIKit renderer.
+
+iOS signing/build/installation errors are reported in the canvas. Rebuilds terminate only the owned preview app, never Xcode, a Simulator or another app. Capture filenames are unique per build to reject stale frames; old owned frame PNGs are cleaned in that app's Documents directory. Signing material and raw device identities stay in local temporary build directories, not published evidence. The desktop demo uses public SwiftUI glass APIs; exact glass compositor/refraction fidelity in bitmap capture is not qualified.

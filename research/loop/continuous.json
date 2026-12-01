@@ -19659,5 +19659,18 @@
     "detached_restart_evidence": "research/evidence/libre-canvas-restart-2026-11-23/detached-restart.json",
     "clock_import_fix": "Production browser clock allowlist fixed;4 synthetic boundary tests and actual Chromium native-counter/PNG checks pass.",
     "clock_import_evidence": "research/evidence/libre-canvas-clock-import"
+  },
+  "platform_demos_checkpoint": {
+    "updated_at": "2026-11-30T23:56:55.723058+00:00",
+    "evidence": "research/evidence/libre-canvas-platform-demos",
+    "mac_glass_url": "http://127.0.0.1:57950",
+    "ios_focus_url": "http://127.0.0.1:57951",
+    "ios_settings_url": "http://127.0.0.1:57952",
+    "ios_backend": "actual physical iOS27 UIWindow snapshots; no Simulator; browser input not implemented",
+    "all_three_light_dark_browser_png_scenarios_pass": true,
+    "native_ios_safe_area_and_controls_rendered": true,
+    "ios_auto_separately_exercised": false,
+    "exact_mac_glass_compositor_parity": false,
+    "user_project_tested": false
   }
 }

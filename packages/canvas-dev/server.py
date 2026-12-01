@@ -32,17 +32,23 @@ def native_controller():
 
 class Session:
     def __init__(self, source, work, *, factory=None, interactive=False, width=600, height=400, extra_sources=None, project=None, title=None,
-                 clang=None, wasm_ld=None, node=None, debounce=.2):
+                 clang=None, wasm_ld=None, node=None, debounce=.2, platform='macos', ios_device=None):
         self.source = Path(source).resolve(strict=True)
         self.work = Path(work).resolve(); self.work.mkdir(parents=True, exist_ok=True)
         self.factory, self.width, self.height = factory, width, height
+        if platform not in ['macos','ios']:raise ValueError('Unsupported platform')
+        if platform=='ios' and (not factory or not ios_device):raise ValueError('iOS requires a factory and an explicitly selected physical device')
+        self.platform,self.ios_device=platform,ios_device
+        if platform=='ios':interactive=False
         if interactive and not factory:raise ValueError('Interactive input requires a native SwiftUI factory')
         self.interactive=interactive;self.host=None;self.pending_host=None
         self.extra_sources = extra_sources or []; self.project = project
         self.title = title or self.source.stem
         self.devices,self.device_masks=load_profiles();self.pending_assets={}
+        if platform=='ios':self.devices={'physical-ios':dict(id='physical-ios',name='Physical iOS device',family='iPhone')};self.device_masks={}
         self.config = dict(appearance='auto', color_scheme='light', scale=2,
                            chrome=bool(factory), width=width, height=height, device='desktop')
+        if platform=='ios':self.config.update(chrome=False,device='physical-ios')
         self.active_settings = dict(self.config); self.active_extras=[]
         self.active_project = dict(project) if project else None
         self.tools = dict(clang=clang, wasm_ld=wasm_ld, node=node)
@@ -67,6 +73,7 @@ class Session:
             value['config'] = dict(self.config)
             value['devices'] = list(self.devices.values())
             value['protocol_version'] = 1
+            value['platform'] = self.platform
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
             try:
                 text, digest = self.read_source()
@@ -103,7 +110,8 @@ class Session:
             current=dict(self.config);current.update({k:v for k,v in value.items() if k in current})
             if current['device'] not in self.devices:raise ValueError('Choose an installed device profile')
             if current['device']!='desktop' and not self.factory:raise ValueError('Device profiles require the native SwiftUI backend')
-            if current['device']!='desktop':
+            if self.platform=='ios':current['chrome']=False
+            elif current['device']!='desktop':
                 profile=self.devices[current['device']];current.update(width=profile['point_width'],height=profile['point_height'],chrome=False)
             elif current['device']!=self.config['device']:
                 current.update(width=self.width,height=self.height,chrome=True)
@@ -213,6 +221,12 @@ class Session:
                 path=attempt/('Local'+str(index)+'.swift');path.write_text(extra);extra_paths.append(path)
             if self.factory:
                 factory=select_factory(text,self.factory)
+                if self.platform=='ios':
+                    from ios_capture import capture
+                    with native_controller():
+                        data,receipt=capture(self.command,source,extra_paths,factory,attempt,self.ios_device,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'))
+                    frame=dict(kind='swiftui',sha256=sha(data),source_sha256=digest,scale=settings['scale'],color_scheme=settings['color_scheme'],chrome=False,title=self.title,device_profile=self.devices['physical-ios'],**receipt)
+                    return frame,data
                 output = attempt/'capture.bplist'
                 body_height=settings['height']-(32 if settings['chrome'] else 0)
                 command=[sys.executable, str(ROOT/'tools/re/swiftui-preview/capture.py'),str(source),
@@ -469,9 +483,11 @@ def main():
     p.add_argument('--work-dir', type=Path); default_clang, default_ld = find_llvm()
     p.add_argument('--clang', default=default_clang)
     p.add_argument('--wasm-ld', default=default_ld); p.add_argument('--node', default=shutil.which('node'))
-    p.add_argument('--native-factory', help='Optional Mac public ImageRenderer factory; no simulator, no private registry offsets')
+    p.add_argument('--native-factory', help='SwiftUI factory or zero-argument View constructor; Mac live host or physical iOS snapshot')
     p.add_argument('--width', type=int, default=600); p.add_argument('--height', type=int, default=400)
     p.add_argument('--target'); p.add_argument('--title')
+    p.add_argument('--platform',choices=['macos','ios'],default='macos')
+    p.add_argument('--ios-device',help='Explicit paired physical iOS27+ device identifier; no Simulator')
     p.add_argument('--interactive',action='store_true',default=True,help='Owned persistent AppKit host with native mouse input; Mac SwiftUI only')
     p.add_argument('--snapshot',action='store_false',dest='interactive',help='Use public ImageRenderer snapshots instead of native input')
     a = p.parse_args()
@@ -484,7 +500,7 @@ def main():
         title=match.group(1) if match else source.stem
     session = Session(source, work, factory=a.native_factory, interactive=a.interactive and bool(a.native_factory), width=a.width, height=a.height,
                       extra_sources=extra_sources,project=project,title=title,
-                      clang=a.clang, wasm_ld=a.wasm_ld, node=a.node)
+                      clang=a.clang, wasm_ld=a.wasm_ld, node=a.node,platform=a.platform,ios_device=a.ios_device)
     decoder = None
     if a.native_factory:
         target = work/'decoder'; target.mkdir(parents=True, exist_ok=True)

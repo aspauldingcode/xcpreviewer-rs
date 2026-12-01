@@ -1,0 +1,29 @@
+import SwiftUI
+import UIKit
+
+@main struct LibreCanvasDeviceApp: App {
+    var body: some Scene {
+        WindowGroup {
+            (__PREVIEW_CONTENT__)
+                .environment(\.colorScheme, __SCHEME__)
+                .preferredColorScheme(__SCHEME__)
+                .task { await capture() }
+        }
+    }
+    @MainActor private func capture() async {
+        try? await Task.sleep(for: .seconds(2))
+        guard let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            .flatMap(\.windows).first(where: \.isKeyWindow) else { return }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = __SCALE__
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let documents = URL.documentsDirectory
+        for url in (try? FileManager.default.contentsOfDirectory(at: documents, includingPropertiesForKeys: nil)) ?? [] {
+            if url.lastPathComponent.hasPrefix("frame-") && url.pathExtension == "png" { try? FileManager.default.removeItem(at: url) }
+        }
+        try? image.pngData()?.write(to: documents.appendingPathComponent("__OUTPUT__"), options: .atomic)
+    }
+}

@@ -8,6 +8,8 @@ The **macOS27+/SDK27+ local Libre Canvas prototype** supports native SwiftUI cou
 python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview
 ```
 
+New platform demos include [Mac Glass Studio](examples/canvas-demos/MacGlass.swift), [iOS Focus](examples/canvas-demos/IOSTasks.swift) and [iOS Settings](examples/canvas-demos/IOSSettings.swift). `--platform ios --ios-device YOUR_DEVICE` uses actual UIKit/SwiftUI snapshots on a paired physical iOS27+ device, with existing authorized signing; browser touch forwarding is pending. All three demos have recorded browser Light/Dark and PNG checks. See the [physical iOS setup and limits](packages/canvas-dev/README.md#physical-ios27-previews-and-demo-gallery).
+
 Native SwiftUI runs in an owned persistent AppKit hosting view; `--snapshot` selects the public ImageRenderer reference producer; the browser decodes its frames in WASM. The separate portable WASM renderer supports primary-color rectangles. General SwiftUI-to-WASM, interactive state-preserving hot reload and full Canvas parity remain open.
 
 The [product goal](docs/product-goal.md) is a 1:1 SwiftUI Canvas development experience for any Apple device on other systems through WASM. Supported subsets and native frame producers are intermediate checkpoints toward full compatibility. Usable native preview development proceeds alongside scoped native runtime validation; [project integration](docs/omarchy-project-integration.md) must preserve each real project’s target, settings, dependencies and resources.

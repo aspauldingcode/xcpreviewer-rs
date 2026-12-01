@@ -1,0 +1,171 @@
+{
+  "observed_at": "2026-11-30T23:56:55.723058+00:00",
+  "scenarios": {
+    "mac-glass": {
+      "classification": "actual Chromium appearance controls -> native producer -> WASM decode -> canvas -> PNG",
+      "results": [
+        {
+          "platform": "macos",
+          "scheme": "light",
+          "ui": "dark",
+          "width": 1200,
+          "height": 800,
+          "pointWidth": 600,
+          "pointHeight": 368,
+          "scale": 2,
+          "producer": "AppKit.NSHostingView",
+          "target": "arm64-apple-macos27.0",
+          "sdk": "27.2",
+          "liveHost": true,
+          "diagnostic": "",
+          "background": [
+            246,
+            246,
+            246,
+            255
+          ],
+          "sha": "87248213c9cb8a05fba933a6734e4894bf08c34e4b45fa24ca624df5772592eb"
+        },
+        {
+          "platform": "macos",
+          "scheme": "dark",
+          "ui": "light",
+          "width": 1200,
+          "height": 800,
+          "pointWidth": 600,
+          "pointHeight": 368,
+          "scale": 2,
+          "producer": "AppKit.NSHostingView",
+          "target": "arm64-apple-macos27.0",
+          "sdk": "27.2",
+          "liveHost": true,
+          "diagnostic": "",
+          "background": [
+            48,
+            48,
+            54,
+            255
+          ],
+          "sha": "51e07fde3ec62df845b59df932fe0c5498c5c77fed735d28bb0bb1ef8f303b00"
+        }
+      ]
+    },
+    "ios-focus": {
+      "classification": "actual Chromium appearance controls -> native producer -> WASM decode -> canvas -> PNG",
+      "results": [
+        {
+          "platform": "ios",
+          "scheme": "light",
+          "ui": "dark",
+          "width": 840,
+          "height": 1824,
+          "pointWidth": 420,
+          "pointHeight": 912,
+          "scale": 2,
+          "producer": "physical iOS UIWindow.drawHierarchy",
+          "target": "arm64-apple-ios27.0",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            242,
+            242,
+            246,
+            255
+          ],
+          "sha": "83287700c64d49fed6dc39fdf222c5dab20b4647398af7e867dabfed5e3fad75"
+        },
+        {
+          "platform": "ios",
+          "scheme": "dark",
+          "ui": "light",
+          "width": 840,
+          "height": 1824,
+          "pointWidth": 420,
+          "pointHeight": 912,
+          "scale": 2,
+          "producer": "physical iOS UIWindow.drawHierarchy",
+          "target": "arm64-apple-ios27.0",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "sha": "cf82df1f368f2d0f9cd2d1d68aaf02d04db6625fd716b26455982c28799358e2"
+        }
+      ]
+    },
+    "ios-settings": {
+      "classification": "actual Chromium appearance controls -> native producer -> WASM decode -> canvas -> PNG",
+      "results": [
+        {
+          "platform": "ios",
+          "scheme": "light",
+          "ui": "dark",
+          "width": 840,
+          "height": 1824,
+          "pointWidth": 420,
+          "pointHeight": 912,
+          "scale": 2,
+          "producer": "physical iOS UIWindow.drawHierarchy",
+          "target": "arm64-apple-ios27.0",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            242,
+            242,
+            247,
+            255
+          ],
+          "sha": "077011851712504babf51de5192daa1b68b88ef41531ffa07008e1abb512ec6b"
+        },
+        {
+          "platform": "ios",
+          "scheme": "dark",
+          "ui": "light",
+          "width": 840,
+          "height": 1824,
+          "pointWidth": 420,
+          "pointHeight": 912,
+          "scale": 2,
+          "producer": "physical iOS UIWindow.drawHierarchy",
+          "target": "arm64-apple-ios27.0",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "sha": "aac289e35f72f3345a5e7f9def6dddf7a4d3cb2fcd289a2552c6e023d1b06859"
+        }
+      ]
+    }
+  },
+  "physical_ios_device": {
+    "model": "iPhone Air",
+    "os": "27.2.1",
+    "raw_identifiers_published": false
+  },
+  "unit_checks": "23 canvas tests including3 synthetic physical-iOS admission guards; no native-negative-device claims",
+  "retained_failures": [
+    "Initial two demo server launches competed for native controller; exclusive lock rejected iOS build. Refreshed only after Mac operation completed; native operations did not overlap.",
+    "Playwright session had expired between active turns; reopened existing installed test browser.",
+    "Initial Mac Play/Pause status crop failed exact pixel restoration; subsequent changed observational probe reports equality after another pair. Original assertion retained; compositor settling/cause not qualified. Post-second-click screenshot visibly Paused."
+  ],
+  "limits": [
+    "iOS is rebuild-based physical-device window snapshots; not browser touch forwarding or streaming",
+    "iOS captures app window only, not system status overlays, bezel or camera artwork",
+    "Mac glass APIs compile/run; exact compositor blur/refraction snapshot parity unqualified",
+    "Source rebuilds reset state; no general source-state preservation",
+    "iOS Auto resolution shares frontend logic; only explicit Light/Dark were exercised in these scenarios",
+    "User project source untouched; original expanded RootView project not tested with new iOS backend"
+  ]
+}
