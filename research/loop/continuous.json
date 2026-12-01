@@ -19743,17 +19743,20 @@
     "user_source_published": false
   },
   "ios_recapture_draft_checkpoint": {
-    "updated_at": "2026-12-01T05:01:43.523182+00:00",
+    "updated_at": "2026-12-01T05:38:07.225865+00:00",
     "evidence": "research/evidence/libre-canvas-ios-recapture-qualification",
-    "status": "draft; native test awaiting unlocked physical device",
+    "status": "draft; native attempts exposed transport/producer errors; latest launch blocked by relock",
     "native_recapture_verified": false,
     "sdk27_only_input_runner_qualified": false,
     "generated_xctest_host_min_os": "17.0",
     "locked_device_passcode_required": true,
     "experimental_server57954_stopped": true,
     "stable_ios_template_preserved": true,
-    "tests": 28,
+    "tests": 33,
     "mocked_browser_checks": true,
-    "next": "After phone is unlocked, start a fresh57954 IOSTimer server with current module/template. Verify bootstrap receipt, recapture same process without rebuild/generation/source change, native tick glyph updates, mismatch rejection, actual browser Capture current and PNG. Do not merge draft or claim native recapture before actual test. Do not retry locked launch unchanged or launch the17-minimum XCTest host."
+    "next": "Wait for phone awake/unlocked and kept foreground during the test; do not retry relocked launch unchanged. Start fresh57954 IOSTimer server. Latest producer compiled/installed but its new error receipts are not yet runtime-qualified. Verify bootstrap nonblank, two actual same-process recaptures and native tick pixels, then actual browser/PNG and negative controls. No master merge before success.",
+    "latest_debug_evidence": "research/evidence/libre-canvas-ios-recapture-debug",
+    "native_partial": "Request/process receipt checks reached PNG conversion once, but image was black grayscale and conversion failed. No accepted native recapture; no tick/state preservation proof.",
+    "changes": "Timeout>=5; correct copy-to directory and basename; Gray/RGB ICC conversion; structured errors; foreground/draw/standard-range producer guards; bounded native error receipts and metadata polling."
   }
 }
