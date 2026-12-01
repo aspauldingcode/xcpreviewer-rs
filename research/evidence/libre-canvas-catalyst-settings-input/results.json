@@ -1,0 +1,232 @@
+{
+  "updated_at": "2026-12-01T23:25:42.099250+00:00",
+  "classification": "actual public native Catalyst switch activation and bitmap verification",
+  "native": {
+    "classification": "actual owned Catalyst UIKit/SwiftUI AXPress toggle state and native bitmap controls",
+    "results": [
+      {
+        "scheme": "light",
+        "target": "arm64-apple-ios27.0-macabi",
+        "sdk": "27.2",
+        "extent": [
+          780,
+          1688
+        ],
+        "trace": [
+          {
+            "immediate_restored_pixels": "aa4c818659df62e477e8805e014391514e64c1c21d9bbb1d7e485289f3792d53",
+            "settling_captures": [
+              {
+                "events": [],
+                "pixels": "aa4c818659df62e477e8805e014391514e64c1c21d9bbb1d7e485289f3792d53",
+                "revision": 15
+              },
+              {
+                "events": [],
+                "pixels": "db96424b7fb7b23c6cb3e25f8b26454fd7566940db84f75ab0c351eab07a88b9",
+                "revision": 16
+              }
+            ],
+            "control": "notifications",
+            "events": [
+              "AXPress"
+            ],
+            "changed_revision": 13,
+            "restored_revision": 16,
+            "region_changed": true,
+            "full_native_restoration": true,
+            "baseline_pixels": "db96424b7fb7b23c6cb3e25f8b26454fd7566940db84f75ab0c351eab07a88b9",
+            "restored_pixels": "db96424b7fb7b23c6cb3e25f8b26454fd7566940db84f75ab0c351eab07a88b9"
+          },
+          {
+            "immediate_restored_pixels": "db96424b7fb7b23c6cb3e25f8b26454fd7566940db84f75ab0c351eab07a88b9",
+            "settling_captures": [],
+            "control": "offline",
+            "events": [
+              "AXPress"
+            ],
+            "changed_revision": 17,
+            "restored_revision": 18,
+            "region_changed": true,
+            "full_native_restoration": true,
+            "baseline_pixels": "db96424b7fb7b23c6cb3e25f8b26454fd7566940db84f75ab0c351eab07a88b9",
+            "restored_pixels": "db96424b7fb7b23c6cb3e25f8b26454fd7566940db84f75ab0c351eab07a88b9"
+          }
+        ],
+        "same_host_source_generation": true,
+        "slider_rejected_frame_retained": true,
+        "appearance_replaced_host": false
+      },
+      {
+        "scheme": "dark",
+        "target": "arm64-apple-ios27.0-macabi",
+        "sdk": "27.2",
+        "extent": [
+          780,
+          1688
+        ],
+        "trace": [
+          {
+            "immediate_restored_pixels": "0f9662711077fdae344cb1580ba8d317436283bb0101f1f85fb2d7fcf92b1007",
+            "settling_captures": [
+              {
+                "events": [],
+                "pixels": "daa084e534ece1817958a3ad3a2cbec711dbb46077b20731a53c7e6b9fbf4297",
+                "revision": 23
+              },
+              {
+                "events": [],
+                "pixels": "6f7099024fb09f67c26368aeee7cfac8526d2ddc9ef3e0399e673a7ead1a7f32",
+                "revision": 24
+              }
+            ],
+            "control": "notifications",
+            "events": [
+              "AXPress"
+            ],
+            "changed_revision": 21,
+            "restored_revision": 24,
+            "region_changed": true,
+            "full_native_restoration": true,
+            "baseline_pixels": "6f7099024fb09f67c26368aeee7cfac8526d2ddc9ef3e0399e673a7ead1a7f32",
+            "restored_pixels": "6f7099024fb09f67c26368aeee7cfac8526d2ddc9ef3e0399e673a7ead1a7f32"
+          },
+          {
+            "immediate_restored_pixels": "6f7099024fb09f67c26368aeee7cfac8526d2ddc9ef3e0399e673a7ead1a7f32",
+            "settling_captures": [],
+            "control": "offline",
+            "events": [
+              "AXPress"
+            ],
+            "changed_revision": 25,
+            "restored_revision": 26,
+            "region_changed": true,
+            "full_native_restoration": true,
+            "baseline_pixels": "6f7099024fb09f67c26368aeee7cfac8526d2ddc9ef3e0399e673a7ead1a7f32",
+            "restored_pixels": "6f7099024fb09f67c26368aeee7cfac8526d2ddc9ef3e0399e673a7ead1a7f32"
+          }
+        ],
+        "same_host_source_generation": true,
+        "slider_rejected_frame_retained": true,
+        "appearance_replaced_host": true
+      }
+    ],
+    "phone_used": false,
+    "simulator_used": false,
+    "source_modified": false,
+    "browser_input_exercised": false
+  },
+  "retained_immediate_failure": {
+    "classification": "actual native Settings contract failure; gate not relaxed",
+    "completed_schemes": [],
+    "scheme": "light",
+    "partial_trace": [
+      {
+        "control": "notifications",
+        "events": [
+          "AXPress"
+        ],
+        "changed_revision": 9,
+        "restored_revision": 10,
+        "region_changed": true,
+        "full_native_restoration": false,
+        "baseline_pixels": "f5af54cbf8aaadcb16c5a255ba3f90d92e4b35da38ee3e1914b81ad3cc012739",
+        "restored_pixels": "aa00476a0477a17b36a9019a82cc7993c664f7cbf4721bcba3433865b09d3b25"
+      }
+    ],
+    "failure": "('Complete bitmap did not restore', 'light', 'notifications', 'f5af54cbf8aaadcb16c5a255ba3f90d92e4b35da38ee3e1914b81ad3cc012739', 'aa00476a0477a17b36a9019a82cc7993c664f7cbf4721bcba3433865b09d3b25')",
+    "pixel_diagnostics": {
+      "changed_channels": 32,
+      "max_channel_delta": 1,
+      "difference_bounds": [
+        587,
+        671,
+        711,
+        725
+      ]
+    },
+    "phone_used": false,
+    "simulator_used": false,
+    "source_modified": false
+  },
+  "retained_window_failure": {
+    "classification": "actual native Settings contract failure; gate not relaxed",
+    "completed_schemes": [],
+    "scheme": "light",
+    "partial_trace": [],
+    "failure": "(400, {'error': 'Owned AX window count: 0\\n'})",
+    "pixel_diagnostics": {},
+    "phone_used": false,
+    "simulator_used": false,
+    "source_modified": false
+  },
+  "zero_input_followup": [
+    {
+      "events": [],
+      "event_sequence": 2,
+      "revision": 6,
+      "pixels": "f5af54cbf8aaadcb16c5a255ba3f90d92e4b35da38ee3e1914b81ad3cc012739",
+      "difference_bounds": null,
+      "changed_channels": 0,
+      "max_delta": 0
+    },
+    {
+      "events": [],
+      "event_sequence": 2,
+      "revision": 7,
+      "pixels": "f5af54cbf8aaadcb16c5a255ba3f90d92e4b35da38ee3e1914b81ad3cc012739",
+      "difference_bounds": null,
+      "changed_channels": 0,
+      "max_delta": 0
+    }
+  ],
+  "first_failure_summary": {
+    "changed_channels": 238,
+    "max_delta": 1,
+    "bounds": [
+      587,
+      671,
+      712,
+      725
+    ],
+    "initial_hash": "f5af54cbf8aaadcb16c5a255ba3f90d92e4b35da38ee3e1914b81ad3cc012739",
+    "restored_hash": "eb015bf8b875597ad94856394a39b05f31e02ee500335e1697e8b0d59ed8c36d",
+    "raw_capture_note": "Initial prototype reused capture filenames; exact hashes/metrics/difference image retained, later harness uses unique per-run directories"
+  },
+  "browser": {
+    "type": "actual in-app browser -> production click handler -> native AXPress -> WASM canvas",
+    "scheme": "dark",
+    "scale": 2,
+    "point_extent": [
+      390,
+      844
+    ],
+    "backing_extent": [
+      780,
+      1688
+    ],
+    "zoom": "Fit",
+    "accepted_revisions": [
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "notifications": "On -> Off -> On visibly observed",
+    "offline": "Off -> On -> Off visibly observed",
+    "same_host_observed": true,
+    "source_edited": false,
+    "readback_hash_tested": false,
+    "later_revisions": "Later activity advanced beyond30; not attributed to harness and not reset"
+  },
+  "validation": {
+    "development_tests": 63,
+    "pages_tests": 4,
+    "helper_compiler_target": "arm64-apple-macos27.0",
+    "timeout_branch_runtime_tested": false
+  },
+  "phone_used": false,
+  "simulator_used": false,
+  "user_project_edited": false
+}
