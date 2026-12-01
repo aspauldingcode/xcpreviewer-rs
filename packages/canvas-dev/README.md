@@ -13,7 +13,7 @@ Open the printed loopback URL. Native mode defaults to an owned persistent AppKi
 - **UI** and **Canvas** each have independent Light/Dark/Auto controls. Auto reads the browser's live `prefers-color-scheme`. Canvas selection changes native SwiftUI appearance/environment and the painted titlebar together. UI-only changes do not rebuild the canvas.
 - @2x is enabled by default. The live host rejects insufficient native backing instead of upscaling1x pixels. CSS zoom/Fit affects presentation; PNG export preserves backing pixels and includes enabled window chrome.
 - Desktop titlebar/buttons are view-only decoration; hardware/AppKit material parity is not claimed. Installed iPhone/iPad/Watch profiles supply screen geometry; local mask PDFs are not distributed. Mobile profiles use **Mac SwiftUI**: UIKit widgets, safe areas, status bars and exact device-body artwork are not implemented.
-- Source editing/save conflicts, filesystem watching, last-good frames, Swift highlighting, explicit refresh and auto refresh are supported. Rebuilds reset state; tested native state persists across clicks within one host. Animation/timer streaming, drag/touch/keyboard/IME and full Xcode input parity remain open.
+- Source editing/save conflicts, filesystem watching, last-good frames, Swift highlighting, explicit refresh and auto refresh are supported. Rebuilds reset state; tested native state persists across clicks within one host. **Capture current** updates a live Mac frame without rebuilding or resetting its state. Animation/timer streaming, drag/touch/keyboard/IME and full Xcode input parity remain open.
 
 Xcode27 project binding:
 

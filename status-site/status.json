@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T18:28:54.748735+00:00",
+  "updated_at": "2026-12-01T18:42:58.383779+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Canvas readback precision fix: identical-artifact browser reload exposed one-level pixel variation. Explicit frequent-readback context now passes exact Light/Dark reload and native Mac Glass button round trips; native bitmap bytes and PNG pixels restore exactly. No tolerance added. Exact glass compositor parity remains unqualified; iOS recapture stays unverified and off master awaiting awake-device test.",
+  "current_focus": "Live Mac Capture current now refreshes the existing SwiftUI view without rebuilding/resetting state. Native timer HTTP/browser captures, stale-frame rejection and native2x PNG export pass; demo57955. Source rebuilds still reset state; streaming and physical iOS recapture remain open. Exact Light/Dark Mac Glass readback checks pass; full glass compositor parity remains unqualified.",
   "milestones": [
     {
       "number": 1,

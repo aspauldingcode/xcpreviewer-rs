@@ -78,6 +78,7 @@ class Session:
             value['devices'] = list(self.devices.values())
             value['protocol_version'] = 1
             value['platform'] = self.platform
+            value['can_capture_current'] = self.platform=='macos' and self.host is not None
             value['can_recapture'] = self.platform=='ios' and self.ios_context is not None
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
             try:
@@ -333,6 +334,33 @@ class Session:
             self.state.update(frame=frame,revision=self.state['revision']+1)
         return dict(ok=True,events=receipt['events'],event_sequence=receipt['event_sequence'])
 
+    def capture_current(self,value):
+        with self.lock:
+            host=self.host;frame=dict(self.state['frame'] or {});generation=self.state['generation']
+            if self.platform!='macos' or not host:raise ValueError('A live Mac preview is required')
+            if self.state['state']!='ready':raise FileExistsError('Wait for the current build before capturing')
+            if frame.get('live_host_id')!=host.identity or value.get('live_host_id')!=host.identity or value.get('expected_frame_sha256')!=frame.get('sha256'):
+                raise FileExistsError('Preview changed; capture the current view')
+        try:
+            with native_controller():receipt,data=host.request('capture')
+            bitmap=plistlib.loads(data)['bitmapDescription']
+            if receipt.get('events')!=[] or type(receipt.get('event_sequence')) is not int or receipt['event_sequence']<0 or bitmap['width']!=host.width*host.scale or bitmap['height']!=host.height*host.scale or len(bitmap['data'])!=host.width*host.height*host.scale**2*4:
+                raise ValueError('Native capture returned invalid events or extent')
+            with self.lock:
+                if self.host is not host or self.state['state']!='ready' or self.state['generation']!=generation or self.state['frame']['sha256']!=frame['sha256']:
+                    raise FileExistsError('Preview changed during capture; result discarded')
+                mask=frame.get('screen_mask_sha256')
+                if mask in self.blobs:blob=self.blobs.pop(mask);self.blobs[mask]=blob
+                frame['sha256']=sha(data);self.blobs[frame['sha256']]=data
+                while len(self.blobs)>8:del self.blobs[next(iter(self.blobs))]
+                self.state.update(frame=frame,revision=self.state['revision']+1,current_capture_error=None)
+                revision=self.state['revision']
+            return dict(ok=True,same_native_host=True,events=receipt['events'],event_sequence=receipt['event_sequence'],frame_sha256=frame['sha256'],revision=revision)
+        except (ValueError,KeyError,OSError,RuntimeError) as error:
+            with self.lock:
+                if self.host is host and self.state['generation']==generation:self.state['current_capture_error']=str(error)[-12000:]
+            raise
+
     def recapture(self,value):
         with self.lock:
             if self.platform!='ios' or not self.ios_context:raise ValueError('Build a physical iOS preview before recapturing')
@@ -389,7 +417,7 @@ class Session:
                             del self.blobs[next(iter(self.blobs))]
                         self.state.update(state='ready', error=None, frame=frame,
                                           revision=self.state['revision']+1,
-                                      build_ms=round((time.monotonic()-started)*1000),capture_error=None)
+                                      build_ms=round((time.monotonic()-started)*1000),capture_error=None,current_capture_error=None)
                     if old_host and old_host is not self.host:old_host.close()
                 except Exception as error:
                     if self.stopped.is_set():
@@ -463,6 +491,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self.reply(200, self.server.session.configure(value))
             elif self.path == '/api/input':
                 self.reply(200,self.server.session.input(value))
+            elif self.path == '/api/capture-current':
+                self.reply(200,self.server.session.capture_current(value))
             elif self.path == '/api/recapture':
                 self.reply(200,self.server.session.recapture(value))
             elif self.path == '/api/refresh':
