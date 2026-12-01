@@ -75,3 +75,15 @@ List paired devices with `xcrun devicectl list devices`. Each demo's **Canvas** 
 iOS signing/build/installation errors are reported in the canvas. Rebuilds terminate only the owned preview app, never Xcode, a Simulator or another app. Capture filenames are unique per build to reject stale frames; old owned frame PNGs are cleaned in that app's Documents directory. Signing material and raw device identities stay in local temporary build directories, not published evidence. The desktop demo uses public SwiftUI glass APIs; exact glass compositor/refraction fidelity in bitmap capture is not qualified.
 
 Native Mac helpers live with their owning server and exit when its stdin pipe closes; there is no fixed idle-session expiry. Requests retain an8-second deadline, and owned shutdown retains bounded escalation. If a helper exits, the server reports an error while retaining its last frame; **Refresh** builds a replacement (state resets). A ready API response now checks the owned host process, but still does not itself prove successful browser decoding. The controlled exit/recovery probe is `python3 tools/re/native-host-exit-check.py --port PORT --parent-pid OWNED_CANVAS_SERVER_PID --output /private/tmp/host-exit-result.json`. It terminates only a guarded owned live-host child; use a disposable demo session. This is distinct from private Canvas lifecycle/resource verification.
+
+## Phone-free UIKit compatibility previews
+
+Real-phone operations are paused at the user's request. For local UIKit navigation/title/toolbar source without a phone or Simulator:
+
+```sh
+PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
+  examples/canvas-demos/UIKitCompatibility.swift --native-factory makePreview \
+  --platform catalyst --width 390 --height 640 --port 57956
+```
+
+This executes native UIKit/SwiftUI through Mac Catalyst27+ on the Mac and sends captured pixels to the WASM browser viewer. The UI explicitly labels iPad compatibility and Mac safe areas. Profiles supply viewport geometry/masks; they do not change UIKit into an iPhone runtime. Canvas Light/Dark/Auto follows the browser independently of Web UI appearance. Native1x/2x, source rebuilds, last-good failure recovery and canvas PNG export are tested. Titlebar and input are disabled for this snapshot route; rebuilding resets state. Exact iPhone safe areas, interaction and compositor parity remain open. [Contract and evidence](../../research/evidence/libre-canvas-catalyst-browser/README.md).
