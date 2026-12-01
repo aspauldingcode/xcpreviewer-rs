@@ -2715,3 +2715,7 @@ Observed passcodeRequired=false allowed fresh SDK27.2 Timer app bootstrap, but f
 ### 2026-12-01 — Recapture polling failure controls
 
 Development-only draft: three synthetic transport controls exercise expected-reply node7000 deadline exhaustion, immediate unrelated-node rejection and immediate permission failure. All36 canvas unit/owned-I/O checks pass with ResourceWarning treated as error. No physical-device action, accepted native recapture or state-preservation result; awake-device request remains pending. Evidence: research/evidence/libre-canvas-ios-recapture-debug/polling-controls.json. Master remains on stable production code.
+
+### 2026-12-01 — Mac Glass native button round trip
+
+Actual Chromium canvas clicks exercise Play/Pause and Save/Saved through owned AppKit mouse down/up events on the same SwiftUI host, source and generation. Dark native2x PNG1200x800 was exported and visually inspected with Now playing/Pause/Saved. Four accepted interactions advance revisions15–18 and event sequences26/28/30/32; tested label-region pixels restore exactly. Preliminary pixel assertions failed; harness now waits for the exact input response then its accepted decoded artifact, rather than revision-only polling. No product code change, Light interaction test, private protocol or exact Liquid Glass capture parity claim. iOS recapture remains unverified and off master. Evidence: research/evidence/libre-canvas-mac-glass-input.

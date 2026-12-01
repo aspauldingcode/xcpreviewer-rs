@@ -1,0 +1,46 @@
+{
+  "classification": "actual Chromium/WASM -> owned AppKit mouse events -> native SwiftUI state",
+  "nativeScale": 2,
+  "scheme": "dark",
+  "sameHostAndGeneration": true,
+  "labelPixelsRestored": true,
+  "steps": [
+    {
+      "label": "Play",
+      "revision": 15,
+      "eventSequence": 26
+    },
+    {
+      "label": "Save",
+      "revision": 16,
+      "eventSequence": 28
+    },
+    {
+      "label": "Pause",
+      "revision": 17,
+      "eventSequence": 30
+    },
+    {
+      "label": "Saved",
+      "revision": 18,
+      "eventSequence": 32
+    }
+  ],
+  "privateInputParity": false,
+  "exactGlassCompositorParity": false,
+  "observed_at": "2026-12-01T13:38:28.479033+00:00",
+  "deployment_target": "arm64-apple-macos27.0",
+  "sdk": "27.2",
+  "png_extent": [
+    1200,
+    800
+  ],
+  "png_visually_inspected": true,
+  "source_rebuilt": false,
+  "preliminary_failures": [
+    "Save pixel assertion failed",
+    "Play pixel assertion failed twice"
+  ],
+  "harness_correction": "Wait for exact POST /api/input response before fetching accepted session and awaiting its decoded artifact; earlier revision-only polling was insufficient.",
+  "limits": "Dark desktop demo only. No Light interaction, private input parity, exact glass compositor parity, iOS input or native recapture proof."
+}
