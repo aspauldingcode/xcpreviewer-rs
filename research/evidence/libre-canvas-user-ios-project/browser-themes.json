@@ -1,0 +1,49 @@
+{
+  "classification": "actual Chromium appearance controls -> native producer -> WASM decode -> canvas -> PNG",
+  "results": [
+    {
+      "platform": "ios",
+      "scheme": "light",
+      "ui": "dark",
+      "width": 840,
+      "height": 1824,
+      "pointWidth": 420,
+      "pointHeight": 912,
+      "scale": 2,
+      "producer": "physical iOS UIWindow.drawHierarchy",
+      "target": "arm64-apple-ios27.0",
+      "sdk": "27.2",
+      "liveHost": false,
+      "diagnostic": "",
+      "background": [
+        242,
+        242,
+        246,
+        255
+      ],
+      "sha": "d7e17060722adf418050aa2d3e5eaf590ebd6c9ed842b434bcd1c104a532b104"
+    },
+    {
+      "platform": "ios",
+      "scheme": "dark",
+      "ui": "light",
+      "width": 840,
+      "height": 1824,
+      "pointWidth": 420,
+      "pointHeight": 912,
+      "scale": 2,
+      "producer": "physical iOS UIWindow.drawHierarchy",
+      "target": "arm64-apple-ios27.0",
+      "sdk": "27.2",
+      "liveHost": false,
+      "diagnostic": "",
+      "background": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "sha": "cc2644f1198c70254d5cd6c14392b9d1ed418b3e9f3dbc20658c7941a837aa99"
+    }
+  ]
+}

@@ -141,4 +141,4 @@ def resolve_source(path,factory,target=None):
     return primary,[p for p in files if p!=primary],{'name':path.stem,'target':selected['name'],'format':'project.xcproj',
         'manifest':str(manifest),'swift_version':str(settings.get('SWIFT_VERSION','5')).split('.')[0],
         'default_isolation':settings.get('SWIFT_DEFAULT_ACTOR_ISOLATION'),
-        'scope':'Local target Swift sources and selected language/isolation settings. Package dependencies, assets, entitlements and non-Mac destination semantics remain pending.'}
+        'scope':'Local target Swift sources and selected language/isolation settings. Package dependencies, assets, original app entitlements and full Xcode destination/build semantics remain pending.'}
