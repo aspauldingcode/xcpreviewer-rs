@@ -19862,5 +19862,34 @@
     "browser_backend_integrated": false,
     "input_verified": false,
     "next": "Integrate labelled Mac Catalyst compatibility snapshots into previewer; validate browser, independent schemes/Auto,1x2x PNG, source change/failure retention. No real-device work."
+  },
+  "catalyst_browser_checkpoint": {
+    "updated_at": "2026-12-01T22:39:08.494613+00:00",
+    "evidence": "research/evidence/libre-canvas-catalyst-browser",
+    "master": "0d8465cb",
+    "development": "e0c23696",
+    "url": "http://127.0.0.1:57956",
+    "native_browser_light_dark_auto": true,
+    "retina_png_reload_failure_controls": true,
+    "development_tests": 56,
+    "master_tests": 42,
+    "runtime_idiom": "iPad compatibility",
+    "phone_used": false,
+    "simulator_used": false,
+    "input_verified": false,
+    "next": "Broaden local UIKit Tasks/Settings runtime coverage; preserve user project and phone pause."
+  },
+  "catalyst_gallery_checkpoint": {
+    "updated_at": "2026-12-01T22:40:35.105542+00:00",
+    "evidence": "research/evidence/libre-canvas-catalyst-gallery",
+    "urls": [
+      "http://127.0.0.1:57957",
+      "http://127.0.0.1:57958"
+    ],
+    "actual_native_browser_light_dark_2x_png": true,
+    "phone_used": false,
+    "simulator_used": false,
+    "input_tested": false,
+    "next": "Readonly current RootView local Catalyst runtime validation or bounded original UIKit input route; no phone."
   }
 }
