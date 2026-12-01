@@ -19683,10 +19683,10 @@
     "scope": "public owned AppKit SIGTERM and rebuild, not natural timeout or private resource parity"
   },
   "parent_lifetime_checkpoint": {
-    "updated_at": "2026-12-01T01:35:06.214454+00:00",
+    "updated_at": "2026-12-01T02:43:08.320604+00:00",
     "evidence": "research/evidence/libre-canvas-parent-lifetime",
     "native_parent_eof_shutdown_verified": true,
-    "pending_beyond_one_hour_check": true,
+    "pending_beyond_one_hour_check": false,
     "baselines": [
       {
         "port": 57948,
@@ -19708,6 +19708,26 @@
         "observed_at": "2026-12-01T01:34:00.196498+00:00",
         "host_identity_sha256": "406b1f40f641155ac590f61a72c6d54d171ad4d0cd1af3a253d3b0b1adabb3de"
       }
-    ]
+    ],
+    "beyond_one_hour_health": [
+      {
+        "port": 57948,
+        "state": "ready",
+        "same_host": true,
+        "elapsed_seconds": 4098.080012,
+        "eligible": true,
+        "observed_at": "2026-12-01T02:42:16.362099+00:00"
+      },
+      {
+        "port": 57950,
+        "state": "ready",
+        "same_host": true,
+        "elapsed_seconds": 4096.165601,
+        "eligible": true,
+        "observed_at": "2026-12-01T02:42:16.362099+00:00"
+      }
+    ],
+    "same_counter_host_native_input_after_one_hour": true,
+    "scope": "Same-identity readiness after~4096s for both Mac hosts; counter native input/pixel round trip after68min. MacGlass input, browser/WASM/PNG and private resource settlement not rerun."
   }
 }
