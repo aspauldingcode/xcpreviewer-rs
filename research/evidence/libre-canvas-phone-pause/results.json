@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-12-01T19:17:27.446189+00:00",
+  "user_requested_no_real_phone": true,
+  "real_phone_operations_after_user_pause": false,
+  "local_services": [
+    {
+      "port": 57951,
+      "status": "owned local iOS watcher stopped",
+      "source_files_modified": false,
+      "phone_command_sent": false
+    },
+    {
+      "port": 57952,
+      "status": "owned local iOS watcher stopped",
+      "source_files_modified": false,
+      "phone_command_sent": false
+    },
+    {
+      "port": 57953,
+      "status": "owned local iOS watcher stopped",
+      "source_files_modified": false,
+      "phone_command_sent": false
+    },
+    {
+      "port": 57954,
+      "status": "not listening"
+    }
+  ],
+  "pre_pause_attempt": {
+    "passcode_required": false,
+    "display_backlight": "activeOn",
+    "actual_app_foreground_verified": false,
+    "cold_launch_returned": true,
+    "snapshot_receipt_received": false,
+    "missing_node_error": 7000,
+    "native_recapture_verified": false
+  },
+  "development_only_diagnostics": {
+    "bounded_startup_journal_added": true,
+    "sdk_typecheck_target": "arm64-apple-ios27.0",
+    "typecheck_passed": true,
+    "phone_runtime_exercised": false,
+    "new_local_reader_tests": 3,
+    "full_local_suite_tests": 51,
+    "full_local_suite_passed": true
+  },
+  "next": "Mac/local SDK/original portable work only. Resume real-phone use only after explicit user instruction. Exact local iOS rendering without phone/Simulator remains unqualified."
+}
