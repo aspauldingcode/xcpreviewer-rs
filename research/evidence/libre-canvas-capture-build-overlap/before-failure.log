@@ -1,0 +1,27 @@
+test_mac_build_waits_for_short_capture_lock (test_native_controller.Tests) ... ERROR
+
+======================================================================
+ERROR: test_mac_build_waits_for_short_capture_lock (test_native_controller.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/packages/canvas-dev/server.py", line 27, in native_controller
+    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+BlockingIOError: [Errno 35] Resource temporarily unavailable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo>/packages/canvas-dev/test_native_controller.py", line 35, in test_mac_build_waits_for_short_capture_lock
+    try:frame,data=server.Session.build(self.session,text,server.sha(text.encode()))
+  File "<repo>/packages/canvas-dev/server.py", line 249, in build
+    with native_controller():
+  File "<python>/contextlib.py", line 117, in __enter__
+    return next(self.gen)
+  File "<repo>/packages/canvas-dev/server.py", line 28, in native_controller
+    except BlockingIOError:raise RuntimeError('Native controller busy; retry after the active native operation finishes')
+RuntimeError: Native controller busy; retry after the active native operation finishes
+
+----------------------------------------------------------------------
+Ran 1 test in 0.123s
+
+FAILED (errors=1)

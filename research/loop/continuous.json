@@ -19799,5 +19799,26 @@
     "streaming": false,
     "source_state_preserving_reload": false,
     "ios_recapture_verified": false
+  },
+  "capture_build_overlap_checkpoint": {
+    "updated_at": "2026-12-01T18:54:32.624004+00:00",
+    "evidence": "research/evidence/libre-canvas-capture-build-overlap",
+    "real_native_owned_source_cohorts": 3,
+    "wait_seconds": [
+      0.269,
+      0.213,
+      0.271
+    ],
+    "superseded_capture_discarded": true,
+    "old_and_replacement_hosts_exit0": true,
+    "watcher_joined": true,
+    "mac_build_lock_wait_bound": 9,
+    "default_capture_input_nonblocking": true,
+    "suite_tests": 48,
+    "streaming_added": false,
+    "ios_exercised": false,
+    "queued_build_cancelled_on_close": true,
+    "close_ms": 39,
+    "competing_owner_retained": true
   }
 }

@@ -20,13 +20,24 @@ def sha(data):
 
 
 @contextmanager
-def native_controller():
+def native_controller(wait_seconds=0,cancelled=None):
     import fcntl
+    if type(wait_seconds) not in [int,float] or not math.isfinite(wait_seconds) or not 0<=wait_seconds<=9:
+        raise ValueError('Native controller wait must be between 0 and 9 seconds')
     path=ROOT/'research/state/controller.lock';path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('a+') as lock:
-        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError:raise RuntimeError('Native controller busy; retry after the active native operation finishes')
-        try:yield
+        deadline=time.monotonic()+wait_seconds
+        while True:
+            if cancelled is not None and cancelled.is_set():raise RuntimeError('Native controller wait cancelled')
+            try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);break
+            except BlockingIOError:
+                remaining=deadline-time.monotonic()
+                if remaining<=0:raise RuntimeError('Native controller busy; retry after the active native operation finishes') from None
+                if cancelled is None:time.sleep(min(.05,remaining))
+                elif cancelled.wait(min(.05,remaining)):raise RuntimeError('Native controller wait cancelled')
+        try:
+            if cancelled is not None and cancelled.is_set():raise RuntimeError('Native controller wait cancelled')
+            yield
         finally:fcntl.flock(lock,fcntl.LOCK_UN)
 
 
@@ -242,7 +253,7 @@ class Session:
                     command+=['--swift-version',self.active_project['swift_version']]
                     if self.active_project.get('default_isolation') in ['MainActor','nonisolated']:
                         command+=['--default-isolation',self.active_project['default_isolation']]
-                with native_controller():
+                with native_controller(wait_seconds=9,cancelled=self.stopped):
                     if self.interactive:
                         wrapper=(ASSETS/'LiveHost.swift.template').read_text().replace('__PREVIEW_CONTENT__','('+factory+'()).environment(\\.colorScheme, .'+settings['color_scheme']+')').replace('__APPEARANCE__','.darkAqua' if settings['color_scheme']=='dark' else '.aqua')
                         wrapper_path=attempt/'LiveHost.swift';wrapper_path.write_text(wrapper)
