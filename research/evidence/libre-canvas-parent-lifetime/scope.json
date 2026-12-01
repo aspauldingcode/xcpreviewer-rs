@@ -1,0 +1,9 @@
+{
+  "observed_failure": "Both Mac APIs changed from ready to host-exited code0 between01:22 and01:32UTC; prior host starts around00:24-00:25 and source still contained3600s timer. Exact timer callback not instrumented.",
+  "change": "Removed fixed helper lifetime timer. Parent stdin EOF and request/shutdown deadlines remain.",
+  "long_session_beyond_one_hour_exercised": false,
+  "next": "Compare same host identity hash after >=3600 seconds without forcing refresh first.",
+  "source_files_preserved": true,
+  "ios_snapshots_not_rebuilt": true,
+  "browser_attempt": "No new browser check: prior headless session expired before dispatch; no page action executed. Actual native fixture capture/EOF is the new runtime coverage."
+}
