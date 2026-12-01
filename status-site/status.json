@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T18:21:12.604029+00:00",
+  "updated_at": "2026-12-01T18:28:54.748735+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Mac Glass Dark2x browser/native button round trip passes. Light2x actions change pixels and PNG shows Now playing/Pause/Saved; final view returns Paused/Play/Save, but exact tested-region restoration fails. Cause is unqualified; baseline/restored pixels must be retained before any fix or gate change. Previous Dark preference restored. iOS recapture remains unverified and off master awaiting awake-device test.",
+  "current_focus": "Canvas readback precision fix: identical-artifact browser reload exposed one-level pixel variation. Explicit frequent-readback context now passes exact Light/Dark reload and native Mac Glass button round trips; native bitmap bytes and PNG pixels restore exactly. No tolerance added. Exact glass compositor parity remains unqualified; iOS recapture stays unverified and off master awaiting awake-device test.",
   "milestones": [
     {
       "number": 1,

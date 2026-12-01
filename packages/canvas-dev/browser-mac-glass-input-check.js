@@ -16,6 +16,21 @@ async page => {
     return Array.from(c.getContext('2d').getImageData(100, 580, 320, 190).data);
   });
   const baseline = await region();
+  const exportArtifact = async (stage, sha) => {
+    const download = page.waitForEvent('download');
+    await page.evaluate(sha => {
+      const link = document.createElement('a');link.href = '/artifact/' + sha;
+      link.download = 'native-frame.bplist';link.click();
+    }, sha);
+    await (await download).saveAs('/Users/8amps/xcpreviewer-rs/output/playwright/mac-glass-' + before.frame.color_scheme + '-' + stage + '.bplist');
+  };
+  const exportFrame = async stage => {
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', {name: 'Screenshot PNG'}).click();
+    await (await download).saveAs('/Users/8amps/xcpreviewer-rs/output/playwright/mac-glass-' + before.frame.color_scheme + '-' + stage + '.png');
+  };
+  await exportFrame('baseline');
+  await exportArtifact('baseline', before.frame.sha256);
   const steps = [];
   async function click(label, x) {
     const previous = await session();
@@ -23,6 +38,8 @@ async page => {
     await canvas.click({position: {x, y: 369}});
     const receipt = await (await response).json();
     if (!receipt.ok) throw Error('Native input rejected: ' + JSON.stringify(receipt));
+    if (JSON.stringify(receipt.events) !== '["leftMouseDown","leftMouseUp"]')
+      throw Error('Native mouse event ordering mismatch');
     await page.mouse.move(550, 140);
     const next = await session();
     await page.waitForFunction(sha => document.querySelector('#canvas').dataset.artifactSha256 === sha,
@@ -39,13 +56,35 @@ async page => {
   await click('Save', 180);
   const saved = await region();
   if (JSON.stringify(saved) === JSON.stringify(playing)) throw Error('Save did not change native pixels');
-  const download = page.waitForEvent('download');
-  await page.getByRole('button', {name: 'Screenshot PNG'}).click();
-  await (await download).saveAs('/Users/8amps/xcpreviewer-rs/output/playwright/mac-glass-playing-saved.png');
+  await exportFrame('playing-saved');
   await click('Pause', 65);
   await click('Saved', 180);
   const restored = await region();
-  if (JSON.stringify(restored) !== JSON.stringify(baseline)) throw Error('Native label region did not restore');
+  const after = await session();
+  await page.evaluate(value => { window.__glassPixelDiagnostic = value; },
+    {baseline, restored, baselineArtifact: before.frame.sha256, restoredArtifact: after.frame.sha256});
+  await exportFrame('restored');
+  await exportArtifact('restored', after.frame.sha256);
+  if (JSON.stringify(restored) !== JSON.stringify(baseline)) {
+    let pixels = 0, alphaPixels = 0, maxDelta = 0, darkMaskChanges = 0;
+    let left = 320, top = 190, right = -1, bottom = -1;
+    for (let i = 0; i < baseline.length; i += 4) {
+      let changed = false;
+      for (let c = 0; c < 4; c++) {
+        const delta = Math.abs(baseline[i + c] - restored[i + c]);
+        maxDelta = Math.max(maxDelta, delta);changed ||= delta !== 0;
+      }
+      if (!changed) continue;
+      const x = (i / 4) % 320, y = Math.floor(i / 4 / 320);
+      pixels++;left = Math.min(left, x);right = Math.max(right, x);
+      top = Math.min(top, y);bottom = Math.max(bottom, y);
+      if (baseline[i + 3] !== restored[i + 3]) alphaPixels++;
+      const dark = a => a[i] < 60 && a[i + 1] < 60 && a[i + 2] < 60 && a[i + 3] > 127;
+      if (dark(baseline) !== dark(restored)) darkMaskChanges++;
+    }
+    throw Error('Native label region did not restore: ' + JSON.stringify({scheme: before.frame.color_scheme,
+      pixels, alphaPixels, maxDelta, darkMaskChanges, bounds: [left + 100, top + 580, right + 100, bottom + 580], steps}));
+  }
   return {classification: 'actual Chromium/WASM -> owned AppKit mouse events -> native SwiftUI state',
     nativeScale: before.frame.scale, scheme: before.frame.color_scheme,
     sameHostAndGeneration: true, labelPixelsRestored: true, steps,

@@ -19777,5 +19777,16 @@
       "root_cause_qualified": false,
       "preference_restored": "dark"
     }
+  },
+  "canvas_readback_checkpoint": {
+    "updated_at": "2026-12-01T18:28:54.748735+00:00",
+    "evidence": "research/evidence/libre-canvas-canvas-readback",
+    "same_artifact_before_fix_changed_channels": 26,
+    "max_delta": 1,
+    "explicit_frequent_readback": true,
+    "after_fix_light_dark_exact_reload_and_native_round_trip": true,
+    "native_and_png_full_restoration_equal": true,
+    "tolerance_added": false,
+    "ios_recapture_verified": false
   }
 }

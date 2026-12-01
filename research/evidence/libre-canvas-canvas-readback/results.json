@@ -1,0 +1,201 @@
+{
+  "observed_at": "2026-12-01T18:28:54.748735+00:00",
+  "classification": "actual Chromium/WASM/native owned AppKit interaction and browser-only controls",
+  "before_fix": {
+    "native_input_failure": {
+      "pixels": 22,
+      "max_channel_delta": 1,
+      "alpha_pixel_changes": 0,
+      "dark_mask_changes": 0,
+      "png_baseline_restored_all_pixels_equal": true
+    },
+    "same_artifact_reload": {
+      "classification": "actual browser reload of identical native artifact; no native input",
+      "sameArtifact": true,
+      "channels": 26,
+      "maxDelta": 1
+    },
+    "detached_canvas_control": {
+      "classification": "browser-only detached canvas; no native input",
+      "results": [
+        {
+          "willReadFrequently": false,
+          "repeated": {
+            "channels": 0,
+            "maxDelta": 0
+          },
+          "afterPNG": {
+            "channels": 0,
+            "maxDelta": 0
+          }
+        },
+        {
+          "willReadFrequently": true,
+          "repeated": {
+            "channels": 0,
+            "maxDelta": 0
+          },
+          "afterPNG": {
+            "channels": 0,
+            "maxDelta": 0
+          }
+        }
+      ]
+    },
+    "retained_pre_fix_cohort": {
+      "classification": "actual Chromium/WASM -> owned AppKit mouse events -> native SwiftUI state",
+      "nativeScale": 2,
+      "scheme": "light",
+      "sameHostAndGeneration": true,
+      "labelPixelsRestored": true,
+      "steps": [
+        {
+          "label": "Play",
+          "revision": 32,
+          "eventSequence": 2
+        },
+        {
+          "label": "Save",
+          "revision": 33,
+          "eventSequence": 4
+        },
+        {
+          "label": "Pause",
+          "revision": 34,
+          "eventSequence": 6
+        },
+        {
+          "label": "Saved",
+          "revision": 35,
+          "eventSequence": 8
+        }
+      ],
+      "privateInputParity": false,
+      "exactGlassCompositorParity": false
+    }
+  },
+  "change": "Compose actual canvas with getContext(2d, {willReadFrequently:true}); no numerical tolerance introduced.",
+  "after_fix": {
+    "light_reload": {
+      "classification": "actual browser reload/readback of identical native artifact; no native input",
+      "scheme": "light",
+      "sameNativeSession": true,
+      "rounds": [
+        {
+          "changedChannels": 0,
+          "maxDelta": 0,
+          "willReadFrequently": true
+        },
+        {
+          "changedChannels": 0,
+          "maxDelta": 0,
+          "willReadFrequently": true
+        }
+      ]
+    },
+    "dark_reload": {
+      "classification": "actual browser reload/readback of identical native artifact; no native input",
+      "scheme": "dark",
+      "sameNativeSession": true,
+      "rounds": [
+        {
+          "changedChannels": 0,
+          "maxDelta": 0,
+          "willReadFrequently": true
+        },
+        {
+          "changedChannels": 0,
+          "maxDelta": 0,
+          "willReadFrequently": true
+        }
+      ]
+    },
+    "light_native_input": {
+      "classification": "actual Chromium/WASM -> owned AppKit mouse events -> native SwiftUI state",
+      "nativeScale": 2,
+      "scheme": "light",
+      "sameHostAndGeneration": true,
+      "labelPixelsRestored": true,
+      "steps": [
+        {
+          "label": "Play",
+          "revision": 38,
+          "eventSequence": 2
+        },
+        {
+          "label": "Save",
+          "revision": 39,
+          "eventSequence": 4
+        },
+        {
+          "label": "Pause",
+          "revision": 40,
+          "eventSequence": 6
+        },
+        {
+          "label": "Saved",
+          "revision": 41,
+          "eventSequence": 8
+        }
+      ],
+      "privateInputParity": false,
+      "exactGlassCompositorParity": false
+    },
+    "dark_native_input": {
+      "classification": "actual Chromium/WASM -> owned AppKit mouse events -> native SwiftUI state",
+      "nativeScale": 2,
+      "scheme": "dark",
+      "sameHostAndGeneration": true,
+      "labelPixelsRestored": true,
+      "steps": [
+        {
+          "label": "Play",
+          "revision": 43,
+          "eventSequence": 2
+        },
+        {
+          "label": "Save",
+          "revision": 44,
+          "eventSequence": 4
+        },
+        {
+          "label": "Pause",
+          "revision": 45,
+          "eventSequence": 6
+        },
+        {
+          "label": "Saved",
+          "revision": 46,
+          "eventSequence": 8
+        }
+      ],
+      "privateInputParity": false,
+      "exactGlassCompositorParity": false
+    },
+    "light_retained_comparison": {
+      "native_extent": [
+        1200,
+        736
+      ],
+      "native_bitmap_all_bytes_equal": true,
+      "png_extent": [
+        1200,
+        800
+      ],
+      "png_all_pixels_equal": true
+    },
+    "dark_retained_comparison": {
+      "native_extent": [
+        1200,
+        736
+      ],
+      "native_bitmap_all_bytes_equal": true,
+      "png_extent": [
+        1200,
+        800
+      ],
+      "png_all_pixels_equal": true
+    }
+  },
+  "scope": "Implicit readback path variation reproduced on identical artifact. GPU/CPU backend transition was not directly instrumented. Chromium/macOS27 only; full Liquid Glass compositor parity and private input protocol remain unqualified. No iOS/device action."
+}
