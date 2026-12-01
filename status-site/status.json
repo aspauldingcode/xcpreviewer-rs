@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T19:47:34.845869+00:00",
+  "updated_at": "2026-12-01T22:33:45.428562+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "No-phone route qualified: public UIKit/SwiftUI runs locally through Mac Catalyst27/SDK27.2, capturing exact390\u00d7640pt in Light/Dark2x and Light1x. RootView source passes read-only Catalyst typecheck. This is iPad compatibility with Mac safe areas, not exact iPhone rendering; browser backend/input integration remains open. Real-phone work stays paused; no Simulator used.",
+  "current_focus": "Phone-free UIKit browser preview works locally through Mac Catalyst27/SDK27.2: native Light/Dark/browser Auto, true1x/2x, PNG export and source rebuild/failure recovery tested. iPad compatibility with Mac safe areas; snapshot only, exact iPhone semantics/input remain open. Real-phone work paused; no Simulator.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Phone-free UIKit browser preview passes",
+      "detail": "Phone-free UIKit browser preview works locally through Mac Catalyst27/SDK27.2: native Light/Dark/browser Auto, true1x/2x, PNG export and source rebuild/failure recovery tested. iPad compatibility with Mac safe areas; snapshot only, exact iPhone semantics/input remain open. Real-phone work paused; no Simulator."
+    },
     {
       "date": "2026-11-14",
       "title": "OS/SDK27 native counter, independent appearance and Retina pass",

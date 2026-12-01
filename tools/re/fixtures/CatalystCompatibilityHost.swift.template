@@ -25,7 +25,7 @@ import Darwin
    let format=UIGraphicsImageRendererFormat();format.scale=__SCALE__;format.opaque=true;format.preferredRange = .standard
    var drawn=false
    let image=UIGraphicsImageRenderer(bounds:host.view.bounds,format:format).image{_ in drawn=host.view.drawHierarchy(in:host.view.bounds,afterScreenUpdates:true)}
-   do { guard let png=image.pngData() else {throw Failure.noPNG};try png.write(to:URL(fileURLWithPath:__OUTPUT__),options:.atomic) }
+   do { guard let png=image.pngData() else {throw Failure.noPNG};try png.write(to:URL(fileURLWithPath:__OUTPUT__),options:.atomic);try writeBitmap(image) }
    catch {record(["phase":"encodeFailure"]);Darwin.exit(4)}
    record(["phase":"captured","drawSucceeded":drawn,"pointWidth":host.view.bounds.width,"pointHeight":host.view.bounds.height,"windowWidth":window.bounds.width,"windowHeight":window.bounds.height,"scale":image.scale,"applicationState":UIApplication.shared.applicationState.rawValue,"idiom":UIDevice.current.userInterfaceIdiom.rawValue,"nativeScreenScale":window.screen.scale,"safeAreaTop":host.view.safeAreaInsets.top,"safeAreaBottom":host.view.safeAreaInsets.bottom])
    Darwin.exit(drawn ? 0 : 6)
@@ -33,4 +33,17 @@ import Darwin
  }
  enum Failure:Error {case noPNG}
 }
+@MainActor func writeBitmap(_ image:UIImage) throws {
+ guard let cg=image.cgImage else {throw BitmapFailure.noImage}
+ let width=cg.width,height=cg.height,stride=width*4
+ var pixels=Data(count:stride*height)
+ try pixels.withUnsafeMutableBytes { bytes in
+  guard let space=CGColorSpace(name:CGColorSpace.sRGB),let context=CGContext(data:bytes.baseAddress,width:width,height:height,bitsPerComponent:8,bytesPerRow:stride,space:space,bitmapInfo:CGImageAlphaInfo.premultipliedFirst.rawValue|CGBitmapInfo.byteOrder32Little.rawValue) else {throw BitmapFailure.noContext}
+  context.draw(cg,in:CGRect(x:0,y:0,width:width,height:height))
+ }
+ let bitmap:[String:Any]=["data":pixels,"width":width,"height":height,"bytesPerRow":stride,"bitmapInfo":8194,"bitsPerPixel":32,"bitsPerComponent":8,"byteOrder":"little","colorSpace":"kCGColorSpaceSRGB"]
+ let value:[String:Any]=["bitmapDescription":bitmap,"selectableRegions":[Any](),"snapshotCornerRadius":0,"scaleFactor":__SCALE__]
+ try PropertyListSerialization.data(fromPropertyList:value,format:.binary,options:0).write(to:URL(fileURLWithPath:__BPLIST__),options:.atomic)
+}
+enum BitmapFailure:Error {case noImage,noContext}
 @MainActor func record(_ value:[String:Any]) {var payload=value;payload["nonce"]="__NONCE__";payload["scheme"]="__SCHEME_NAME__";try? JSONSerialization.data(withJSONObject:payload).write(to:URL(fileURLWithPath:__RECEIPT__),options:.atomic)}

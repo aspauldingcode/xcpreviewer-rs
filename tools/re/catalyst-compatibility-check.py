@@ -30,7 +30,7 @@ def main():
         app=work/'Probe.app';mac=app/'Contents/MacOS';mac.mkdir(parents=True)
         png=work/'capture.png';receipt=work/'receipt.json'
         host=(ROOT/'tools/re/fixtures/CatalystCompatibilityHost.swift.template').read_text()
-        values={'__FACTORY__':args.factory,'__WIDTH__':str(args.width),'__HEIGHT__':str(args.height),'__SCALE__':str(args.scale),'__SCHEME__':'.'+args.scheme,'__SCHEME_NAME__':args.scheme,'__NONCE__':nonce,'__OUTPUT__':json.dumps(str(png),ensure_ascii=False),'__RECEIPT__':json.dumps(str(receipt),ensure_ascii=False)}
+        values={'__FACTORY__':args.factory,'__WIDTH__':str(args.width),'__HEIGHT__':str(args.height),'__SCALE__':str(args.scale),'__SCHEME__':'.'+args.scheme,'__SCHEME_NAME__':args.scheme,'__NONCE__':nonce,'__BPLIST__':json.dumps(str(work/'capture.bplist'),ensure_ascii=False),'__OUTPUT__':json.dumps(str(png),ensure_ascii=False),'__RECEIPT__':json.dumps(str(receipt),ensure_ascii=False)}
         for key,value in values.items():host=host.replace(key,value)
         (work/'Host.swift').write_text(host)
         (app/'Contents/Info.plist').write_bytes(plistlib.dumps(dict(CFBundleIdentifier='com.aspauldingcode.librecanvas.catalystprobe',CFBundleName='Libre Canvas UIKit Compatibility',CFBundleExecutable='Probe',CFBundlePackageType='APPL',CFBundleVersion='1',CFBundleShortVersionString='1.0',CFBundleSupportedPlatforms=['MacOSX'],LSMinimumSystemVersion='27.0',MinimumOSVersion='27.0',UIDeviceFamily=[2],UIApplicationSceneManifest={'UIApplicationSupportsMultipleScenes':True},NSHighResolutionCapable=True,LSUIElement=True)))

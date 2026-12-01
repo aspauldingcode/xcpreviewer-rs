@@ -47,10 +47,11 @@ class Session:
         self.source = Path(source).resolve(strict=True)
         self.work = Path(work).resolve(); self.work.mkdir(parents=True, exist_ok=True)
         self.factory, self.width, self.height = factory, width, height
-        if platform not in ['macos','ios']:raise ValueError('Unsupported platform')
+        if platform not in ['macos','ios','catalyst']:raise ValueError('Unsupported platform')
         if platform=='ios' and (not factory or not ios_device):raise ValueError('iOS requires a factory and an explicitly selected physical device')
+        if platform=='catalyst' and (not factory or ios_device):raise ValueError('Catalyst requires a factory and no device identifier')
         self.platform,self.ios_device=platform,ios_device
-        if platform=='ios':interactive=False
+        if platform in ['ios','catalyst']:interactive=False
         if interactive and not factory:raise ValueError('Interactive input requires a native SwiftUI factory')
         self.interactive=interactive;self.host=None;self.pending_host=None
         self.extra_sources = extra_sources or []; self.project = project
@@ -60,6 +61,9 @@ class Session:
         self.config = dict(appearance='auto', color_scheme='light', scale=2,
                            chrome=bool(factory), width=width, height=height, device='desktop')
         if platform=='ios':self.config.update(chrome=False,device='physical-ios')
+        if platform=='catalyst':
+            self.config['chrome']=False
+            self.devices['desktop']=dict(self.devices['desktop'],name='UIKit viewport (Catalyst)',point_width=width,point_height=height,evidence='Public UIKit hosting-view bounds; Mac Catalyst iPad compatibility, not iPhone semantics')
         self.active_settings = dict(self.config); self.active_extras=[]
         self.active_project = dict(project) if project else None
         self.tools = dict(clang=clang, wasm_ld=wasm_ld, node=node)
@@ -130,6 +134,7 @@ class Session:
                 profile=self.devices[current['device']];current.update(width=profile['point_width'],height=profile['point_height'],chrome=False)
             elif current['device']!=self.config['device']:
                 current.update(width=self.width,height=self.height,chrome=True)
+            if self.platform=='catalyst':current['chrome']=False
             if current['appearance'] not in ['auto','light','dark'] or current['color_scheme'] not in ['light','dark']:
                 raise ValueError('Choose Auto, Light or Dark')
             if type(current['scale']) is not int or current['scale'] not in [1,2] or type(current['chrome']) is not bool:
@@ -254,7 +259,11 @@ class Session:
                     if self.active_project.get('default_isolation') in ['MainActor','nonisolated']:
                         command+=['--default-isolation',self.active_project['default_isolation']]
                 with native_controller(wait_seconds=9,cancelled=self.stopped):
-                    if self.interactive:
+                    if self.platform=='catalyst':
+                        from catalyst_capture import capture
+                        data,receipt=capture(self.command,source,extra_paths,factory,attempt,settings['width'],body_height,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'))
+                        output.write_bytes(data)
+                    elif self.interactive:
                         wrapper=(ASSETS/'LiveHost.swift.template').read_text().replace('__PREVIEW_CONTENT__','('+factory+'()).environment(\\.colorScheme, .'+settings['color_scheme']+')').replace('__APPEARANCE__','.darkAqua' if settings['color_scheme']=='dark' else '.aqua')
                         wrapper_path=attempt/'LiveHost.swift';wrapper_path.write_text(wrapper)
                         executable=attempt/'live-host'
@@ -288,6 +297,7 @@ class Session:
                              source_sha256=digest, sha256=sha(data),
                              producer=receipt['producer'], compiler_version=receipt['compiler_version'], deployment_target=receipt.get('deployment_target',platform.machine()+'-apple-macos27.0'),sdk_version=receipt.get('sdk_version'),factory=factory,
                              compiled_source_sha256=receipt['source_sha256'], app_entry_attributes_removed=removed, preview_blocks_removed=preview_blocks_removed)
+                if self.platform=='catalyst':frame.update(runtime_idiom=receipt['runtime_idiom'],safe_area_top=receipt['safe_area_top'],safe_area_bottom=receipt['safe_area_bottom'])
             else:
                 if not text.isascii() or len(text) > 4096:
                     raise ValueError('Portable mode currently accepts one primary-layer expression (4 KiB ASCII)')
@@ -527,10 +537,10 @@ def main():
     p.add_argument('--work-dir', type=Path); default_clang, default_ld = find_llvm()
     p.add_argument('--clang', default=default_clang)
     p.add_argument('--wasm-ld', default=default_ld); p.add_argument('--node', default=shutil.which('node'))
-    p.add_argument('--native-factory', help='SwiftUI factory or zero-argument View constructor; Mac live host or physical iOS snapshot')
+    p.add_argument('--native-factory', help='SwiftUI factory or zero-argument View constructor; Mac live host, local Catalyst or physical iOS snapshot')
     p.add_argument('--width', type=int, default=600); p.add_argument('--height', type=int, default=400)
     p.add_argument('--target'); p.add_argument('--title')
-    p.add_argument('--platform',choices=['macos','ios'],default='macos')
+    p.add_argument('--platform',choices=['macos','ios','catalyst'],default='macos')
     p.add_argument('--ios-device',help='Explicit paired physical iOS27+ device identifier; no Simulator')
     p.add_argument('--interactive',action='store_true',default=True,help='Owned persistent AppKit host with native mouse input; Mac SwiftUI only')
     p.add_argument('--snapshot',action='store_false',dest='interactive',help='Use public ImageRenderer snapshots instead of native input')
