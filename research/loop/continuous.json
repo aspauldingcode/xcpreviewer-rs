@@ -19752,11 +19752,12 @@
     "locked_device_passcode_required": true,
     "experimental_server57954_stopped": true,
     "stable_ios_template_preserved": true,
-    "tests": 33,
+    "tests": 36,
     "mocked_browser_checks": true,
     "next": "Wait for phone awake/unlocked and kept foreground during the test; do not retry relocked launch unchanged. Start fresh57954 IOSTimer server. Latest producer compiled/installed but its new error receipts are not yet runtime-qualified. Verify bootstrap nonblank, two actual same-process recaptures and native tick pixels, then actual browser/PNG and negative controls. No master merge before success.",
     "latest_debug_evidence": "research/evidence/libre-canvas-ios-recapture-debug",
     "native_partial": "Request/process receipt checks reached PNG conversion once, but image was black grayscale and conversion failed. No accepted native recapture; no tick/state preservation proof.",
-    "changes": "Timeout>=5; correct copy-to directory and basename; Gray/RGB ICC conversion; structured errors; foreground/draw/standard-range producer guards; bounded native error receipts and metadata polling."
+    "changes": "Timeout>=5; correct copy-to directory and basename; Gray/RGB ICC conversion; structured errors; foreground/draw/standard-range producer guards; bounded native error receipts and metadata polling.",
+    "polling_controls": "Synthetic expected-node deadline, unrelated-node and permission failures pass; native producer not exercised."
   }
 }

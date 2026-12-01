@@ -1,0 +1,12 @@
+{
+  "classification": "synthetic CLI transport failures; no physical device exercised",
+  "checks": {
+    "expected_reply_node_7000_retries_until_deadline": true,
+    "unrelated_node_7000_fails_without_retry": true,
+    "permission_error_fails_without_retry": true
+  },
+  "suite": "python3 -W error::ResourceWarning -m unittest discover -p test_*.py -q",
+  "suite_tests": 36,
+  "suite_passed": true,
+  "native_recapture_verified": false
+}

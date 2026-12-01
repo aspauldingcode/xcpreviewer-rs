@@ -54,6 +54,31 @@ class RecaptureTests(unittest.TestCase):
     def test_inactive_capture_rejected(self):self.run_capture(inactive=True)
     def test_restarted_process_rejected(self):self.run_capture(wrong_process=True)
 
+class RecapturePollingTests(unittest.TestCase):
+    """Synthetic CLI failures; no device or native producer is exercised."""
+    def poll_failure(self, message, clock, expected_attempts):
+        from unittest.mock import patch
+        from ios_capture import recapture
+        calls=[]
+        context=dict(device='owned',bundle='owned.bundle',build='build',process='process',scale=2,receipt={})
+        with tempfile.TemporaryDirectory() as tmp:
+            def command(args,**kwargs):
+                if 'from' in args:
+                    calls.append(args)
+                    source=args[args.index('--source')+1]
+                    raise RuntimeError(message.format(source=source))
+                return b''
+            with patch('ios_capture.time.monotonic',side_effect=clock),patch('ios_capture.time.sleep') as sleep:
+                with self.assertRaises(RuntimeError):recapture(command,context,tmp)
+            self.assertEqual(len(calls),expected_attempts)
+            self.assertEqual(sleep.call_count,expected_attempts-1)
+    def test_expected_missing_node_stops_at_deadline(self):
+        self.poll_failure('Failed to retrieve the file node for {source}: error 7000',[0,1,11],2)
+    def test_unrelated_node_error_is_not_retried(self):
+        self.poll_failure('Failed to retrieve the file node for Documents/other.json: error 7000',[0],1)
+    def test_permission_error_is_not_retried(self):
+        self.poll_failure('Permission denied',[0],1)
+
 class ColorTests(unittest.TestCase):
     def test_invalid_icc_is_controlled_error(self):
         from PIL import Image

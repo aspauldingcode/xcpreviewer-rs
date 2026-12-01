@@ -14,3 +14,5 @@ Next test, while the paired phone stays unlocked and the owned preview app is fo
 4. Test the actual browser action and PNG, then review before merging to master. If the phone locks, stop repeated launch attempts and wait for an awake-device condition.
 
 The installed input tool's default runner target is15.6. An isolated target27 build produced a27-minimum app but a generated17-minimum Apple XCTest host. That host was not launched or patched. Do not use it under the27-only constraint.
+
+Transport polling controls: 36 unit/owned-I/O checks now pass, including synthetic expected-node deadline exhaustion, unrelated-node rejection and permission failure without retries. These controls do not exercise the physical producer. Native recapture remains unverified.
