@@ -1,0 +1,36 @@
+import SwiftUI
+import UIKit
+import Darwin
+@main @MainActor final class ProbeDelegate: UIResponder, UIApplicationDelegate {
+ func application(_ application: UIApplication, didFinishLaunchingWithOptions options:[UIApplication.LaunchOptionsKey:Any]? = nil) -> Bool {
+  DispatchQueue.main.asyncAfter(deadline:.now()+12) { record(["phase":"deadline"]);Darwin.exit(5) }
+  return true
+ }
+ func application(_ application:UIApplication, configurationForConnecting session:UISceneSession,options:UIScene.ConnectionOptions)->UISceneConfiguration {
+  let config=UISceneConfiguration(name:"Local UIKit",sessionRole:session.role);config.delegateClass=ProbeScene.self;return config
+ }
+}
+@MainActor final class ProbeScene: UIResponder, UIWindowSceneDelegate {
+ var window:UIWindow?
+ func scene(_ scene:UIScene,willConnectTo session:UISceneSession,options:UIScene.ConnectionOptions) {
+  guard let scene=scene as? UIWindowScene else { record(["phase":"noScene"]);Darwin.exit(3) }
+  let window=UIWindow(windowScene:scene),container=UIViewController(),host=UIHostingController(rootView:__FACTORY__().environment(\.colorScheme,__SCHEME__))
+  container.addChild(host);container.view.addSubview(host.view);host.view.translatesAutoresizingMaskIntoConstraints=false
+  NSLayoutConstraint.activate([host.view.widthAnchor.constraint(equalToConstant:__WIDTH__),host.view.heightAnchor.constraint(equalToConstant:__HEIGHT__),host.view.leadingAnchor.constraint(equalTo:container.view.leadingAnchor),host.view.topAnchor.constraint(equalTo:container.view.topAnchor)])
+  host.didMove(toParent:container);host.overrideUserInterfaceStyle = __SCHEME__;window.overrideUserInterfaceStyle = __SCHEME__
+  scene.sizeRestrictions?.minimumSize=CGSize(width:__WIDTH__,height:__HEIGHT__);scene.sizeRestrictions?.maximumSize=CGSize(width:__WIDTH__,height:__HEIGHT__)
+  window.rootViewController=container;self.window=window;window.makeKeyAndVisible()
+  DispatchQueue.main.asyncAfter(deadline:.now()+2) {
+   container.view.layoutIfNeeded();host.view.layoutIfNeeded()
+   let format=UIGraphicsImageRendererFormat();format.scale=__SCALE__;format.opaque=true;format.preferredRange = .standard
+   var drawn=false
+   let image=UIGraphicsImageRenderer(bounds:host.view.bounds,format:format).image{_ in drawn=host.view.drawHierarchy(in:host.view.bounds,afterScreenUpdates:true)}
+   do { guard let png=image.pngData() else {throw Failure.noPNG};try png.write(to:URL(fileURLWithPath:__OUTPUT__),options:.atomic) }
+   catch {record(["phase":"encodeFailure"]);Darwin.exit(4)}
+   record(["phase":"captured","drawSucceeded":drawn,"pointWidth":host.view.bounds.width,"pointHeight":host.view.bounds.height,"windowWidth":window.bounds.width,"windowHeight":window.bounds.height,"scale":image.scale,"applicationState":UIApplication.shared.applicationState.rawValue,"idiom":UIDevice.current.userInterfaceIdiom.rawValue,"nativeScreenScale":window.screen.scale,"safeAreaTop":host.view.safeAreaInsets.top,"safeAreaBottom":host.view.safeAreaInsets.bottom])
+   Darwin.exit(drawn ? 0 : 6)
+  }
+ }
+ enum Failure:Error {case noPNG}
+}
+@MainActor func record(_ value:[String:Any]) {var payload=value;payload["nonce"]="__NONCE__";payload["scheme"]="__SCHEME_NAME__";try? JSONSerialization.data(withJSONObject:payload).write(to:URL(fileURLWithPath:__RECEIPT__),options:.atomic)}

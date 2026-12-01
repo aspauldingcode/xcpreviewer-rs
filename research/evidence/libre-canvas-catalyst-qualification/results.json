@@ -1,0 +1,168 @@
+{
+  "observed_at": "2026-12-01T19:47:34.845869+00:00",
+  "evidence_level": "native local public UIKit/Mac Catalyst rendering qualification; not integrated browser functionality",
+  "sdk_target_supported": "iosmac / macabi",
+  "target": "arm64-apple-ios27.0-macabi",
+  "first_window_capture": {
+    "requested_points": [
+      390,
+      640
+    ],
+    "observed_points": [
+      391,
+      641
+    ],
+    "png_extent": [
+      782,
+      1282
+    ],
+    "rejected_as_exact_viewport": true,
+    "bottom_control_visibly_clipped": true
+  },
+  "route_change": "Public UIKit scene/container with an explicitly constrained UIHostingController child; snapshot the child view instead of the whole window.",
+  "native_runs": [
+    {
+      "classification": "native public UIKit on local Mac Catalyst; compatibility rendering",
+      "target": "arm64-apple-ios27.0-macabi",
+      "scheme": "light",
+      "requested_points": [
+        390,
+        640
+      ],
+      "scale": 2,
+      "real_phone_used": false,
+      "simulator_used": false,
+      "input_verified": false,
+      "browser_verified": false,
+      "passed": true,
+      "sdk": "27.2",
+      "macho_platform_and_floor_verified": true,
+      "owned_process_exit": 0,
+      "png_extent": [
+        780,
+        1280
+      ],
+      "background_rgb": [
+        255,
+        255,
+        255
+      ],
+      "draw_succeeded": true,
+      "idiom": 1,
+      "native_screen_scale": 2,
+      "window_points": [
+        391,
+        641
+      ],
+      "safe_area": [
+        41,
+        0
+      ],
+      "png_sha256": "49dd232917c2f02991538a7f92309d82b4ae6e7af7a8c512afd7a0eab57499de"
+    },
+    {
+      "classification": "native public UIKit on local Mac Catalyst; compatibility rendering",
+      "target": "arm64-apple-ios27.0-macabi",
+      "scheme": "dark",
+      "requested_points": [
+        390,
+        640
+      ],
+      "scale": 2,
+      "real_phone_used": false,
+      "simulator_used": false,
+      "input_verified": false,
+      "browser_verified": false,
+      "passed": true,
+      "sdk": "27.2",
+      "macho_platform_and_floor_verified": true,
+      "owned_process_exit": 0,
+      "png_extent": [
+        780,
+        1280
+      ],
+      "background_rgb": [
+        30,
+        30,
+        30
+      ],
+      "draw_succeeded": true,
+      "application_state": 0,
+      "idiom": 1,
+      "native_screen_scale": 2,
+      "window_points": [
+        391,
+        641
+      ],
+      "safe_area": [
+        41,
+        0
+      ],
+      "png_sha256": "e924196a6ef081fbe1b741fed50d0a59e664a5a0ddffdf4e4f8cacc78859d4fd"
+    },
+    {
+      "classification": "native public UIKit on local Mac Catalyst; compatibility rendering",
+      "target": "arm64-apple-ios27.0-macabi",
+      "scheme": "light",
+      "requested_points": [
+        390,
+        640
+      ],
+      "scale": 1,
+      "real_phone_used": false,
+      "simulator_used": false,
+      "input_verified": false,
+      "browser_verified": false,
+      "passed": true,
+      "sdk": "27.2",
+      "macho_platform_and_floor_verified": true,
+      "owned_process_exit": 0,
+      "png_extent": [
+        390,
+        640
+      ],
+      "background_rgb": [
+        255,
+        255,
+        255
+      ],
+      "draw_succeeded": true,
+      "application_state": 0,
+      "idiom": 1,
+      "native_screen_scale": 2,
+      "window_points": [
+        391,
+        641
+      ],
+      "safe_area": [
+        41,
+        0
+      ],
+      "png_sha256": "ed3ad3ac460cadbbdf87aa949fc243c73cbc288d39df372309d1c707f319fede"
+    }
+  ],
+  "light_dark_pngs_visually_inspected": true,
+  "invalid_viewport_rejected_before_native_work": true,
+  "user_project_read_only_typecheck": {
+    "classification": "read-only factory/source typecheck; not Xcode project build or runtime rendering",
+    "target": "arm64-apple-ios27.0-macabi",
+    "sdk": "27.2",
+    "swift_version": "5",
+    "default_isolation": "MainActor",
+    "source_files": 1,
+    "typecheck_exit": 0,
+    "source_manifest_hashes_unchanged": true,
+    "real_phone_used": false,
+    "simulator_used": false
+  },
+  "real_phone_used": false,
+  "simulator_used": false,
+  "limits": [
+    "iPad compatibility idiom; not exact iPhone semantics",
+    "Mac safe areas measured41top/0bottom, not phone safe-area verification",
+    "No input forwarding or button-action test",
+    "No browser integration or source hot reload tested",
+    "Full project destination/resources/scene behavior not tested",
+    "No exact glass compositor or full portable SwiftUI parity"
+  ]
+}
