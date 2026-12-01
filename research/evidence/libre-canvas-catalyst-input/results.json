@@ -1,0 +1,164 @@
+{
+  "updated_at": "2026-12-01T23:07:20.940362+00:00",
+  "classification": "actual public native AXPress -> persistent UIKit SwiftUI state and bitmap; actual in-app browser Fit click -> WASM canvas separately observed",
+  "native": {
+    "light": {
+      "classification": "actual local public AXPress -> persistent UIKit SwiftUI state -> native pixels",
+      "trace": [
+        {
+          "name": "task1",
+          "events": [
+            "AXPress"
+          ],
+          "sequence": 2,
+          "revision": 4,
+          "pixels": "df422643b14b74d28434f6ef600ce0b3f74862405c9ffd754f241d2d27754d8e"
+        },
+        {
+          "name": "task2",
+          "events": [
+            "AXPress"
+          ],
+          "sequence": 3,
+          "revision": 5,
+          "pixels": "16dc45def400f8c4b1b8894cba49794f0981d10223d8fd803eb4a69e8e293203"
+        },
+        {
+          "name": "reset",
+          "events": [
+            "AXPress"
+          ],
+          "sequence": 4,
+          "revision": 6,
+          "pixels": "cba7ad14831fff66d7f01aee06028e23a8a6c59e0db0ad892bec6370628e160d"
+        },
+        {
+          "name": "blank",
+          "status": 400,
+          "frame_retained": true
+        },
+        {
+          "name": "outside",
+          "status": 400,
+          "frame_retained": true
+        },
+        {
+          "name": "stale",
+          "status": 409,
+          "frame_retained": true
+        }
+      ],
+      "identity_preserved": true,
+      "generation_preserved": true,
+      "source_preserved": true,
+      "restored_full_native_pixels": true,
+      "phone_used": false,
+      "simulator_used": false,
+      "color_scheme": "light"
+    },
+    "dark": {
+      "classification": "actual local public AXPress -> persistent UIKit SwiftUI state -> native pixels",
+      "trace": [
+        {
+          "name": "task1",
+          "events": [
+            "AXPress"
+          ],
+          "sequence": 2,
+          "revision": 14,
+          "pixels": "f509ca1a8f212cc8ab39329d2749ed3b0b3d98c6440c670d2a35e23020b02814"
+        },
+        {
+          "name": "task2",
+          "events": [
+            "AXPress"
+          ],
+          "sequence": 3,
+          "revision": 15,
+          "pixels": "147b9910fdc3a617834da070c5e91d55077297ea1ddfa1684eebaddb96cdfc20"
+        },
+        {
+          "name": "reset",
+          "events": [
+            "AXPress"
+          ],
+          "sequence": 4,
+          "revision": 16,
+          "pixels": "9e252c69bd2227db8922bf2a47bbfadde6af3ea7f90cd5a377763c89aa618569"
+        },
+        {
+          "name": "blank",
+          "status": 400,
+          "frame_retained": true
+        },
+        {
+          "name": "outside",
+          "status": 400,
+          "frame_retained": true
+        },
+        {
+          "name": "stale",
+          "status": 409,
+          "frame_retained": true
+        }
+      ],
+      "identity_preserved": true,
+      "generation_preserved": true,
+      "source_preserved": true,
+      "restored_full_native_pixels": true,
+      "phone_used": false,
+      "simulator_used": false,
+      "color_scheme": "dark"
+    }
+  },
+  "browser": {
+    "route": "in-app browser CUA",
+    "port": 57959,
+    "scheme": "light",
+    "scale": 2,
+    "point_extent": [
+      390,
+      844
+    ],
+    "backing_extent": [
+      780,
+      1688
+    ],
+    "zoom": "Fit",
+    "task_check_observed": "0 of 3 -> 1 of 3",
+    "reset_observed": "1 of 3 -> 0 of 3",
+    "schedule_observed": "Today -> This week",
+    "revisions": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "same_host": true,
+    "diagnostic": "",
+    "readback_hash_instrumentation": "CUA read-only DOM scope does not expose getContext; no browser readback hash asserted"
+  },
+  "lifetime": {
+    "launchservices_probe_parent_eof_open_exit_code": 0,
+    "appearance_rebuild_old_process_exited": true,
+    "appearance_rebuild_old_work_removed": true,
+    "disposable_server_exit_native_app_exit_live_work_removed": true
+  },
+  "failures_retained": [
+    "In-process public UIKit accessibility walk:100 visited objects,0 accessible elements, no activation",
+    "Targeted Quartz mouse down/up: posting access true, no task state change; not implemented in product",
+    "Direct-launch persistent host AX window exposure intermittent; replaced by public LaunchServices launch/FIFOs",
+    "Activation executable was deleted with temporary build directory; now app/helper copied into owned live work",
+    "Early Reset/full-bitmap restoration assertions failed before foreground/state-commit delay and fixture initialization changes; final native Light/Dark full restoration asserts unchanged exact equality",
+    "Initial HTTP harness missing Origin rejected403 before native input",
+    "Unit capture fixture collided with active controller (one failure/six errors); its synthetic lock is now isolated. Real controller suite remains separate",
+    "CUA attempted canvas.getContext readback unavailable; browser result is visible state/artifact admission, not exact readback assertion"
+  ],
+  "unit_tests": 63,
+  "input_scope": "native accessibility semantic control activation, not raw mouse/touch/private Xcode input protocol",
+  "phone_used": false,
+  "simulator_used": false,
+  "user_project_modified": false,
+  "master_unit_tests": 49,
+  "publication_scope": "Stable physical iOS backend unchanged; experimental recapture excluded"
+}

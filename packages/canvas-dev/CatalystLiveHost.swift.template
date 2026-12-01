@@ -1,0 +1,57 @@
+import SwiftUI
+import UIKit
+import Darwin
+
+@main @MainActor final class CanvasDelegate:UIResponder,UIApplicationDelegate {
+ func application(_ application:UIApplication,didFinishLaunchingWithOptions options:[UIApplication.LaunchOptionsKey:Any]? = nil)->Bool {guard CommandLine.arguments.count==5,(1...2048).contains(__WIDTH__),(1...2048).contains(__HEIGHT__),[1,2].contains(__SCALE__),__WIDTH__*__HEIGHT__*__SCALE__*__SCALE__*4<=32*1024*1024 else{Darwin.exit(2)};try? Data(String(getpid()).utf8).write(to:URL(fileURLWithPath:CommandLine.arguments[4]).appendingPathComponent("host.pid"));return true}
+ func application(_ application:UIApplication,configurationForConnecting session:UISceneSession,options:UIScene.ConnectionOptions)->UISceneConfiguration {
+  let config=UISceneConfiguration(name:"Libre Canvas",sessionRole:session.role);config.delegateClass=CanvasScene.self;return config
+ }
+}
+@MainActor final class CanvasScene:UIResponder,UIWindowSceneDelegate {
+ var window:UIWindow?;var runner:CanvasRunner?
+ func scene(_ scene:UIScene,willConnectTo session:UISceneSession,options:UIScene.ConnectionOptions) {
+  guard let scene=scene as? UIWindowScene else{Darwin.exit(3)}
+  let window=UIWindow(windowScene:scene),container=UIViewController(),host=UIHostingController(rootView:__FACTORY__().environment(\.colorScheme,__SCHEME__))
+  container.addChild(host);container.view.addSubview(host.view);host.view.translatesAutoresizingMaskIntoConstraints=false
+  NSLayoutConstraint.activate([host.view.widthAnchor.constraint(equalToConstant:__WIDTH__),host.view.heightAnchor.constraint(equalToConstant:__HEIGHT__),host.view.leadingAnchor.constraint(equalTo:container.view.leadingAnchor),host.view.topAnchor.constraint(equalTo:container.view.topAnchor)])
+  host.didMove(toParent:container);host.overrideUserInterfaceStyle = __SCHEME__;window.overrideUserInterfaceStyle = __SCHEME__
+  scene.sizeRestrictions?.minimumSize=CGSize(width:__WIDTH__,height:__HEIGHT__);scene.sizeRestrictions?.maximumSize=CGSize(width:__WIDTH__,height:__HEIGHT__)
+  window.rootViewController=container;self.window=window;window.makeKeyAndVisible()
+  DispatchQueue.main.asyncAfter(deadline:.now()+2){self.runner=CanvasRunner(window:window,view:host.view);self.runner?.start()}
+ }
+}
+@MainActor final class CanvasRunner {
+ let window:UIWindow,view:UIView;let output:URL;let scale=__SCALE__
+ var buffer=Data(),pending=false;var timer:Timer?
+ init(window:UIWindow,view:UIView){self.window=window;self.view=view;output=URL(fileURLWithPath:CommandLine.arguments[4]).appendingPathComponent("frame.bplist")}
+ func start(){let flags=fcntl(STDIN_FILENO,F_GETFL);_ = fcntl(STDIN_FILENO,F_SETFL,flags|O_NONBLOCK);timer=Timer.scheduledTimer(withTimeInterval:0.016,repeats:true){[weak self] _ in MainActor.assumeIsolated{self?.poll()}}}
+ func reply(_ value:[String:Any]){if let data=try? JSONSerialization.data(withJSONObject:value){FileHandle.standardOutput.write(Data("XCPVJSON:".utf8)+data+Data([10]))}}
+ func poll(){
+  guard !pending else{return};var bytes=[UInt8](repeating:0,count:4096);let count=Darwin.read(STDIN_FILENO,&bytes,bytes.count)
+  if count==0{window.isHidden=true;Darwin.exit(0)}
+  if count>0{buffer.append(contentsOf:bytes.prefix(count))};if buffer.count>65536{Darwin.exit(2)}
+  guard let newline=buffer.firstIndex(of:10) else{return};let line=Data(buffer[..<newline]);buffer.removeSubrange(...newline)
+  guard let command=(try? JSONSerialization.jsonObject(with:line)) as? [String:Any],let id=command["id"] as? Int,command["action"] as? String == "capture" else{reply(["ok":false,"id":-1,"error":"Unsupported Catalyst command"]);return}
+  pending=true
+  DispatchQueue.main.asyncAfter(deadline:.now()+0.12){
+   defer{self.pending=false}
+   do {try self.capture();self.reply(["ok":true,"id":id,"native_pid":getpid(),"events":[String](),"event_sequence":0,"point_width":self.view.bounds.width,"point_height":self.view.bounds.height,"scale":self.scale,"native_backing_width":Int(self.view.bounds.width)*self.scale,"native_backing_height":Int(self.view.bounds.height)*self.scale,"window_width":self.window.bounds.width,"window_height":self.window.bounds.height,"runtime_idiom":UIDevice.current.userInterfaceIdiom.rawValue,"safe_area_top":self.view.safeAreaInsets.top,"safe_area_bottom":self.view.safeAreaInsets.bottom])}
+   catch{self.reply(["ok":false,"id":id,"error":String(describing:error)])}
+  }
+ }
+ func capture() throws {
+  view.superview?.layoutIfNeeded();view.layoutIfNeeded();let format=UIGraphicsImageRendererFormat();format.scale=CGFloat(scale);format.opaque=true;format.preferredRange = .standard
+  var drawn=false;let image=UIGraphicsImageRenderer(bounds:view.bounds,format:format).image{_ in drawn=view.drawHierarchy(in:view.bounds,afterScreenUpdates:true)}
+  guard drawn,let cg=image.cgImage else{throw Failure.capture};let width=cg.width,height=cg.height,stride=width*4
+  guard width==Int(view.bounds.width)*scale,height==Int(view.bounds.height)*scale else{throw Failure.capture}
+  var pixels=Data(count:stride*height)
+  try pixels.withUnsafeMutableBytes{bytes in
+   guard let space=CGColorSpace(name:CGColorSpace.sRGB),let context=CGContext(data:bytes.baseAddress,width:width,height:height,bitsPerComponent:8,bytesPerRow:stride,space:space,bitmapInfo:CGImageAlphaInfo.premultipliedFirst.rawValue|CGBitmapInfo.byteOrder32Little.rawValue) else{throw Failure.capture}
+   context.draw(cg,in:CGRect(x:0,y:0,width:width,height:height))
+  }
+  let bitmap:[String:Any]=["data":pixels,"width":width,"height":height,"bytesPerRow":stride,"bitmapInfo":8194,"bitsPerPixel":32,"bitsPerComponent":8,"byteOrder":"little","colorSpace":"kCGColorSpaceSRGB"]
+  try PropertyListSerialization.data(fromPropertyList:["bitmapDescription":bitmap,"selectableRegions":[Any](),"snapshotCornerRadius":0,"scaleFactor":scale],format:.binary,options:0).write(to:output,options:.atomic)
+ }
+ enum Failure:Error{case capture}
+}

@@ -1,10 +1,13 @@
 """Mac capture admission with synthetic host replies; native evidence is separate."""
 import plistlib
 import unittest
+from unittest.mock import patch
 import test_server as fixtures
 
 class Tests(unittest.TestCase):
-    def setUp(self):fixtures.Tests.setUp(self)
+    def setUp(self):
+        fixtures.Tests.setUp(self)
+        controller=patch.object(fixtures.server,'ROOT',self.root);controller.start();self.addCleanup(controller.stop)
     def ready(self):
         self.session.start();fixtures.wait_for(lambda:self.session.snapshot()['state']=='ready')
         class Host:

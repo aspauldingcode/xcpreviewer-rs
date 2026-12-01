@@ -51,7 +51,7 @@ class Session:
         if platform=='ios' and (not factory or not ios_device):raise ValueError('iOS requires a factory and an explicitly selected physical device')
         if platform=='catalyst' and (not factory or ios_device):raise ValueError('Catalyst requires a factory and no device identifier')
         self.platform,self.ios_device=platform,ios_device
-        if platform in ['ios','catalyst']:interactive=False
+        if platform=='ios':interactive=False
         if interactive and not factory:raise ValueError('Interactive input requires a native SwiftUI factory')
         self.interactive=interactive;self.host=None;self.pending_host=None
         self.extra_sources = extra_sources or []; self.project = project
@@ -92,7 +92,7 @@ class Session:
             value['devices'] = list(self.devices.values())
             value['protocol_version'] = 1
             value['platform'] = self.platform
-            value['can_capture_current'] = self.platform=='macos' and self.host is not None
+            value['can_capture_current'] = self.platform in ['macos','catalyst'] and self.host is not None
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
             try:
                 text, digest = self.read_source()
@@ -260,8 +260,24 @@ class Session:
                         command+=['--default-isolation',self.active_project['default_isolation']]
                 with native_controller(wait_seconds=9,cancelled=self.stopped):
                     if self.platform=='catalyst':
-                        from catalyst_capture import capture
-                        data,receipt=capture(self.command,source,extra_paths,factory,attempt,settings['width'],body_height,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'))
+                        from catalyst_capture import capture,prepare
+                        if self.interactive:
+                            from catalyst_host import CatalystHost
+                            executable,receipt,_=prepare(self.command,source,extra_paths,factory,attempt,settings['width'],body_height,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'),live=True)
+                            activator=attempt/'activate-control'
+                            self.command(['xcrun','swiftc','-target',platform.machine()+'-apple-macos27.0',str(ASSETS/'CatalystActivate.swift'),'-o',str(activator)],json_output=False,timeout=30)
+                            host_work=Path(tempfile.mkdtemp(prefix='catalyst-live-',dir=self.work))
+                            try:
+                                shutil.copytree(executable.parents[2],host_work/'UIKitCompatibility.app')
+                                shutil.copy2(activator,host_work/'activate-control')
+                                executable=host_work/'UIKitCompatibility.app/Contents/MacOS/UIKitCompatibility'
+                                self.pending_host=CatalystHost(executable,host_work,settings['width'],body_height,settings['scale'],host_work/'activate-control')
+                                live_receipt,data=self.pending_host.request('capture')
+                                receipt.update(payload_sha256=sha(data),runtime_idiom=live_receipt['runtime_idiom'],safe_area_top=live_receipt['safe_area_top'],safe_area_bottom=live_receipt['safe_area_bottom'])
+                            except Exception:
+                                if self.pending_host:self.pending_host.close();self.pending_host=None
+                                shutil.rmtree(host_work,ignore_errors=True);raise
+                        else:data,receipt=capture(self.command,source,extra_paths,factory,attempt,settings['width'],body_height,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'))
                         output.write_bytes(data)
                     elif self.interactive:
                         wrapper=(ASSETS/'LiveHost.swift.template').read_text().replace('__PREVIEW_CONTENT__','('+factory+'()).environment(\\.colorScheme, .'+settings['color_scheme']+')').replace('__APPEARANCE__','.darkAqua' if settings['color_scheme']=='dark' else '.aqua')
@@ -318,7 +334,7 @@ class Session:
                              allocation_sha256=receipt['allocation_sha256'])
             if len(data) > 64*1024*1024:
                 raise ValueError('Preview artifact exceeds 64 MiB')
-            if self.interactive and self.pending_host:frame.update(input_mode='appkit-mouse',live_host_id=self.pending_host.identity,native_backing_width=live_receipt['native_backing_width'],native_backing_height=live_receipt['native_backing_height'])
+            if self.interactive and self.pending_host:frame.update(input_mode='catalyst-accessibility' if self.platform=='catalyst' else 'appkit-mouse',live_host_id=self.pending_host.identity,native_backing_width=live_receipt['native_backing_width'],native_backing_height=live_receipt['native_backing_height'])
             frame['device_profile']=self.devices[settings['device']]
             if self.factory and mask_receipt:frame['screen_mask_sha256']=mask_receipt['sha256']
             frame.update(scale=settings['scale'], color_scheme=settings['color_scheme'],
@@ -329,7 +345,8 @@ class Session:
         x,y=value.get('x'),value.get('y')
         if any(type(v) not in [int,float] or not math.isfinite(v) for v in [x,y]):raise ValueError('Input coordinates must be finite points')
         with self.lock:
-            host=self.host;frame=dict(self.state['frame'] or {})
+            host=self.host;frame=dict(self.state['frame'] or {});generation=self.state['generation']
+            if self.state['state']!='ready':raise FileExistsError('Wait for the current build before input')
             if not host or frame.get('live_host_id')!=value.get('live_host_id'):raise FileExistsError('Native view changed; wait for the current preview')
             if not(0<=x<host.width and 0<=y<host.height):raise ValueError('Input lies outside the preview content')
             mask_data=self.blobs.get(frame.get('screen_mask_sha256'))
@@ -342,7 +359,7 @@ class Session:
         bitmap=plistlib.loads(data)['bitmapDescription']
         if bitmap['width']!=host.width*host.scale or bitmap['height']!=host.height*host.scale or len(bitmap['data'])!=host.width*host.height*host.scale**2*4:raise ValueError('Native input returned invalid extent')
         with self.lock:
-            if self.host is not host:raise FileExistsError('Native view changed during input; result discarded')
+            if self.host is not host or self.state['state']!='ready' or self.state['generation']!=generation:raise FileExistsError('Native view changed during input; result discarded')
             frame.update(sha256=sha(data),input_event_sequence=receipt['event_sequence'])
             mask=frame.get('screen_mask_sha256')
             if mask in self.blobs:blob=self.blobs.pop(mask);self.blobs[mask]=blob
@@ -354,7 +371,7 @@ class Session:
     def capture_current(self,value):
         with self.lock:
             host=self.host;frame=dict(self.state['frame'] or {});generation=self.state['generation']
-            if self.platform!='macos' or not host:raise ValueError('A live Mac preview is required')
+            if self.platform not in ['macos','catalyst'] or not host:raise ValueError('A live Mac or Catalyst preview is required')
             if self.state['state']!='ready':raise FileExistsError('Wait for the current build before capturing')
             if frame.get('live_host_id')!=host.identity or value.get('live_host_id')!=host.identity or value.get('expected_frame_sha256')!=frame.get('sha256'):
                 raise FileExistsError('Preview changed; capture the current view')
@@ -542,8 +559,8 @@ def main():
     p.add_argument('--target'); p.add_argument('--title')
     p.add_argument('--platform',choices=['macos','ios','catalyst'],default='macos')
     p.add_argument('--ios-device',help='Explicit paired physical iOS27+ device identifier; no Simulator')
-    p.add_argument('--interactive',action='store_true',default=True,help='Owned persistent AppKit host with native mouse input; Mac SwiftUI only')
-    p.add_argument('--snapshot',action='store_false',dest='interactive',help='Use public ImageRenderer snapshots instead of native input')
+    p.add_argument('--interactive',action='store_true',default=True,help='Persistent Mac AppKit or Catalyst accessibility host; rebuild resets state')
+    p.add_argument('--snapshot',action='store_false',dest='interactive',help='Use native snapshots instead of persistent input')
     a = p.parse_args()
     work = a.work_dir or Path.home()/'.cache/libre-canvas'/sha(str(a.source.resolve()).encode())[:16]
     source,extra_sources,project=resolve_source(a.source,a.native_factory or 'makePreview',a.target)
