@@ -16,3 +16,5 @@ Next test, while the paired phone stays unlocked and the owned preview app is fo
 The installed input tool's default runner target is15.6. An isolated target27 build produced a27-minimum app but a generated17-minimum Apple XCTest host. That host was not launched or patched. Do not use it under the27-only constraint.
 
 Transport polling controls: 36 unit/owned-I/O checks now pass, including synthetic expected-node deadline exhaustion, unrelated-node rejection and permission failure without retries. These controls do not exercise the physical producer. Native recapture remains unverified.
+
+User paused real-phone use. Local iOS watchers57951–57953 and experimental57954 are stopped. Do not query, install, launch or capture on the phone until explicitly resumed. The pending unlock request is cancelled. A bounded startup journal/filtering reader passes SDK27 typecheck and local tests but has no phone runtime evidence. Continue on local Mac/SDK/portable routes.

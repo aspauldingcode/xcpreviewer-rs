@@ -19745,20 +19745,25 @@
   "ios_recapture_draft_checkpoint": {
     "updated_at": "2026-12-01T05:38:07.225865+00:00",
     "evidence": "research/evidence/libre-canvas-ios-recapture-qualification",
-    "status": "draft; native attempts exposed transport/producer errors; latest launch blocked by relock",
+    "status": "real-phone work paused by user; native recapture unverified",
     "native_recapture_verified": false,
     "sdk27_only_input_runner_qualified": false,
     "generated_xctest_host_min_os": "17.0",
-    "locked_device_passcode_required": true,
+    "locked_device_passcode_required": false,
     "experimental_server57954_stopped": true,
     "stable_ios_template_preserved": true,
-    "tests": 36,
+    "tests": 51,
     "mocked_browser_checks": true,
-    "next": "Wait for phone awake/unlocked and kept foreground during the test; do not retry relocked launch unchanged. Start fresh57954 IOSTimer server. Latest producer compiled/installed but its new error receipts are not yet runtime-qualified. Verify bootstrap nonblank, two actual same-process recaptures and native tick pixels, then actual browser/PNG and negative controls. No master merge before success.",
+    "next": "No real-phone queries/builds/install/launch/capture/input. Continue Mac/local SDK/original portable work; retain unverified startup diagnostics only on development. Resume phone use only on explicit user request.",
     "latest_debug_evidence": "research/evidence/libre-canvas-ios-recapture-debug",
     "native_partial": "Request/process receipt checks reached PNG conversion once, but image was black grayscale and conversion failed. No accepted native recapture; no tick/state preservation proof.",
     "changes": "Timeout>=5; correct copy-to directory and basename; Gray/RGB ICC conversion; structured errors; foreground/draw/standard-range producer guards; bounded native error receipts and metadata polling.",
-    "polling_controls": "Synthetic expected-node deadline, unrelated-node and permission failures pass; native producer not exercised."
+    "polling_controls": "Synthetic expected-node deadline, unrelated-node and permission failures pass; native producer not exercised.",
+    "real_phone_use_paused": true,
+    "unlock_request_pending": false,
+    "last_before_pause_passcode_required": false,
+    "actual_foreground_verified": false,
+    "latest_native_bootstrap_receipt_received": false
   },
   "mac_glass_input_checkpoint": {
     "updated_at": "2026-12-01T13:38:28.479033+00:00",
@@ -19821,5 +19826,18 @@
     "queued_build_cancelled_on_close": true,
     "close_ms": 39,
     "competing_owner_retained": true
+  },
+  "real_phone_pause_checkpoint": {
+    "updated_at": "2026-12-01T19:17:27.446189+00:00",
+    "evidence": "research/evidence/libre-canvas-phone-pause",
+    "paused_by_user": true,
+    "local_ios_services_stopped": [
+      57951,
+      57952,
+      57953
+    ],
+    "experimental57954_stopped": true,
+    "phone_commands_after_pause": false,
+    "resume_requires_explicit_user_request": true
   }
 }

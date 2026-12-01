@@ -4,6 +4,19 @@ import datetime, hashlib, json, plistlib, shutil, time, secrets, io
 
 BUNDLE = 'com.aspauldingcode.librecanvas.preview'
 
+def startup_summary(path,build):
+    value=json.loads(Path(path).read_text())
+    if not isinstance(value,dict) or value.get('build')!=build:return None
+    events=value.get('events')
+    if not isinstance(events,list) or not events or not isinstance(events[-1],dict):return None
+    event=events[-1];phase=event.get('phase')
+    if phase not in ['appInit','viewAppeared','serveEntered','serveAfterDelay','serveCancelled','initialAttempt','initialError']:return None
+    result={'phase':phase}
+    for key,limit in [('applicationState',2),('foregroundScenes',64),('keyWindows',64)]:
+        item=event.get(key)
+        if type(item) is int and 0<=item<=limit:result[key]=item
+    return result
+
 def capture(command, source, extras, factory, work, device, scheme, scale, *, swift_version="6", default_isolation=None):
     work=Path(work); app=work/'LibreCanvas.app';app.mkdir()
     bundle=BUNDLE+'.'+hashlib.sha256(str(work.parent).encode()).hexdigest()[:10]
@@ -53,7 +66,14 @@ def capture(command, source, extras, factory, work, device, scheme, scale, *, sw
             cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name+'.json','--destination',str(metadata)])
             break
         except RuntimeError as error:last=error;time.sleep(.5)
-    if not metadata.exists():raise RuntimeError('Physical app produced no snapshot receipt: '+str(last))
+    if not metadata.exists():
+        summary=None
+        try:
+            startup=work/'startup.json'
+            cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/startup.json','--destination',str(startup)])
+            summary=startup_summary(startup,build)
+        except (RuntimeError,OSError,ValueError):pass
+        raise RuntimeError('Physical app produced no snapshot receipt; startup='+json.dumps(summary)+': '+str(last))
     meta=json.loads(metadata.read_text())
     if meta.get('build')!=build or meta.get('request')!=output_name:raise ValueError('Physical capture receipt mismatch')
     if meta.get('captureError'):raise RuntimeError('Initial native iOS capture failed: '+str(meta['captureError']))

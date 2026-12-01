@@ -95,4 +95,19 @@ class ColorTests(unittest.TestCase):
             Image.new('RGBA',(2,2),(255,0,0,128)).save(path,icc_profile=profile)
             data,_,_=decode_png(path,1);self.assertEqual(plistlib.loads(data)['bitmapDescription']['data'][:4],bytes([0,0,128,128]))
 
+class StartupTests(unittest.TestCase):
+    def summary(self,value):
+        from ios_capture import startup_summary
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'startup.json';path.write_text(json.dumps(value));return startup_summary(path,'owned-build')
+    def test_current_build_scalars_only(self):
+        result=self.summary({'build':'owned-build','process':'private-process','events':[{'phase':'serveEntered','applicationState':1,'foregroundScenes':0,'keyWindows':0,'private':'omitted'}]})
+        self.assertEqual(result,{'phase':'serveEntered','applicationState':1,'foregroundScenes':0,'keyWindows':0})
+    def test_stale_build_and_unknown_phase_rejected(self):
+        self.assertIsNone(self.summary({'build':'stale','events':[{'phase':'appInit'}]}))
+        self.assertIsNone(self.summary({'build':'owned-build','events':[{'phase':'unknown private text'}]}))
+    def test_malformed_event_fields_not_reported(self):
+        self.assertIsNone(self.summary({'build':'owned-build','events':'invalid'}))
+        self.assertEqual(self.summary({'build':'owned-build','events':[{'phase':'appInit','applicationState':True,'foregroundScenes':-1,'keyWindows':1000}]}),{'phase':'appInit'})
+
 if __name__=='__main__':unittest.main()

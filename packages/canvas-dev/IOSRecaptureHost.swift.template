@@ -1,23 +1,29 @@
 import SwiftUI
 import UIKit
 
-@main struct LibreCanvasDeviceApp: App {
+@main @MainActor struct LibreCanvasDeviceApp: App {
     private let processIdentity = UUID().uuidString
     private enum CaptureFailure: Error { case inactive, noWindow, incompleteDraw, noPNG }
+    init() { startup("appInit", includeUI: false) }
     var body: some Scene {
         WindowGroup {
             (__PREVIEW_CONTENT__)
                 .environment(\.colorScheme, __SCHEME__)
                 .preferredColorScheme(__SCHEME__)
+                .onAppear { startup("viewAppeared") }
                 .task { await serve() }
         }
     }
     @MainActor private func serve() async {
+        startup("serveEntered")
         try? await Task.sleep(for: .seconds(2))
-        guard !Task.isCancelled else { return }
+        startup("serveAfterDelay")
+        guard !Task.isCancelled else { startup("serveCancelled"); return }
         for attempt in 0..<8 {
+            startup("initialAttempt")
             do { try capture(name: "__OUTPUT__"); break }
             catch {
+                startup("initialError")
                 if attempt == 7 { report(error: error, name: "__OUTPUT__") }
                 else { try? await Task.sleep(for: .milliseconds(250)) }
             }
@@ -45,6 +51,26 @@ import UIKit
                 }
             }
         }
+    }
+    private func startup(_ phase: String, includeUI: Bool = true) {
+        let folder = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let file = folder.appendingPathComponent("startup.json")
+        var events: [[String: Any]] = []
+        if phase != "appInit", let data = try? Data(contentsOf: file),
+           let previous = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+           previous["build"] as? String == "__BUILD__", let saved = previous["events"] as? [[String: Any]] { events = saved }
+        var event: [String: Any] = ["phase": phase, "time": Date().timeIntervalSince1970]
+        if includeUI {
+            let app = UIApplication.shared
+            let scenes = app.connectedScenes.compactMap { $0 as? UIWindowScene }
+            event["applicationState"] = app.applicationState.rawValue
+            event["foregroundScenes"] = scenes.filter { $0.activationState == .foregroundActive }.count
+            event["keyWindows"] = scenes.flatMap(\.windows).filter(\.isKeyWindow).count
+        }
+        events.append(event)
+        let value: [String: Any] = ["build": "__BUILD__", "process": processIdentity, "events": Array(events.suffix(24))]
+        try? JSONSerialization.data(withJSONObject: value).write(to: file, options: .atomic)
     }
     @MainActor private func report(error: Error, name: String) {
         let directory = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture", isDirectory: true)
