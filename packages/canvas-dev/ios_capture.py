@@ -47,21 +47,21 @@ def capture(command, source, extras, factory, work, device, scheme, scale, *, sw
     run(['codesign','--force','--sign',identity,'--entitlements',str(entitlement),'--generate-entitlement-der',str(app)])
     cli(['device','install','app','--device',device,str(app)])
     cli(['device','process','launch','--device',device,'--terminate-existing',bundle])
-    png=work/'frame.png';last=None
+    metadata=work/'receipt.json';last=None
     for _ in range(8):
         try:
-            cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name,'--destination',str(png)])
-            if png.exists():break
-        except RuntimeError as error:last=error
-        time.sleep(.5)
-    if not png.exists():raise RuntimeError('Physical app produced no snapshot: '+str(last))
-    data,width,height=decode_png(png,scale)
-    receipt=dict(width=width//scale,height=height//scale,producer='physical iOS UIWindow.drawHierarchy',deployment_target='arm64-apple-ios27.0',sdk_version=version,device_os=properties['osVersionNumber'],device_model=hardware['marketingName'],native_backing_width=width,native_backing_height=height)
-
-    metadata=work/'receipt.json'
-    cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name+'.json','--destination',str(metadata)])
+            cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name+'.json','--destination',str(metadata)])
+            break
+        except RuntimeError as error:last=error;time.sleep(.5)
+    if not metadata.exists():raise RuntimeError('Physical app produced no snapshot receipt: '+str(last))
     meta=json.loads(metadata.read_text())
     if meta.get('build')!=build or meta.get('request')!=output_name:raise ValueError('Physical capture receipt mismatch')
+    if meta.get('captureError'):raise RuntimeError('Initial native iOS capture failed: '+str(meta['captureError']))
+    if meta.get('applicationState')!=0 or not meta.get('drawSucceeded'):raise ValueError('Initial iOS capture was not active and complete')
+    png=work/'frame.png'
+    cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name,'--destination',str(png)])
+    data,width,height=decode_png(png,scale)
+    receipt=dict(width=width//scale,height=height//scale,producer='physical iOS UIWindow.drawHierarchy',deployment_target='arm64-apple-ios27.0',sdk_version=version,device_os=properties['osVersionNumber'],device_model=hardware['marketingName'],native_backing_width=width,native_backing_height=height)
     context=dict(device=device,bundle=bundle,build=build,process=meta['process'],receipt=receipt,scale=scale)
     return data,receipt,context
 
@@ -70,7 +70,15 @@ def decode_png(png,scale):
     with Image.open(png) as image:
         rgba=image.convert('RGBA')
         if image.info.get('icc_profile'):
-            rgba=ImageCms.profileToProfile(rgba,ImageCms.ImageCmsProfile(io.BytesIO(image.info['icc_profile'])),ImageCms.createProfile('sRGB'),outputMode='RGBA')
+            try:
+                profile=ImageCms.ImageCmsProfile(io.BytesIO(image.info['icc_profile']))
+                space=profile.profile.xcolor_space.strip().upper()
+                if space not in ['GRAY','RGB']:raise ValueError('Unsupported color space '+space)
+                source=image.convert('L' if space=='GRAY' else 'RGB')
+                rgb=ImageCms.profileToProfile(source,profile,ImageCms.createProfile('sRGB'),outputMode='RGB')
+                alpha=rgba.getchannel('A');rgba=rgb.convert('RGBA');rgba.putalpha(alpha)
+            except (ImageCms.PyCMSError,ValueError,OSError) as error:
+                raise ValueError('Unsupported native iOS color profile: '+str(error)) from error
         width,height=rgba.size;pixels=bytearray(rgba.tobytes())
     for i in range(0,len(pixels),4):
         r,g,b,a=pixels[i:i+4];pixels[i:i+4]=bytes((b*a//255,g*a//255,r*a//255,a))
@@ -79,22 +87,28 @@ def decode_png(png,scale):
 
 def recapture(command,context,work):
     work=Path(work);nonce=secrets.token_hex(12);name='frame-'+nonce+'.png'
-    def cli(args,timeout=10):return command(['xcrun','devicectl',*args,'--timeout',str(timeout)],json_output=False,timeout=timeout+3)
-    request=work/'request.json';request.write_text(json.dumps({'build':context['build'],'id':nonce}))
-    cli(['device','copy','to','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source',str(request),'--destination','Documents/LibreCanvasCapture/capture-request.json'])
+    def cli(args,timeout=5):return command(['xcrun','devicectl',*args,'--timeout',str(timeout)],json_output=False,timeout=timeout+3)
+    request=work/'capture-request.json';request.write_text(json.dumps({'build':context['build'],'id':nonce}))
     cli(['device','process','launch','--device',context['device'],'--activate',context['bundle']])
+    cli(['device','copy','to','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source',str(request),'--destination','Documents/LibreCanvasCapture'])
     metadata=work/'receipt.json'
     deadline=time.monotonic()+10
     while True:
         try:
-            cli(['device','copy','from','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source','Documents/LibreCanvasCapture/'+name+'.json','--destination',str(metadata)],timeout=2)
+            cli(['device','copy','from','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source','Documents/LibreCanvasCapture/'+name+'.json','--destination',str(metadata)],timeout=5)
             break
-        except RuntimeError:
-            if time.monotonic()>=deadline:raise
+        except RuntimeError as error:
+            message=str(error).lower()
+            node='failed to retrieve the file node for documents/librecanvascapture/'+name.lower()+'.json'
+            missing=any(text in message for text in ['no such file','not found','does not exist',"doesn't exist",'doesn’t exist']) or (node in message and 'error 7000' in message)
+            if not missing or time.monotonic()>=deadline:raise
             time.sleep(.25)
     meta=json.loads(metadata.read_text())
     if meta.get('build')!=context['build'] or meta.get('process')!=context['process'] or meta.get('request')!=name:
         raise RuntimeError('iOS app identity changed; rebuild before recapturing. State preservation is not assumed.')
+    if meta.get('captureError'):raise RuntimeError('Native iOS capture failed: '+str(meta['captureError']))
+    if meta.get('applicationState')!=0 or not meta.get('drawSucceeded'):
+        raise RuntimeError('iOS app was not active during capture; last frame retained')
     png=work/'frame.png'
     cli(['device','copy','from','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source','Documents/LibreCanvasCapture/'+name,'--destination',str(png)])
     data,width,height=decode_png(png,context['scale'])

@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-12-01T05:35:51.126872+00:00",
+  "native_recapture_verified": false,
+  "failures": [
+    {
+      "stage": "receipt polling",
+      "observed": "devicectl rejects timeout below5 seconds",
+      "fix": "All recapture commands now use at least5; regression assertion checks arguments"
+    },
+    {
+      "stage": "PNG conversion",
+      "observed": "Same-process/request receipt checks reached PNG decoding; native file is all-black L-mode840x1824 with valid Generic Gray Gamma2.2 ICC. RGBA transform failed and uncaught CMS error closed HTTP response.",
+      "fix": "Transform gray profiles using L input, RGB profiles using RGB input; preserve alpha and wrap conversion failures as ValueError. Real private gray fixture now decodes; unit HTTP fixture returns structured400 retaining frame."
+    },
+    {
+      "stage": "request transfer",
+      "observed": "copy to remote nonexistent filename returned CoreDevice7000",
+      "fix": "Local capture-request.json copied into existing remote namespace directory; unit checks basename/destination"
+    },
+    {
+      "stage": "receipt fetch",
+      "observed": "Expected reply node7000 was not classified as pending. Later namespace inventory had0 files, showing producer consumed a request without leaving a result. Exact native producer failure reason was not recorded.",
+      "fix": "Bounded polling recognizes only expected metadata node7000; app consumes successful requests after capture, reports bounded capture errors, waits for active foreground/key window and requires draw success; standard-range PNG requested."
+    },
+    {
+      "stage": "latest cold baseline",
+      "observed": "Compilation/signing/installation completed, launch then explicitly denied Locked",
+      "status": "No native validation of latest producer fixes; do not merge draft"
+    }
+  ],
+  "tests": {
+    "canvas_checks": 33,
+    "gray_real_fixture_decode": [
+      840,
+      1824
+    ],
+    "invalid_icc_controlled_error": true,
+    "structured_http_error_fixture": true,
+    "native_full_recapture_success": false
+  },
+  "privacy": "Raw device identifiers, native PNG/ICC, source and build/error logs remain local. No protected state changed or17-minimum test host launched."
+}

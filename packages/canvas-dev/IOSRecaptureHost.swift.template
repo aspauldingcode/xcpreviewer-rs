@@ -3,6 +3,7 @@ import UIKit
 
 @main struct LibreCanvasDeviceApp: App {
     private let processIdentity = UUID().uuidString
+    private enum CaptureFailure: Error { case inactive, noWindow, incompleteDraw, noPNG }
     var body: some Scene {
         WindowGroup {
             (__PREVIEW_CONTENT__)
@@ -14,35 +15,67 @@ import UIKit
     @MainActor private func serve() async {
         try? await Task.sleep(for: .seconds(2))
         guard !Task.isCancelled else { return }
-        try? capture(name: "__OUTPUT__")
+        for attempt in 0..<8 {
+            do { try capture(name: "__OUTPUT__"); break }
+            catch {
+                if attempt == 7 { report(error: error, name: "__OUTPUT__") }
+                else { try? await Task.sleep(for: .milliseconds(250)) }
+            }
+        }
+        var lastRequest: String?
+        var failures = 0
         while !Task.isCancelled {
             do { try await Task.sleep(for: .milliseconds(250)) } catch { break }
+            guard UIApplication.shared.applicationState == .active else { continue }
             let request = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture/capture-request.json")
             guard let data = try? Data(contentsOf: request),
                   let value = (try? JSONSerialization.jsonObject(with: data)) as? [String: String],
                   value["build"] == "__BUILD__", let id = value["id"],
                   id.count == 24, id.allSatisfy({ $0.isHexDigit }) else { continue }
-            try? FileManager.default.removeItem(at: request)
-            try? capture(name: "frame-" + id + ".png")
+            if lastRequest != id { lastRequest = id; failures = 0 }
+            let name = "frame-" + id + ".png"
+            do {
+                try capture(name: name)
+                try? FileManager.default.removeItem(at: request)
+            } catch {
+                failures += 1
+                if failures >= 8 {
+                    report(error: error, name: name)
+                    try? FileManager.default.removeItem(at: request)
+                }
+            }
         }
     }
+    @MainActor private func report(error: Error, name: String) {
+        let directory = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let value: [String: Any] = ["process": processIdentity, "build": "__BUILD__", "request": name, "captureError": String(describing: error), "applicationState": UIApplication.shared.applicationState.rawValue]
+        try? JSONSerialization.data(withJSONObject: value).write(to: directory.appendingPathComponent(name + ".json"), options: .atomic)
+    }
     @MainActor private func capture(name: String) throws {
-        guard let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
-            .flatMap(\.windows).first(where: \.isKeyWindow) else { throw CocoaError(.fileReadUnknown) }
+        guard UIApplication.shared.applicationState == .active else { throw CaptureFailure.inactive }
+        guard
+              let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            .filter({ $0.activationState == .foregroundActive })
+            .flatMap(\.windows).first(where: { $0.isKeyWindow && !$0.isHidden }) else { throw CaptureFailure.noWindow }
         let format = UIGraphicsImageRendererFormat()
         format.scale = __SCALE__
         format.opaque = true
+        format.preferredRange = .standard
+        window.layoutIfNeeded()
+        var drawn = false
         let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
-            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            drawn = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
+        guard drawn else { throw CaptureFailure.incompleteDraw }
+        guard let data = image.pngData() else { throw CaptureFailure.noPNG }
         let documents = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture", isDirectory: true)
         try FileManager.default.createDirectory(at: documents, withIntermediateDirectories: true)
         for url in (try? FileManager.default.contentsOfDirectory(at: documents, includingPropertiesForKeys: nil)) ?? [] {
             if url.lastPathComponent.hasPrefix("frame-") && (url.pathExtension == "png" || url.pathExtension == "json") { try? FileManager.default.removeItem(at: url) }
         }
-        guard let data = image.pngData() else { throw CocoaError(.fileWriteUnknown) }
         try data.write(to: documents.appendingPathComponent(name), options: .atomic)
-        let receipt: [String: Any] = ["process": processIdentity, "build": "__BUILD__", "request": name]
+        let receipt: [String: Any] = ["process": processIdentity, "build": "__BUILD__", "request": name, "applicationState": UIApplication.shared.applicationState.rawValue, "drawSucceeded": drawn]
         try JSONSerialization.data(withJSONObject: receipt).write(to: documents.appendingPathComponent(name + ".json"), options: .atomic)
     }
 }

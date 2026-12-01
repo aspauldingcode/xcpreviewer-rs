@@ -65,6 +65,21 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.session.snapshot()['frame'],before['frame'])
         self.assertEqual(self.session.snapshot()['revision'],before['revision'])
 
+    def test_recapture_conversion_error_is_structured_http_and_retains_frame(self):
+        from unittest.mock import patch
+        self.session.start();wait_for(lambda:self.session.snapshot()['state']=='ready')
+        before=self.session.snapshot();self.session.platform='ios';self.session.ios_context={'owned':'fixture'}
+        http=server.make_server(self.session);threading.Thread(target=http.serve_forever,daemon=True).start()
+        self.addCleanup(http.server_close);self.addCleanup(http.shutdown)
+        base='http://'+http.authority
+        request=urllib.request.Request(base+'/api/recapture',data=json.dumps({'expected_frame_sha256':before['frame']['sha256']}).encode(),headers={'Origin':base,'Content-Type':'application/json','X-Canvas-Token':http.token})
+        with patch('ios_capture.recapture',side_effect=ValueError('Unsupported native iOS color profile: fixture')):
+            with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(request,timeout=3)
+        self.assertEqual(error.exception.code,400)
+        self.assertIn('color profile',json.load(error.exception)['error'])
+        after=self.session.snapshot();self.assertEqual(after['frame'],before['frame'])
+        self.assertEqual(after['revision'],before['revision']);self.assertIn('color profile',after['capture_error'])
+
     def test_superseded_build_never_replaces_accepted_frame(self):
         entered=threading.Event();release=threading.Event();calls=[]
         def build(text,digest):

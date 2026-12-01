@@ -19,7 +19,7 @@ class Tests(unittest.TestCase):
 
 
 class RecaptureTests(unittest.TestCase):
-    def run_capture(self,wrong_process=False):
+    def run_capture(self,wrong_process=False,inactive=False,native_error=False):
         from ios_capture import recapture
         from PIL import Image
         with tempfile.TemporaryDirectory() as tmp:
@@ -27,21 +27,47 @@ class RecaptureTests(unittest.TestCase):
             context=dict(device='owned',bundle='owned.bundle',build='build',process='process',scale=1,receipt={'native_backing_width':2,'native_backing_height':2})
             def command(args,**kwargs):
                 calls.append(args)
+                self.assertGreaterEqual(int(args[args.index('--timeout')+1]),5)
+                if 'to' in args:
+                    self.assertEqual(Path(args[args.index('--source')+1]).name,'capture-request.json')
+                    self.assertEqual(args[args.index('--destination')+1],'Documents/LibreCanvasCapture')
                 if 'from' in args:
                     source=args[args.index('--source')+1];destination=Path(args[args.index('--destination')+1])
                     if source.endswith('.json'):
-                        request=json.loads((root/'request.json').read_text())
-                        destination.write_text(json.dumps({'build':'build','process':'wrong' if wrong_process else 'process','request':'frame-'+request['id']+'.png'}))
+                        request=json.loads((root/'capture-request.json').read_text())
+                        destination.write_text(json.dumps({'build':'build','process':'wrong' if wrong_process else 'process','request':'frame-'+request['id']+'.png','applicationState':1 if inactive else 0,'drawSucceeded':True,'captureError':'incompleteDraw' if native_error else None}))
                     else:Image.new('RGBA',(2,2),'red').save(destination)
                 return b''
             if wrong_process:
                 with self.assertRaisesRegex(RuntimeError,'identity changed'):recapture(command,context,root)
+            elif native_error:
+                with self.assertRaisesRegex(RuntimeError,'Native iOS capture failed'):recapture(command,context,root)
+            elif inactive:
+                with self.assertRaisesRegex(RuntimeError,'not active'):recapture(command,context,root)
             else:
                 import plistlib
                 data=recapture(command,context,root);bitmap=plistlib.loads(data)['bitmapDescription']
                 self.assertEqual((bitmap['width'],bitmap['height']),(2,2))
             self.assertFalse(any('install' in c or '--terminate-existing' in c or 'swiftc' in c for c in calls))
     def test_recapture_without_rebuild(self):self.run_capture()
+    def test_native_error_receipt_rejected(self):self.run_capture(native_error=True)
+    def test_inactive_capture_rejected(self):self.run_capture(inactive=True)
     def test_restarted_process_rejected(self):self.run_capture(wrong_process=True)
+
+class ColorTests(unittest.TestCase):
+    def test_invalid_icc_is_controlled_error(self):
+        from PIL import Image
+        from ios_capture import decode_png
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'invalid.png';Image.new('RGBA',(2,2),'red').save(path,icc_profile=b'invalid profile')
+            with self.assertRaisesRegex(ValueError,'native iOS color profile'):decode_png(path,1)
+    def test_srgb_alpha_preserved(self):
+        from PIL import Image,ImageCms
+        from ios_capture import decode_png
+        import plistlib
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'color.png';profile=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+            Image.new('RGBA',(2,2),(255,0,0,128)).save(path,icc_profile=profile)
+            data,_,_=decode_png(path,1);self.assertEqual(plistlib.loads(data)['bitmapDescription']['data'][:4],bytes([0,0,128,128]))
 
 if __name__=='__main__':unittest.main()
