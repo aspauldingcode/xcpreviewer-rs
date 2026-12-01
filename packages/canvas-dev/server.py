@@ -42,6 +42,7 @@ class Session:
         if platform=='ios':interactive=False
         if interactive and not factory:raise ValueError('Interactive input requires a native SwiftUI factory')
         self.interactive=interactive;self.host=None;self.pending_host=None
+        self.ios_context=None;self.pending_ios=None
         self.extra_sources = extra_sources or []; self.project = project
         self.title = title or self.source.stem
         self.devices,self.device_masks=load_profiles();self.pending_assets={}
@@ -57,7 +58,7 @@ class Session:
         self.thread = None; self.child = None; self.force = 0; self.observed = None
         self.state = dict(state='starting', generation=0, revision=0, error=None,
                           frame=None, build_ms=None, source_name=self.source.name,
-                          backend='swiftui' if factory else 'portable', interactive=interactive)
+                          backend='swiftui' if factory else 'portable', interactive=interactive,capture_error=None)
         self.blobs = {}
 
     def read_source(self):
@@ -77,6 +78,7 @@ class Session:
             value['devices'] = list(self.devices.values())
             value['protocol_version'] = 1
             value['platform'] = self.platform
+            value['can_recapture'] = self.platform=='ios' and self.ios_context is not None
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
             try:
                 text, digest = self.read_source()
@@ -211,6 +213,7 @@ class Session:
 
     def build(self, text, digest):
         self.pending_assets={}
+        self.pending_ios=None
         with tempfile.TemporaryDirectory(prefix='attempt-', dir=self.work) as name:
             attempt = Path(name); source = attempt/'Source.swift'
             settings=self.active_settings;compiled,removed=preview_snapshot(text) if self.factory else (text,0)
@@ -227,7 +230,8 @@ class Session:
                 if self.platform=='ios':
                     from ios_capture import capture
                     with native_controller():
-                        data,receipt=capture(self.command,source,extra_paths,factory,attempt,self.ios_device,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'))
+                        data,receipt,context=capture(self.command,source,extra_paths,factory,attempt,self.ios_device,settings['color_scheme'],settings['scale'],swift_version=(self.active_project or {}).get('swift_version','6'),default_isolation=(self.active_project or {}).get('default_isolation'))
+                    self.pending_ios=context
                     frame=dict(kind='swiftui',sha256=sha(data),source_sha256=digest,scale=settings['scale'],color_scheme=settings['color_scheme'],chrome=False,title=self.title,device_profile=self.devices['physical-ios'],**receipt)
                     return frame,data
                 output = attempt/'capture.bplist'
@@ -329,6 +333,27 @@ class Session:
             self.state.update(frame=frame,revision=self.state['revision']+1)
         return dict(ok=True,events=receipt['events'],event_sequence=receipt['event_sequence'])
 
+    def recapture(self,value):
+        with self.lock:
+            if self.platform!='ios' or not self.ios_context:raise ValueError('Build a physical iOS preview before recapturing')
+            if self.state['state']!='ready':raise FileExistsError('Wait for the current build before recapturing')
+            frame=dict(self.state['frame']);context=self.ios_context
+            if value.get('expected_frame_sha256')!=frame['sha256']:raise FileExistsError('Preview changed; retry capture with the current frame')
+        try:
+            from ios_capture import recapture
+            with native_controller(),tempfile.TemporaryDirectory(prefix='recapture-',dir=self.work) as work:
+                data=recapture(self.command,context,work)
+            with self.lock:
+                if self.ios_context is not context or self.state['state']!='ready' or self.state['frame']['sha256']!=frame['sha256']:
+                    raise FileExistsError('Preview changed during capture; result discarded')
+                frame['sha256']=sha(data);self.blobs[frame['sha256']]=data
+                while len(self.blobs)>8:del self.blobs[next(iter(self.blobs))]
+                self.state.update(frame=frame,revision=self.state['revision']+1,capture_error=None)
+            return dict(ok=True,same_native_process=True)
+        except Exception as error:
+            with self.lock:self.state['capture_error']=str(error)[-12000:]
+            raise
+
     def watch(self):
         while not self.stopped.is_set():
             try:
@@ -358,12 +383,13 @@ class Session:
                             self.blobs.pop(digest,None);self.blobs[digest]=blob
                         old_host=self.host
                         if self.pending_host:self.host=self.pending_host;self.pending_host=None
+                        if self.pending_ios:self.ios_context=self.pending_ios;self.pending_ios=None
                         # Keep a small number of immutable revisions for in-flight readers.
                         while len(self.blobs) > 8:
                             del self.blobs[next(iter(self.blobs))]
                         self.state.update(state='ready', error=None, frame=frame,
                                           revision=self.state['revision']+1,
-                                          build_ms=round((time.monotonic()-started)*1000))
+                                      build_ms=round((time.monotonic()-started)*1000),capture_error=None)
                     if old_host and old_host is not self.host:old_host.close()
                 except Exception as error:
                     if self.stopped.is_set():
@@ -377,6 +403,7 @@ class Session:
                         self.state.update(state='error', error=str(error)[-12000:])
                 finally:
                     if self.pending_host:self.pending_host.close();self.pending_host=None
+                    self.pending_ios=None
             except (OSError, UnicodeError, ValueError) as error:
                 self.observed = None
                 with self.lock:
@@ -436,6 +463,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self.reply(200, self.server.session.configure(value))
             elif self.path == '/api/input':
                 self.reply(200,self.server.session.input(value))
+            elif self.path == '/api/recapture':
+                self.reply(200,self.server.session.recapture(value))
             elif self.path == '/api/refresh':
                 self.server.session.refresh(); self.reply(200, {'ok':True})
             else:

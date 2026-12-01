@@ -48,6 +48,23 @@ class Tests(unittest.TestCase):
         with self.session.lock:self.session.state['state']='building'
         self.assertEqual(self.session.snapshot()['state'],'building')
 
+    def test_recapture_stale_and_superseded_results_do_not_replace_frame(self):
+        from unittest.mock import patch
+        self.session.start();wait_for(lambda:self.session.snapshot()['state']=='ready')
+        before=self.session.snapshot();self.session.platform='ios';self.session.ios_context={}
+        # Empty/absent native context is not advertised as a recapture capability.
+        with self.assertRaisesRegex(ValueError,'Build a physical'):self.session.recapture({})
+        self.session.ios_context={'owned':'fixture'}
+        with self.assertRaises(FileExistsError):self.session.recapture({'expected_frame_sha256':'stale'})
+        def supersede(*args):
+            with self.session.lock:self.session.state['state']='building'
+            return b'synthetic capture'
+        with patch('ios_capture.recapture',side_effect=supersede):
+            with self.assertRaisesRegex(FileExistsError,'during capture'):
+                self.session.recapture({'expected_frame_sha256':before['frame']['sha256']})
+        self.assertEqual(self.session.snapshot()['frame'],before['frame'])
+        self.assertEqual(self.session.snapshot()['revision'],before['revision'])
+
     def test_superseded_build_never_replaces_accepted_frame(self):
         entered=threading.Event();release=threading.Event();calls=[]
         def build(text,digest):

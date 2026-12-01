@@ -5,7 +5,6 @@ import datetime, hashlib, json, plistlib, shutil, time, secrets, io
 BUNDLE = 'com.aspauldingcode.librecanvas.preview'
 
 def capture(command, source, extras, factory, work, device, scheme, scale, *, swift_version="6", default_isolation=None):
-    from PIL import Image, ImageCms
     work=Path(work); app=work/'LibreCanvas.app';app.mkdir()
     bundle=BUNDLE+'.'+hashlib.sha256(str(work.parent).encode()).hexdigest()[:10]
     def run(args, timeout=20):return command(args,json_output=False,timeout=timeout)
@@ -34,9 +33,10 @@ def capture(command, source, extras, factory, work, device, scheme, scale, *, sw
     sdk=run(['xcrun','--sdk','iphoneos','--show-sdk-path']).decode().strip()
     version=run(['xcrun','--sdk','iphoneos','--show-sdk-version']).decode().strip()
     if int(version.split('.')[0])<27:raise ValueError('Physical preview requires iOS SDK27+')
+    build=secrets.token_hex(12)
     output_name='frame-'+secrets.token_hex(12)+'.png'
-    template=Path(__file__).with_name('IOSHost.swift.template').read_text()
-    wrapper=work/'IOSHost.swift';wrapper.write_text(template.replace('__PREVIEW_CONTENT__',factory+'()').replace('__SCHEME__','.'+scheme).replace('__SCALE__',str(scale)).replace('__OUTPUT__',output_name))
+    template=Path(__file__).with_name('IOSRecaptureHost.swift.template').read_text()
+    wrapper=work/'IOSHost.swift';wrapper.write_text(template.replace('__PREVIEW_CONTENT__',factory+'()').replace('__SCHEME__','.'+scheme).replace('__SCALE__',str(scale)).replace('__OUTPUT__',output_name).replace('__BUILD__',build))
     args=['xcrun','swiftc','-parse-as-library','-swift-version',swift_version,'-sdk',sdk,'-target','arm64-apple-ios27.0']
     if default_isolation in ['MainActor','nonisolated']:args+=['-default-isolation',default_isolation]
     run(args+[str(source),*[str(p) for p in extras],str(wrapper),'-o',str(app/'LibreCanvas'),'-Xlinker','-rpath','-Xlinker','@executable_path/Frameworks'],timeout=60)
@@ -50,11 +50,23 @@ def capture(command, source, extras, factory, work, device, scheme, scale, *, sw
     png=work/'frame.png';last=None
     for _ in range(8):
         try:
-            cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/'+output_name,'--destination',str(png)])
+            cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name,'--destination',str(png)])
             if png.exists():break
         except RuntimeError as error:last=error
         time.sleep(.5)
     if not png.exists():raise RuntimeError('Physical app produced no snapshot: '+str(last))
+    data,width,height=decode_png(png,scale)
+    receipt=dict(width=width//scale,height=height//scale,producer='physical iOS UIWindow.drawHierarchy',deployment_target='arm64-apple-ios27.0',sdk_version=version,device_os=properties['osVersionNumber'],device_model=hardware['marketingName'],native_backing_width=width,native_backing_height=height)
+
+    metadata=work/'receipt.json'
+    cli(['device','copy','from','--device',device,'--domain-type','appDataContainer','--domain-identifier',bundle,'--source','Documents/LibreCanvasCapture/'+output_name+'.json','--destination',str(metadata)])
+    meta=json.loads(metadata.read_text())
+    if meta.get('build')!=build or meta.get('request')!=output_name:raise ValueError('Physical capture receipt mismatch')
+    context=dict(device=device,bundle=bundle,build=build,process=meta['process'],receipt=receipt,scale=scale)
+    return data,receipt,context
+
+def decode_png(png,scale):
+    from PIL import Image, ImageCms
     with Image.open(png) as image:
         rgba=image.convert('RGBA')
         if image.info.get('icc_profile'):
@@ -63,4 +75,29 @@ def capture(command, source, extras, factory, work, device, scheme, scale, *, sw
     for i in range(0,len(pixels),4):
         r,g,b,a=pixels[i:i+4];pixels[i:i+4]=bytes((b*a//255,g*a//255,r*a//255,a))
     data=plistlib.dumps({'bitmapDescription':{'data':bytes(pixels),'width':width,'height':height,'bytesPerRow':width*4,'bitmapInfo':8194,'bitsPerPixel':32,'bitsPerComponent':8,'byteOrder':'little','colorSpace':'kCGColorSpaceSRGB'},'scaleFactor':scale,'selectableRegions':[],'snapshotCornerRadius':0},fmt=plistlib.FMT_BINARY)
-    return data,dict(width=width//scale,height=height//scale,producer='physical iOS UIWindow.drawHierarchy',deployment_target='arm64-apple-ios27.0',sdk_version=version,device_os=properties['osVersionNumber'],device_model=hardware['marketingName'],native_backing_width=width,native_backing_height=height)
+    return data,width,height
+
+def recapture(command,context,work):
+    work=Path(work);nonce=secrets.token_hex(12);name='frame-'+nonce+'.png'
+    def cli(args,timeout=10):return command(['xcrun','devicectl',*args,'--timeout',str(timeout)],json_output=False,timeout=timeout+3)
+    request=work/'request.json';request.write_text(json.dumps({'build':context['build'],'id':nonce}))
+    cli(['device','copy','to','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source',str(request),'--destination','Documents/LibreCanvasCapture/capture-request.json'])
+    cli(['device','process','launch','--device',context['device'],'--activate',context['bundle']])
+    metadata=work/'receipt.json'
+    deadline=time.monotonic()+10
+    while True:
+        try:
+            cli(['device','copy','from','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source','Documents/LibreCanvasCapture/'+name+'.json','--destination',str(metadata)],timeout=2)
+            break
+        except RuntimeError:
+            if time.monotonic()>=deadline:raise
+            time.sleep(.25)
+    meta=json.loads(metadata.read_text())
+    if meta.get('build')!=context['build'] or meta.get('process')!=context['process'] or meta.get('request')!=name:
+        raise RuntimeError('iOS app identity changed; rebuild before recapturing. State preservation is not assumed.')
+    png=work/'frame.png'
+    cli(['device','copy','from','--device',context['device'],'--domain-type','appDataContainer','--domain-identifier',context['bundle'],'--source','Documents/LibreCanvasCapture/'+name,'--destination',str(png)])
+    data,width,height=decode_png(png,context['scale'])
+    old=context['receipt']
+    if (width,height)!=(old['native_backing_width'],old['native_backing_height']):raise ValueError('iOS capture dimensions changed; rebuild the preview')
+    return data

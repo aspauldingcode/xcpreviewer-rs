@@ -1,0 +1,48 @@
+import SwiftUI
+import UIKit
+
+@main struct LibreCanvasDeviceApp: App {
+    private let processIdentity = UUID().uuidString
+    var body: some Scene {
+        WindowGroup {
+            (__PREVIEW_CONTENT__)
+                .environment(\.colorScheme, __SCHEME__)
+                .preferredColorScheme(__SCHEME__)
+                .task { await serve() }
+        }
+    }
+    @MainActor private func serve() async {
+        try? await Task.sleep(for: .seconds(2))
+        guard !Task.isCancelled else { return }
+        try? capture(name: "__OUTPUT__")
+        while !Task.isCancelled {
+            do { try await Task.sleep(for: .milliseconds(250)) } catch { break }
+            let request = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture/capture-request.json")
+            guard let data = try? Data(contentsOf: request),
+                  let value = (try? JSONSerialization.jsonObject(with: data)) as? [String: String],
+                  value["build"] == "__BUILD__", let id = value["id"],
+                  id.count == 24, id.allSatisfy({ $0.isHexDigit }) else { continue }
+            try? FileManager.default.removeItem(at: request)
+            try? capture(name: "frame-" + id + ".png")
+        }
+    }
+    @MainActor private func capture(name: String) throws {
+        guard let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            .flatMap(\.windows).first(where: \.isKeyWindow) else { throw CocoaError(.fileReadUnknown) }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = __SCALE__
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let documents = URL.documentsDirectory.appendingPathComponent("LibreCanvasCapture", isDirectory: true)
+        try FileManager.default.createDirectory(at: documents, withIntermediateDirectories: true)
+        for url in (try? FileManager.default.contentsOfDirectory(at: documents, includingPropertiesForKeys: nil)) ?? [] {
+            if url.lastPathComponent.hasPrefix("frame-") && (url.pathExtension == "png" || url.pathExtension == "json") { try? FileManager.default.removeItem(at: url) }
+        }
+        guard let data = image.pngData() else { throw CocoaError(.fileWriteUnknown) }
+        try data.write(to: documents.appendingPathComponent(name), options: .atomic)
+        let receipt: [String: Any] = ["process": processIdentity, "build": "__BUILD__", "request": name]
+        try JSONSerialization.data(withJSONObject: receipt).write(to: documents.appendingPathComponent(name + ".json"), options: .atomic)
+    }
+}
