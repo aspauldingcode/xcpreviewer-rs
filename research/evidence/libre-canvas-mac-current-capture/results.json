@@ -1,0 +1,68 @@
+{
+  "observed_at": "2026-12-01T18:42:58.383779+00:00",
+  "native_http_initial": {
+    "classification": "actual owned AppKit SwiftUI timer capture via local HTTP; no mouse events or rebuild",
+    "target": "arm64-apple-macos27.0",
+    "sdk": "27.2",
+    "scale": 2,
+    "captures": [
+      {
+        "revision": 2,
+        "events": [],
+        "native_event_sequence": 0,
+        "same_host_source_generation": true,
+        "changed_native_frame": true
+      },
+      {
+        "revision": 3,
+        "events": [],
+        "native_event_sequence": 0,
+        "same_host_source_generation": true,
+        "changed_native_frame": true
+      }
+    ]
+  },
+  "browser_final": {
+    "classification": "actual Chromium button -> owned AppKit capture -> native SwiftUI timer -> WASM/PNG",
+    "sameHostSourceGeneration": true,
+    "noMouseEvents": true,
+    "steps": [
+      {
+        "revision": 2,
+        "nativeEventSequence": 0,
+        "changedNativeFrame": true
+      },
+      {
+        "revision": 3,
+        "nativeEventSequence": 0,
+        "changedNativeFrame": true
+      }
+    ],
+    "failure": {
+      "status": 409,
+      "frameRetained": true,
+      "revisionRetained": true
+    },
+    "repeatCaptureAccepted": true,
+    "scale": 2,
+    "target": "arm64-apple-macos27.0",
+    "sdk": "27.2",
+    "streaming": false,
+    "sourceStatePreservingReload": false
+  },
+  "unit_owned_io_suite": {
+    "tests": 43,
+    "passed": true,
+    "new_capture_tests": 7,
+    "resource_warning_as_error": true
+  },
+  "png_extent": [
+    1200,
+    800
+  ],
+  "png_visually_inspected": true,
+  "scope": "Manual capture on existing public AppKit host. No native mouse events, source rebuild or host replacement during capture cohorts. Not iOS recapture, streaming or state-preserving source reload.",
+  "published_master_suite_tests": 32,
+  "published_master_capture_method_ast_matches_native_tested_development": true,
+  "unverified_ios_recapture_excluded": true
+}

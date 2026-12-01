@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let token,baseHash=null,dirty=false,saving=false,latest=null,displayed=null,pending=null,worker=null,deadline=null,saveTimer=null,closed=false,failedFrame=null,displayError=null;
+let token,baseHash=null,dirty=false,saving=false,latest=null,displayed=null,pending=null,worker=null,deadline=null,saveTimer=null,closed=false,failedFrame=null,displayError=null,capturingCurrent=false;
 function diagnostic(message){$('diagnostic').textContent=message||'';$('diagnostic').style.display=message?'block':'none';}
 async function request(path,value){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Canvas-Token':token},body:JSON.stringify(value),signal:AbortSignal.timeout(10000)});const body=await r.json();if(!r.ok){const error=Error(body.error||'Request failed');error.status=r.status;throw error;}return body;}
 function size(){const c=$('canvas'),density=Number(c.dataset.renderScale||1),stage=$('surface').parentElement,style=getComputedStyle(stage);const zoom=$('zoom').value==='fit'?Math.min(1,(stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))/(c.width/density),(stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom))/(c.height/density)):Number($('zoom').value);const scale=Math.max(.01,zoom)/density;$('surface').style.width=c.width*scale+'px';$('surface').style.height=c.height*scale+'px';}
@@ -39,7 +39,8 @@ async function poll(){
   $('light').dataset.state=latest.state;$('status').textContent=latest.state==='ready'?`Ready · revision ${latest.revision} · ${latest.build_ms} ms`:latest.state==='building'?'Building preview…':latest.state==='error'?'Build failed · last good preview retained':'Starting preview…';
   if(latest.interactive)$('compat').textContent='Live Mac SwiftUI · native AppKit mouse input, no simulator. Rebuilds replace the native view and reset state. Device profiles establish geometry; iOS controls and safe areas are not emulated.';
   if(latest.platform==='ios'){$('backend').textContent='Physical iOS · snapshot';$('compat').textContent='Native iOS27+ on a paired physical device · UIKit/SwiftUI and safe areas, no Simulator. Browser appearance rebuilds and captures the owned app; touch it on the device. Browser input forwarding and state-preserving reload are not implemented.';$('chrome').checked=false;$('chrome').disabled=true;}
-  diagnostic(latest.error||latest.source_error||(latest.frame&&failedFrame===frameKey(latest.frame)?displayError:null));if(latest.frame&&$('follow').checked)await paint(latest.frame);
+  $('capture-current').hidden=!latest.can_capture_current;$('capture-current').disabled=capturingCurrent||latest.state!=='ready'||!latest.frame;
+  diagnostic(latest.error||latest.current_capture_error||latest.source_error||(latest.frame&&failedFrame===frameKey(latest.frame)?displayError:null));if(latest.frame&&$('follow').checked)await paint(latest.frame);
  }catch(error){$('light').dataset.state='error';$('status').textContent='Disconnected · last good preview retained';diagnostic(error.message);}
  finally{if(!closed)setTimeout(poll,400);}
 }
@@ -64,6 +65,7 @@ $('source').oninput=()=>{highlight();dirty=true;$('save-status').textContent='Un
 $('source').onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,start=t.selectionStart,end=t.selectionEnd;t.setRangeText('    ',start,end,'end');t.dispatchEvent(new Event('input'));}};
 $('autosave').onchange=()=>{if($('autosave').checked&&dirty)save();};$('save').onclick=save;
 $('reload').onclick=()=>{if(latest?.source!==null){$('source').value=latest.source;highlight();baseHash=latest.source_sha256;dirty=false;$('conflict').style.display='none';$('save-status').textContent='Loaded current file';}};
+$('capture-current').onclick=async()=>{if(capturingCurrent)return;capturingCurrent=true;$('capture-current').textContent='Capturing…';try{$('capture-current').disabled=true;const id=latest.frame.live_host_id,result=await request('/api/capture-current',{expected_frame_sha256:latest.frame.sha256,live_host_id:id});if(latest.frame.live_host_id===id&&latest.revision<=result.revision){latest.frame={...latest.frame,sha256:result.frame_sha256};latest.revision=result.revision;await paint(latest.frame);}}catch(error){diagnostic(error.message);}finally{capturingCurrent=false;$('capture-current').textContent='Capture current';}};
 $('refresh').onclick=async()=>{try{if(dirty)await save();await request('/api/refresh',{});if(latest?.frame){displayed=null;failedFrame=null;displayError=null;await paint(latest.frame);}}catch(error){diagnostic(error.message);}};
 window.addEventListener('resize',size);$('zoom').onchange=size;$('follow').onchange=()=>{if($('follow').checked&&latest?.frame)paint(latest.frame);else{worker?.terminate();worker=null;pending=null;clearTimeout(deadline);}};
 window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save();}});
