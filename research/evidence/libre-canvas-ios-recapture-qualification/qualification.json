@@ -1,0 +1,32 @@
+{
+  "observed_at": "2026-12-01T05:01:43.523182+00:00",
+  "input_tool_readiness": "agent-device doctor passes inventory/toolchain/app checks; no UI session launched",
+  "default_runner_source_deployment_target": "15.6",
+  "isolated_sdk27_build": {
+    "manual_signing_exit": 65,
+    "manual_signing_failure": "Existing wildcard is Xcode-managed and rejected in manual signing mode",
+    "automatic_local_signing_exit": 0,
+    "provisioning_updates_flag_enabled": false,
+    "tool_source_modified": false,
+    "own_app_min_os": "27.0",
+    "own_app_sdk": "27.2",
+    "generated_xctest_host_min_os": "17.0",
+    "generated_host_sdk": "27.2",
+    "inspection": "Info.plist and Mach-O LC_BUILD_VERSION",
+    "generated_host_launched": false,
+    "generated_host_patched": false,
+    "qualifies_27_only_runner": false
+  },
+  "recapture_draft": {
+    "unit_checks": 28,
+    "owned_swift_app_typecheck_target": "arm64-apple-ios27.0",
+    "sdk": "27.2",
+    "typecheck_exit": 0,
+    "physical_timer_app_launch": "denied by iOS because device locked; no unlock attempted",
+    "read_only_lock_state_passcode_required": true,
+    "native_same_process_recapture_exercised": false,
+    "touch_input_exercised": false,
+    "merging_to_master_blocked_on_native_recapture_check": true
+  },
+  "scope": "SDK/build/transport qualification and mocked browser controls are not physical input or recapture verification. Existing snapshot demos remain separate. Raw device IDs, signing details and build logs stay private."
+}

@@ -19741,5 +19741,19 @@
     "browser_light_dark_and_png": true,
     "interactions_other_views_complete_app_verified": false,
     "user_source_published": false
+  },
+  "ios_recapture_draft_checkpoint": {
+    "updated_at": "2026-12-01T05:01:43.523182+00:00",
+    "evidence": "research/evidence/libre-canvas-ios-recapture-qualification",
+    "status": "draft; native test awaiting unlocked physical device",
+    "native_recapture_verified": false,
+    "sdk27_only_input_runner_qualified": false,
+    "generated_xctest_host_min_os": "17.0",
+    "locked_device_passcode_required": true,
+    "experimental_server57954_stopped": true,
+    "stable_ios_template_preserved": true,
+    "tests": 28,
+    "mocked_browser_checks": true,
+    "next": "After phone is unlocked, start a fresh57954 IOSTimer server with current module/template. Verify bootstrap receipt, recapture same process without rebuild/generation/source change, native tick glyph updates, mismatch rejection, actual browser Capture current and PNG. Do not merge draft or claim native recapture before actual test. Do not retry locked launch unchanged or launch the17-minimum XCTest host."
   }
 }
