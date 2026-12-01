@@ -19838,5 +19838,28 @@
     "experimental57954_stopped": true,
     "phone_commands_after_pause": false,
     "resume_requires_explicit_user_request": true
+  },
+  "catalyst_qualification_checkpoint": {
+    "updated_at": "2026-12-01T19:47:34.845869+00:00",
+    "evidence": "research/evidence/libre-canvas-catalyst-qualification",
+    "target": "arm64-apple-ios27.0-macabi",
+    "sdk": "27.2",
+    "native_local_light_dark_2x": true,
+    "native_local_light_1x": true,
+    "viewport_points": [
+      390,
+      640
+    ],
+    "runtime_idiom": "iPad compatibility",
+    "safe_area": [
+      41,
+      0
+    ],
+    "actual_user_source_typecheck_only": true,
+    "phone_used": false,
+    "simulator_used": false,
+    "browser_backend_integrated": false,
+    "input_verified": false,
+    "next": "Integrate labelled Mac Catalyst compatibility snapshots into previewer; validate browser, independent schemes/Auto,1x2x PNG, source change/failure retention. No real-device work."
   }
 }
