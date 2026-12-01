@@ -1,0 +1,142 @@
+{
+  "updated_at": "2026-12-01T22:40:35.105542+00:00",
+  "classification": "actual public native UIKit/Mac Catalyst -> original WASM bitmap decoder -> Chromium canvas and PNG",
+  "demos": {
+    "tasks": {
+      "classification": "actual Chromium appearance controls -> native producer -> WASM decode -> canvas -> PNG",
+      "results": [
+        {
+          "platform": "catalyst",
+          "scheme": "light",
+          "ui": "dark",
+          "width": 780,
+          "height": 1688,
+          "pointWidth": 390,
+          "pointHeight": 844,
+          "scale": 2,
+          "producer": "Mac Catalyst UIKit compatibility",
+          "target": "arm64-apple-ios27.0-macabi",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            236,
+            236,
+            236,
+            255
+          ],
+          "sha": "72c35f325e22256524c75c623539f573d35e721089848101485bf5adf1884107"
+        },
+        {
+          "platform": "catalyst",
+          "scheme": "dark",
+          "ui": "light",
+          "width": 780,
+          "height": 1688,
+          "pointWidth": 390,
+          "pointHeight": 844,
+          "scale": 2,
+          "producer": "Mac Catalyst UIKit compatibility",
+          "target": "arm64-apple-ios27.0-macabi",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            30,
+            30,
+            30,
+            255
+          ],
+          "sha": "9ce48ad77e6c7b94ecafe09d28d6e2366a5fad4276fb99aa5653a79c44e98da1"
+        }
+      ],
+      "native_runtime": {
+        "runtime_idiom": 1,
+        "safe_area_top": 41,
+        "safe_area_bottom": 0,
+        "source_sha256": "a736629a50207ffcf5edff70a03da3d0a573e39321544f224010ffb3338f1017"
+      },
+      "png_extents": {
+        "light": [
+          780,
+          1688
+        ],
+        "dark": [
+          780,
+          1688
+        ]
+      }
+    },
+    "settings": {
+      "classification": "actual Chromium appearance controls -> native producer -> WASM decode -> canvas -> PNG",
+      "results": [
+        {
+          "platform": "catalyst",
+          "scheme": "light",
+          "ui": "dark",
+          "width": 780,
+          "height": 1688,
+          "pointWidth": 390,
+          "pointHeight": 844,
+          "scale": 2,
+          "producer": "Mac Catalyst UIKit compatibility",
+          "target": "arm64-apple-ios27.0-macabi",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            236,
+            236,
+            236,
+            255
+          ],
+          "sha": "748694ed36a821e4826af8e6b5f84b3f73eca319cd86083bee9f8ffb86cfd6e2"
+        },
+        {
+          "platform": "catalyst",
+          "scheme": "dark",
+          "ui": "light",
+          "width": 780,
+          "height": 1688,
+          "pointWidth": 390,
+          "pointHeight": 844,
+          "scale": 2,
+          "producer": "Mac Catalyst UIKit compatibility",
+          "target": "arm64-apple-ios27.0-macabi",
+          "sdk": "27.2",
+          "liveHost": false,
+          "diagnostic": "",
+          "background": [
+            30,
+            30,
+            30,
+            255
+          ],
+          "sha": "baf14deb7a2e45fc0774625eed069814d22035d68ee01d9f63f195ddca02d3f3"
+        }
+      ],
+      "native_runtime": {
+        "runtime_idiom": 1,
+        "safe_area_top": 41,
+        "safe_area_bottom": 0,
+        "source_sha256": "51212311cdadfe966abd862662b18cb4617a8e7dbe1c87cec56a011ac0ff3508"
+      },
+      "png_extents": {
+        "light": [
+          780,
+          1688
+        ],
+        "dark": [
+          780,
+          1688
+        ]
+      }
+    }
+  },
+  "phone_used": false,
+  "simulator_used": false,
+  "input_tested": false,
+  "source_edits": false,
+  "native_deployment": "arm64-apple-ios27.0-macabi",
+  "sdk": "27.2"
+}

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T22:33:45.428562+00:00",
+  "updated_at": "2026-12-01T22:40:35.105542+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Phone-free UIKit browser preview works locally through Mac Catalyst27/SDK27.2: native Light/Dark/browser Auto, true1x/2x, PNG export and source rebuild/failure recovery tested. iPad compatibility with Mac safe areas; snapshot only, exact iPhone semantics/input remain open. Real-phone work paused; no Simulator.",
+  "current_focus": "Phone-free UIKit gallery now includes Tasks and Settings: actual native Catalyst27/SDK27.2 Light/Dark2x, browser WASM viewer and780\u00d71688 PNGs pass. Shared backend Auto/Retina/reload/failure tests pass separately. iPad compatibility with Mac safe areas; exact iPhone semantics/input remain open. No phone or Simulator.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Tasks and Settings run locally without a phone",
+      "detail": "Phone-free UIKit gallery now includes Tasks and Settings: actual native Catalyst27/SDK27.2 Light/Dark2x, browser WASM viewer and780\u00d71688 PNGs pass. Shared backend Auto/Retina/reload/failure tests pass separately. iPad compatibility with Mac safe areas; exact iPhone semantics/input remain open. No phone or Simulator."
+    },
     {
       "date": "2026-12-01",
       "title": "Phone-free UIKit browser preview passes",
