@@ -29,5 +29,18 @@ for line in sys.stdin:
    try:
     with self.assertRaisesRegex(RuntimeError,'sequence'):host.request('capture')
    finally:host.close()
+ def test_exited_child_is_reported_before_stdin_write(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);path=root/'exit-helper';path.write_text('#!'+sys.executable+'\nraise SystemExit(7)\n');path.chmod(path.stat().st_mode|stat.S_IXUSR)
+   host=NativeHost(path,root/'work',10,10,2)
+   try:
+    self.assertEqual(host.process.wait(timeout=2),7)
+    self.assertIn('exited (code 7)',host.exit_error())
+    with self.assertRaisesRegex(RuntimeError,'Refresh to rebuild'):host.request('capture')
+    self.assertEqual(host.sequence,0)
+   finally:host.close()
+   self.assertTrue(host.process.stdin.closed)
+   self.assertTrue(host.process.stdout.closed)
+   self.assertTrue(host.stderr.closed)
 
 if __name__=='__main__':unittest.main()

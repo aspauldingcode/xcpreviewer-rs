@@ -12,9 +12,15 @@ class NativeHost:
             self.stderr.close();raise
         os.set_blocking(self.process.stdout.fileno(),False)
         self.width,self.height,self.scale=width,height,scale
+    def exit_error(self):
+        code=self.process.poll()
+        if code is not None:return f'Native preview host exited (code {code}). Last frame retained; Refresh to rebuild the view.'
+        return None
     def request(self,action,**values):
         with self.lock:
             if self.closed:raise RuntimeError('Native view closed')
+            error=self.exit_error()
+            if error:raise RuntimeError(error)
             self.sequence+=1;identifier=self.sequence
             self.process.stdin.write(json.dumps(dict(id=identifier,action=action,**values)).encode()+b'\n');self.process.stdin.flush()
             deadline=time.monotonic()+8
@@ -38,8 +44,9 @@ class NativeHost:
         with self.lock:
             if self.closed:return
             self.closed=True
+            try:self.process.stdin.close()
+            except BrokenPipeError:pass
             if self.process.poll() is None:
-                self.process.stdin.close()
                 try:self.process.wait(timeout=2)
                 except subprocess.TimeoutExpired:
                     os.killpg(self.process.pid,signal.SIGKILL);self.process.wait(timeout=3)

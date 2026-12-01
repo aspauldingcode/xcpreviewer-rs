@@ -34,6 +34,20 @@ class Tests(unittest.TestCase):
         self.assertIsNone(self.session.snapshot()['error']);self.assertEqual(self.session.snapshot()['frame']['source_sha256'],server.sha(b'B'))
         self.session.refresh();wait_for(lambda:self.session.snapshot()['revision']==3)
 
+    def test_dead_owned_child_invalidates_ready_but_preserves_frame(self):
+        from live_host import NativeHost
+        self.session.start();wait_for(lambda:self.session.snapshot()['state']=='ready')
+        before=self.session.snapshot()
+        helper=self.root/'exit-helper';helper.write_text('#!'+sys.executable+'\nraise SystemExit(7)\n');helper.chmod(0o700)
+        host=NativeHost(helper,self.root/'host-work',1,1,1);self.session.host=host
+        self.assertEqual(host.process.wait(timeout=2),7)
+        after=self.session.snapshot()
+        self.assertEqual(after['state'],'error');self.assertIn('exited (code 7)',after['error'])
+        self.assertEqual(after['frame'],before['frame']);self.assertEqual(after['revision'],before['revision'])
+        # A build in progress must retain its own status while replacing the host.
+        with self.session.lock:self.session.state['state']='building'
+        self.assertEqual(self.session.snapshot()['state'],'building')
+
     def test_superseded_build_never_replaces_accepted_frame(self):
         entered=threading.Event();release=threading.Event();calls=[]
         def build(text,digest):

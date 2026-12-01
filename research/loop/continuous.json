@@ -19672,5 +19672,14 @@
     "ios_auto_separately_exercised": false,
     "exact_mac_glass_compositor_parity": false,
     "user_project_tested": false
+  },
+  "host_liveness_checkpoint": {
+    "updated_at": "2026-12-01T00:27:04.906327+00:00",
+    "evidence": "research/evidence/libre-canvas-host-liveness",
+    "actual_owned_native_exit_recovery": true,
+    "last_frame_and_revision_retained": true,
+    "browser_counter_after_recovery": true,
+    "checks": 25,
+    "scope": "public owned AppKit SIGTERM and rebuild, not natural timeout or private resource parity"
   }
 }

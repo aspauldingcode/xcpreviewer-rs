@@ -1,0 +1,35 @@
+{
+  "classification": "actual Chromium, rebuilt WASI decoder, native SwiftUI counter, PNG download",
+  "imports": [
+    "wasi_snapshot_preview1.environ_get",
+    "wasi_snapshot_preview1.environ_sizes_get",
+    "wasi_snapshot_preview1.clock_time_get",
+    "wasi_snapshot_preview1.fd_read",
+    "wasi_snapshot_preview1.fd_write",
+    "wasi_snapshot_preview1.proc_exit"
+  ],
+  "before": {
+    "width": 1200,
+    "height": 800,
+    "artifact": "d1d7a9eb4593c0a7061164bb70c00fb2fb050ac91b44246b68b4d7d1589441a0",
+    "diagnostic": "",
+    "glyph": "54d986501718bf52c2ede0fbe52596626c8f82836020586e6dd196d9b6ebf9c0"
+  },
+  "one": {
+    "width": 1200,
+    "height": 800,
+    "artifact": "fe7f3916b5f45ccc8a0fd4ff6c881e577cc6f31ca07791d21e4ccc028ab0bb62",
+    "diagnostic": "",
+    "glyph": "a4318b047f03250775786df93515ff07e4be68f23741eed8031c69b9d1b91050"
+  },
+  "zero": {
+    "width": 1200,
+    "height": 800,
+    "artifact": "d1d7a9eb4593c0a7061164bb70c00fb2fb050ac91b44246b68b4d7d1589441a0",
+    "diagnostic": "",
+    "glyph": "54d986501718bf52c2ede0fbe52596626c8f82836020586e6dd196d9b6ebf9c0"
+  },
+  "plusChangesGlyph": true,
+  "minusRestoresGlyph": true,
+  "clockFunctionCallCount": "not instrumented; clock behavior separately covered by synthetic host tests"
+}

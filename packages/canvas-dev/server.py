@@ -69,6 +69,9 @@ class Session:
 
     def snapshot(self):
         with self.lock:
+            if self.state['state']=='ready' and self.host:
+                error=self.host.exit_error()
+                if error:self.state.update(state='error',error=error)
             value = dict(self.state)
             value['config'] = dict(self.config)
             value['devices'] = list(self.devices.values())
