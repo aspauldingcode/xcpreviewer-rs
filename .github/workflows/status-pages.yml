@@ -7,10 +7,13 @@ on:
   schedule:
     - cron: "17 * * * *"
 permissions:
+  actions: read
   contents: read
   issues: read
   pages: write
   id-token: write
+env:
+  PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -34,5 +37,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public-status
+          name: ${{ env.PAGES_ARTIFACT }}
+      - name: Wait for current-attempt artifact metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 status-site/wait_for_artifact.py --name "$PAGES_ARTIFACT"
       - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
