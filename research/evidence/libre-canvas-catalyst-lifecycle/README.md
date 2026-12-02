@@ -1,0 +1,7 @@
+# Actual persistent Catalyst lifecycle, 2026-12-01
+
+A fresh disposable copy of the original Tasks fixture exercises real filesystem watching, SDK27.2 compilation and public UIKit hosting on macOS27.2.1. No delivered service, user project, phone or Simulator is changed. Contract: packages/canvas-dev/CATALYST_LIFECYCLE_CONTRACT.md; reusable original harness: tools/re/catalyst-lifecycle-check.py.
+
+runtime.json retains the complete assertion trace: Light2x generation1/revision1, deliberate compiler failure generation2 retaining frame/revision/host and rejecting input, valid source replacement generation3/revision2 with changed source/native pixels, Dark1x replacement generation4/revision3. Three unique native hosts were identity checked. Both retired hosts and the final host have helper exit0, owned-native executable absence, work/FIFO removal and tracked stream closure. Watcher joins and exclusive controller can be reacquired. Repository fixture hash unchanged.
+
+This is direct native Session producer verification, not browser/HTTP or private Canvas lifecycle verification. No counter input/state reset, forced startup failure, arbitrary process/resource census, no-escalation proof, native exit-code, stress/long-running, Linux SwiftUI or exact iPhone parity claim. Existing source/config replacement resets state; this cohort does not measure state reset. No production behavior was changed by adding these tests.
