@@ -20084,5 +20084,26 @@
     "linux_ci_run": 46812709094,
     "pages_run": 46812709061,
     "public_status_verified": true
+  },
+  "source_identity_checkpoint": {
+    "updated_at": "2026-12-02T05:07:41.892543+00:00",
+    "evidence": "research/evidence/libre-canvas-source-identity",
+    "schema_version": 1,
+    "api": "source_binding",
+    "backend_controls": 3,
+    "browser_file_path_and_tooltip": true,
+    "browser_project_metadata_only": true,
+    "browser_legacy_omission_control": true,
+    "development_tests": 84,
+    "native_producer_exercised": false,
+    "new_native_runtime_claim": false,
+    "temporary_services_stopped": [
+      57965,
+      57966
+    ],
+    "delivered_services_restarted": false,
+    "user_source_written": false,
+    "phone_used": false,
+    "next": "Keep all delivered services intact. New metadata loads on future server restart; do not restart for this cosmetic capability. Prioritize portable project/toolchain provider contracts or a concrete new runtime admission boundary."
   }
 }

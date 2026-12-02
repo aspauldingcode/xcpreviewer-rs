@@ -13,6 +13,7 @@ from device_profiles import load_profiles
 from live_host import NativeHost
 from startup import run_decoder_build
 from backend_contract import describe_backend,require_host,select_backend
+from source_binding import describe_source_binding
 MAX_SOURCE = 1024 * 1024
 
 
@@ -98,6 +99,7 @@ class Session:
             value['protocol_version'] = 1
             value['platform'] = self.platform
             value['source_editable'] = not self.read_only
+            value['source_binding'] = describe_source_binding(self.source,self.project)
             value['execution'] = describe_backend(self.factory,self.platform,self.interactive)
             value['can_capture_current'] = self.platform in ['macos','catalyst'] and self.host is not None
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
