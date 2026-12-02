@@ -15,6 +15,7 @@ from startup import run_decoder_build
 from backend_contract import describe_backend,require_host,select_backend
 from source_binding import describe_source_binding
 from portable_toolchain import check_portable_toolchain
+from portable_source import check_source
 MAX_SOURCE = 1024 * 1024
 
 
@@ -577,7 +578,9 @@ def main():
     p.add_argument('--wasm-ld', default=default_ld); p.add_argument('--node', default=shutil.which('node'))
     p.add_argument('--backend',choices=['auto','portable','native'],default='auto',help='Execution backend; portable is currently the bounded WASM subset')
     p.add_argument('--read-only',action='store_true',help='Watch selected source/project while rejecting browser saves')
-    p.add_argument('--check-toolchain',action='store_true',help='Check portable LLVM/Node execution without opening a source or server')
+    checks=p.add_mutually_exclusive_group()
+    checks.add_argument('--check-source',action='store_true',help='Check portable source grammar without compiling or starting a server')
+    checks.add_argument('--check-toolchain',action='store_true',help='Check portable LLVM/Node execution without opening a source or server')
     p.add_argument('--native-factory', help='SwiftUI factory or zero-argument View constructor; Mac live host, local Catalyst or physical iOS snapshot')
     p.add_argument('--width', type=int, default=600); p.add_argument('--height', type=int, default=400)
     p.add_argument('--target'); p.add_argument('--title')
@@ -588,7 +591,7 @@ def main():
     a = p.parse_args()
     try:
         selected_backend=select_backend(a.backend,a.native_factory)
-        if a.check_toolchain and selected_backend!='portable':raise ValueError('Toolchain check currently qualifies only the portable subset')
+        if (a.check_toolchain or a.check_source) and selected_backend!='portable':raise ValueError('Checks currently qualify only the portable subset')
         if selected_backend=='portable' and (a.platform is not None or a.ios_device):raise ValueError('--platform/--ios-device select native producers and cannot be used with the portable subset')
         native_target=a.platform or 'macos'
         require_host(describe_backend(a.native_factory,native_target,a.interactive))
@@ -596,6 +599,8 @@ def main():
     if a.check_toolchain:
         result=check_portable_toolchain(a.clang,a.wasm_ld,a.node);print(json.dumps(result));return 0 if result['ok'] else 1
     if a.source is None:p.error('source is required unless --check-toolchain is selected')
+    if a.check_source:
+        result=check_source(a.source,a.target);print(json.dumps(result));return 0 if result['ok'] else 1
     work = a.work_dir or Path.home()/'.cache/libre-canvas'/sha(str(a.source.resolve()).encode())[:16]
     source,extra_sources,project=resolve_source(a.source,a.native_factory,a.target)
     title=a.title
