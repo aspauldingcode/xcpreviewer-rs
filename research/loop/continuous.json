@@ -20291,5 +20291,53 @@
     "published_status_verified_at": "2026-12-02T06:28:52.750189+00:00",
     "published_status_updated_at": "2026-12-02T06:27:40.331943+00:00",
     "issue_comment": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7337051861"
+  },
+  "portable_padding_browser_checkpoint": {
+    "updated_at": "2026-12-02T10:06:48.844061+00:00",
+    "evidence": "research/evidence/libre-canvas-portable-padding-browser",
+    "actual_browser": "Codex in-app browser; reported Chrome158 UA",
+    "user_agent_is_os_identity": false,
+    "source_changes_actual": true,
+    "all_canvas_pixels_exact": true,
+    "source_failure_retains_pixels": true,
+    "source_restore_exact": true,
+    "imported_module_rejected": true,
+    "import_failure_retains_pixels": true,
+    "restored_diagnostic_clear": true,
+    "native_controller_calls": 0,
+    "native_host_calls": 0,
+    "native_command_attempted": false,
+    "native_api_asset_probes_denied": 5,
+    "canvas_click_forwarded_native_request": false,
+    "png_export_backings": [
+      [
+        23,
+        15
+      ],
+      [
+        46,
+        30
+      ]
+    ],
+    "png_all_pixels_exact": true,
+    "portable_scaling_is_native_retina": false,
+    "iframe_download_handling_fixed": false,
+    "linux_browser_tested": false,
+    "windows_tested": false,
+    "general_swiftui_tested": false,
+    "portable_input_state_implemented": false,
+    "delivered_url": "http://127.0.0.1:59156/",
+    "verification_report_url": "http://127.0.0.1:59156/fixture/",
+    "pid_at_launch": 49218,
+    "work": "/Users/8amps/.cache/libre-canvas/portable-padding-browser/fixture-a",
+    "read_only": true,
+    "test_mutation_routes_sealed": true,
+    "previous_delivered_services_changed": false,
+    "existing_native_apps_not_terminated": true,
+    "next": "Preserve delivered59156 and original/copy native previews. Advance an audited WASM view/state/input construct with explicit scope; do not rerun this delivered fixture or claim full SwiftUI/native protocol/Windows support.",
+    "ci_run": 46857552089,
+    "ci_conclusion": "success",
+    "ci_scope": "fixture syntax plus existing portable CLI/runtime regression; no Linux browser",
+    "sealed_route_rejection_exercised": false
   }
 }
