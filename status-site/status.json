@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:57:17.741525+00:00",
+  "updated_at": "2026-12-02T06:05:55.334988+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Added an Xcode-independent portable project format with one explicit local source. Actual Mac and Ubuntu tests pass manifest/source hot reload, invalid and nonregular input rejection, pinned source identity, last-good retention and exact pixel restoration. Scope remains bounded color-layer WASM; full SwiftUI and Omarchy integration remain open. Existing native demos and user project preserved.",
+  "current_focus": "Portable --check-source now reports the exact supported grammar and rejects unsupported source before starting a compiler/server. Actual Mac and Ubuntu admission/failure controls pass with selected tools blocked; compiler and checker share the unchanged pure parser. Existing WASM hot-reload tests still pass. No new SwiftUI render constructs or native demo changes.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Portable source checks explain the supported grammar",
+      "detail": "Portable --check-source now reports the exact supported grammar and rejects unsupported source before starting a compiler/server. Actual Mac and Ubuntu admission/failure controls pass with selected tools blocked; compiler and checker share the unchanged pure parser. Existing WASM hot-reload tests still pass. No new SwiftUI render constructs or native demo changes."
+    },
     {
       "date": "2026-12-01",
       "title": "Portable projects now bind without Xcode",

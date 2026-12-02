@@ -20189,5 +20189,30 @@
     "published_status_updated_at": "2026-12-02T05:57:17.741525+00:00",
     "dashboard_evidence_commit": "db3ccb0744fbeb6bafded257a09cb452d726923a",
     "issue_comment": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7336475287"
+  },
+  "portable_source_admission_checkpoint": {
+    "updated_at": "2026-12-02T06:05:55.334988+00:00",
+    "cli": "--check-source",
+    "language": "primary-layers-v1",
+    "evidence": "research/evidence/libre-canvas-portable-source",
+    "pure_parser_shared_with_compiler": true,
+    "parser_validator_ast_unchanged": true,
+    "session_started": false,
+    "compiler_executed": false,
+    "wasm_executed": false,
+    "mac_actual_cli": true,
+    "linux_ci_run": 46821721609,
+    "linux_ci_conclusion": "success",
+    "focused_tests": 6,
+    "development_tests": 106,
+    "stable_master_tests": 92,
+    "existing_parser_tests": 3,
+    "pages_tests": 4,
+    "phone_used": false,
+    "simulator_used": false,
+    "user_services_restarted": false,
+    "general_swiftui_qualified": false,
+    "next": "Implement one audited portable render construct with actual WASM execution and relevant native oracle; no further report-only check or repeated baselines. Full SwiftUI/Omarchy remain open.",
+    "linux_actual_cli": true
   }
 }
