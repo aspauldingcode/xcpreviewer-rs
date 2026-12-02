@@ -44,10 +44,12 @@ def check_portable_toolchain(clang,wasm_ld,node,*,runner=None,pillow_available=N
         result['python_pillow_available']=available
         if not available:raise ValueError('Python Pillow is required by the existing source renderer')
         result['stage']='versions'
-        for tool in result['tools'].values():
+        for name,tool in result['tools'].items():
+            result['active_tool']=name
             text=run([tool['invocation'],'--version'],timeout=3).decode(errors='replace').strip()
             if not text:raise ValueError('Tool returned no version identity')
             tool['version']=text.splitlines()[0][:500]
+        result.pop('active_tool',None)
         result['stage']='compile'
         with tempfile.TemporaryDirectory(prefix='canvas-portable-preflight-') as name:
             private=Path(name);source=private/'probe.c';module=private/'probe.wasm'
