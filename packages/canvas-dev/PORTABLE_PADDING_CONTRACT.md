@@ -1,0 +1,9 @@
+# Portable uniform padding, primary-layers-v2
+
+The existing bounded primary-layer expression now may end in `.frame(width: W, height: H).padding(P)`. P is an explicit nonnegative integer0–31; exactly one uniform padding modifier is supported. Inner extent is1–64; outer extent W+2P/H+2P must remain1–64. Fractional/negative/default/edge-specific/repeated modifiers reject. Padding0 is an identity. Text/state/general SwiftUI remain unsupported.
+
+The WASM renderer produces the full outer extent: original premultiplied inner pixels centered at(P,P), transparent RGBA0 border, existing stride-padding sentinel0xa5 and untouched allocation tail0xc3. Invalid stride requests return0 without writes. Original config without padding and old source lowering remain compatible. A padded config reports outer width/height plus padding; inner extent is their difference from2P. Browser host presentation must display WASM-produced pixels, not synthesize padding in DOM or request native rendering.
+
+Reference scope: an owned short-lived public SwiftUI ImageRenderer fixture, target macOS27/SDK27+, measures intrinsic17x9 content with padding0/1/3/8 in Light/Dark. Opaque explicit green gives exact whole RGBA comparison, including transparent borders. This establishes those intrinsic geometry/border cases, not all alpha/color-space behavior, device traits, rounded shapes, input, or full Canvas parity. Native fixture is an explicit offline oracle, never a product runtime dependency.
+
+Runtime qualification requires real LLVM→WASM execution with no imports, full16384-byte allocation/invalid-request controls, positive padding changes, rejected modifiers/extent failures and last-good restoration on actual claimed hosts. General SwiftUI, browser-only interaction and Windows remain unfinished. Host-independent execution and oracle conformance must be reported separately.

@@ -27,17 +27,21 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_project.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_source.py
           PYTHONPATH=tools/re /usr/bin/python3 -m unittest discover -s tools/re/tests -p test_primarysource.py
+          PYTHONPATH=tools/re /usr/bin/python3 -m unittest discover -s tools/re/tests -p test_portable_padding.py
       - name: Direct portable toolchain diagnostic
         run: /usr/bin/python3 canvas.py --check-toolchain --backend portable --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld
       - name: Portable toolchain probe and failure controls
         run: /usr/bin/python3 tools/re/portable-toolchain-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-toolchain-result.json
+      - name: Execute uniform padding in WASM against frozen oracle hashes
+        run: /usr/bin/python3 tools/re/portable-padding-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --oracle research/evidence/libre-canvas-portable-padding/native-oracle.json --output /tmp/portable-padding-result.json
       - name: Compile, execute and hot reload the bounded WASM subset
-        run: /usr/bin/python3 tools/re/portable-backend-smoke.py --project --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
+        run: /usr/bin/python3 tools/re/portable-backend-smoke.py --padding --project --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portable-linux-summary
           path: |
+            /tmp/portable-padding-result.json
             /tmp/portable-source-result.json
             /tmp/portable-linux-result.json
             /tmp/portable-toolchain-result.json
