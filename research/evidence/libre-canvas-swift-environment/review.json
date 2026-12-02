@@ -1,0 +1,13 @@
+{
+  "scope": "Original explicit typed colorScheme selector; native key paths unsupported on selected Mac compiler",
+  "review": "Compiler key-path rejection is retained and route switches to visibly different selector syntax, not source rewriting. Read-only wrapper resolves instance-local context; subtree override scopes both measurement/render with normal-return defer restoration. Root setter preserves input state; nested nearest-content Dark wins over outer Light.",
+  "coverage": "17full allocations/68no-write/10events; nonzero and armed state survive traits; yellow-backed forced scope catches wrong measurement; unsupported keys/value types/compiler/padding failures retain last-good.",
+  "not_qualified": [
+    "native key-path syntax/framework semantics",
+    "generic values/bindings/DynamicProperty lifecycle",
+    "trap-unwind/reentrant/concurrent restoration",
+    "native Color/Text palettes",
+    "browser until separate record"
+  ],
+  "component_tests": 4
+}
