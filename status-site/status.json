@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:05:55.334988+00:00",
+  "updated_at": "2026-12-02T06:11:43.060701+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Portable --check-source now reports the exact supported grammar and rejects unsupported source before starting a compiler/server. Actual Mac and Ubuntu admission/failure controls pass with selected tools blocked; compiler and checker share the unchanged pure parser. Existing WASM hot-reload tests still pass. No new SwiftUI render constructs or native demo changes.",
+  "current_focus": "Architecture requirement clarified: the product must execute preview rendering, state and input inside WASM on every host, including macOS, without Xcode or background native apps. Current AppKit/UIKit demos remain explicit reference bridges; their forwarded native input does not satisfy isolation. Full browser-only SwiftUI and all-host parity remain unfinished. No runtime change or new sandbox verification in this update.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "WASM isolation required on macOS as well as other hosts",
+      "detail": "Architecture requirement clarified: the product must execute preview rendering, state and input inside WASM on every host, including macOS, without Xcode or background native apps. Current AppKit/UIKit demos remain explicit reference bridges; their forwarded native input does not satisfy isolation. Full browser-only SwiftUI and all-host parity remain unfinished. No runtime change or new sandbox verification in this update."
+    },
     {
       "date": "2026-12-01",
       "title": "Portable source checks explain the supported grammar",

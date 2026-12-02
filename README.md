@@ -2,6 +2,8 @@
 
 Follow the [live progress dashboard](https://aspauldingcode.github.io/xcpreviewer-rs/) for overall delivery, milestone tracking, native recovery acceptance and remaining work.
 
+The required product is **WASM-isolated and Xcode-less on every host, including macOS**. Rendering, preview state and input must run in WASM without background UIKit/AppKit apps or local/remote Mac services. Current native demos are development/reference bridges and do not meet this requirement. See the [all-host isolation contract](docs/product-goal.md#all-host-wasm-isolation-requirement--2026-12-01).
+
 The **macOS27+/SDK27+ local Libre Canvas prototype** supports native SwiftUI counter/button input without Simulator, rebuild-and-refresh, separate Web UI/Canvas Light/Dark/Auto controls, true native @2x backing, view-only desktop chrome and PNG export. Installed device profiles provide explicitly scoped geometry previews. [Launch instructions and tested limits](packages/canvas-dev/README.md).
 
 ```sh
