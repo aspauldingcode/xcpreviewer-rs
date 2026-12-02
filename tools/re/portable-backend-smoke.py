@@ -13,7 +13,6 @@ def wait_for(read,predicate,seconds=45):
     while time.monotonic()<deadline:
         value=read()
         if predicate(value):return value
-        if isinstance(value,dict) and value.get('state')=='error':raise RuntimeError(value.get('error','Portable producer failed'))
         time.sleep(.1)
     raise TimeoutError('Portable smoke observable-state deadline: '+json.dumps({k:value.get(k) for k in ['state','error','generation','revision','frame']} if isinstance(value,dict) else value))
 
@@ -46,6 +45,13 @@ def main():
             return None
         url=wait_for(printed_url,lambda value:bool(value))
         def state():return json.load(urllib.request.urlopen(url+'/api/session',timeout=3))
+        def ready_after(generation,source_sha):
+            def read():
+                value=state()
+                if value['state']=='error' and value['generation']>generation:raise RuntimeError(value['error'])
+                return value
+            return wait_for(read,lambda v:v['state']=='ready' and v['generation']>generation and v['frame']['source_sha256']==source_sha)
+        result['stage']='initial-build'
         first=wait_for(state,lambda v:v['state'] in ['ready','error'])
         if first['state']=='error':raise RuntimeError(first['error'])
         assert first['execution']['backend']=='portable-subset' and first['execution']['execution_kind']=='wasm'
@@ -60,13 +66,16 @@ def main():
             assert observed['allocation_sha256']==frame['allocation_sha256'] and observed['written']==frame['stride']*frame['height']
             return dict(module_sha256=frame['sha256'],source_sha256=frame['source_sha256'],width=frame['width'],height=frame['height'],**observed)
         initial=execute(first,'initial')
+        result['stage']='source-change'
         edited=original.replace('opacity: 0.25','opacity: 0.5');assert edited!=original;source.write_text(edited);edited_sha=hashlib.sha256(edited.encode()).hexdigest()
-        changed=wait_for(state,lambda v:v['state']=='ready' and v['frame']['source_sha256']==edited_sha);changed_result=execute(changed,'changed')
+        changed=ready_after(first['generation'],edited_sha);changed_result=execute(changed,'changed')
         assert changed_result['allocation_sha256']!=initial['allocation_sha256']
+        result['stage']='failure-retention'
         source.write_text('UnsupportedSwiftUI()');failed=wait_for(state,lambda v:v['state']=='error');assert failed['revision']==changed['revision'] and failed['frame']==changed['frame']
-        source.write_text(original);restored=wait_for(state,lambda v:v['state']=='ready' and v['revision']>changed['revision']);restored_result=execute(restored,'restored');assert restored_result['module_sha256']==initial['module_sha256'] and restored_result['allocation_sha256']==initial['allocation_sha256']
+        result['stage']='source-restoration'
+        source.write_text(original);restored=ready_after(failed['generation'],initial['source_sha256']);restored_result=execute(restored,'restored');assert restored_result['module_sha256']==initial['module_sha256'] and restored_result['allocation_sha256']==initial['allocation_sha256']
         assert not marker.exists(),'Apple SDK command attempted on portable path'
-        result.update(state='passed',execution=first['execution'],initial=initial,changed=changed_result,restored=restored_result,compile_failure_retained_frame=True,xcrun_attempted=False,source_updates_exercised=True)
+        result.update(state='passed',stage='complete',execution=first['execution'],initial=initial,changed=changed_result,restored=restored_result,compile_failure_retained_frame=True,xcrun_attempted=False,source_updates_exercised=True)
     except Exception as error:
         result.update(state='failed',error_type=type(error).__name__,error=str(error).replace(str(private),'<owned-work>')[-2000:]);raise
     finally:

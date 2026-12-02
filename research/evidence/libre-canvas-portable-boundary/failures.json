@@ -15,6 +15,12 @@
       "route": "actual Ubuntu24.04 CI 46805216934",
       "error": "ModuleNotFoundError: PIL from historical validation module import chain",
       "correction": "Declare/install python3-pil in disposable Linux runner and use its /usr/bin/python3; no host package installation"
+    },
+    {
+      "route": "actual Ubuntu24.04 CI 46805423142",
+      "error": "Unsupported expression outside primary-layer ZStack.frame contract",
+      "diagnosis": "Smoke generic early-error shortcut can reject previous intentional negative-control state before restoration generation advances; first run lacked phase trace",
+      "correction": "Generation-qualified positive waits; phase recorded on failures; Mac corrected harness passes"
     }
   ],
   "no_general_swiftui_claim": true
