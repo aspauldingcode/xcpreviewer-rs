@@ -20221,5 +20221,28 @@
     "published_status_updated_at": "2026-12-02T06:05:55.334988+00:00",
     "dashboard_evidence_commit": "334567ac",
     "issue_comment": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7336640149"
+  },
+  "all_host_wasm_isolation_requirement": {
+    "updated_at": "2026-12-02T06:11:43.060701+00:00",
+    "origin": "explicit user clarification 2026-12-01",
+    "hosts": [
+      "macos",
+      "linux",
+      "windows",
+      "future"
+    ],
+    "preview_runtime": "wasm",
+    "input_state_rendering_in_wasm_required": true,
+    "xcode_less_build_required": true,
+    "background_native_app_required": false,
+    "local_remote_mac_service_required": false,
+    "native_tools_role": "explicit development/conformance oracle only",
+    "hidden_native_fallback_allowed": false,
+    "wasm_host_import_policy": "declared restricted capabilities",
+    "current_native_demos_meet_requirement": false,
+    "full_isolation_runtime_verified": false,
+    "change_scope": "requirements/documentation only",
+    "delivered_services_changed": false,
+    "next": "Advance actual WASM render/input/state implementation; native oracle results do not establish portable functionality."
   }
 }
