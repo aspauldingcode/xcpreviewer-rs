@@ -1,0 +1,61 @@
+{
+  "classification": "actual portable preflight CLI success/missing/timeout/interrupt controls",
+  "host_system": "Darwin",
+  "phone_used": false,
+  "simulator_used": false,
+  "positive": {
+    "schema_version": 1,
+    "ok": true,
+    "stage": "complete",
+    "host_platform": "macos",
+    "scope": "bounded-original-wasm-toolchain-probe",
+    "apple_target": null,
+    "uses_xcode_sdk": false,
+    "tools": {
+      "clang": {
+        "invocation": "<host-tools>/clang",
+        "resolved_path": "<host-tools>/clang-21",
+        "version": "Apple clang version 21.0.0 (https://github.com/swiftlang/llvm-project.git b6f042d4515f83404d3f44012144b5e67b2c5791)"
+      },
+      "wasm_ld": {
+        "invocation": "<host-tools>/wasm-ld",
+        "resolved_path": "<host-tools>/lld",
+        "version": "LLD 21.0.0 (https://github.com/swiftlang/llvm-project.git b6f042d4515f83404d3f44012144b5e67b2c5791)"
+      },
+      "node": {
+        "invocation": "<host-tools>/node",
+        "resolved_path": "<host-tools>/node",
+        "version": "v24.22.1"
+      }
+    },
+    "python_pillow_available": true,
+    "execution": {
+      "probe": 22,
+      "memory_bytes": 131072,
+      "imports": 0
+    },
+    "module_sha256": "ff473132b71e0f36230316986d11b549eed13721163ad94b8765bdffc92ae879",
+    "swiftui_qualified": false,
+    "browser_qualified": false
+  },
+  "missing_tool": {
+    "exit_code": 1,
+    "stage": "paths"
+  },
+  "timeout": {
+    "exit_code": 1,
+    "elapsed_seconds": 3.111,
+    "cleanup": {
+      "root_reaped": true,
+      "returncode": -9
+    }
+  },
+  "interrupt": {
+    "exit_code": -2,
+    "owned_tool_root_absent": true,
+    "interrupt_preserved": true
+  },
+  "state": "passed",
+  "source_and_work_untouched": true,
+  "xcrun_attempted": false
+}

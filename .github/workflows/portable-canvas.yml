@@ -21,11 +21,16 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_catalyst_close.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_access.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_binding.py
+          /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_toolchain.py
+      - name: Portable toolchain probe and failure controls
+        run: /usr/bin/python3 tools/re/portable-toolchain-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-toolchain-result.json
       - name: Compile, execute and hot reload the bounded WASM subset
         run: /usr/bin/python3 tools/re/portable-backend-smoke.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portable-linux-summary
-          path: /tmp/portable-linux-result.json
+          path: |
+            /tmp/portable-linux-result.json
+            /tmp/portable-toolchain-result.json
           if-no-files-found: warn
