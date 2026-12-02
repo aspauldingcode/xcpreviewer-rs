@@ -2,7 +2,7 @@ name: Portable Canvas Linux subset
 on:
   push:
     branches: [master]
-    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'packages/libreui/**', 'examples/wasm-composition/**', 'examples/wasm-optional/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', 'examples/wasm-counter/**', '.github/workflows/portable-canvas.yml']
+    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'packages/libreui/**', 'examples/wasm-composition/**', 'examples/wasm-optional/**', 'examples/wasm-opacity/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', 'examples/wasm-counter/**', '.github/workflows/portable-canvas.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,6 +61,8 @@ jobs:
         run: /usr/bin/python3 tools/re/wasm-composition-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-composition-result.json
       - name: Optional and empty Swift result-builder branches
         run: /usr/bin/python3 tools/re/wasm-composition-check.py --fixture optional --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-optional-result.json
+      - name: Swift view opacity and source-over controls
+        run: /usr/bin/python3 tools/re/wasm-composition-check.py --fixture opacity --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-opacity-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -71,6 +73,7 @@ jobs:
             /tmp/wasm-counter-result.json
             /tmp/wasm-composition-result.json
             /tmp/wasm-optional-result.json
+            /tmp/wasm-opacity-result.json
             /tmp/portable-padding-result.json
             /tmp/portable-source-result.json
             /tmp/portable-linux-result.json

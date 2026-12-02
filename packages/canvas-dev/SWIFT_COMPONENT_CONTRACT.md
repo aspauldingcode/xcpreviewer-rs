@@ -25,3 +25,5 @@ Appearance/presentation updates for this ABI stay on the accepted worker and sha
 ## Original Swift view composition opt-in
 
 `--view-library` adds the separately compiled original LibreUI module to both `component.py` and `build.py`. Exact source bytes import it through the real Swift compiler. Supported integer-grid ViewBuilder/ZStack/frame/padding and explicit unsupported APIs are declared in the [composition contract](../../examples/wasm-composition/CONTRACT.md). This does not make Apple SwiftUI imports or arbitrary apps compatible.
+
+The original LibreUI `.opacity` modifier and bounded stored-byte source-over renderer have a separate [opacity contract](../../examples/wasm-opacity/CONTRACT.md). Its integer alpha model is not native SwiftUI color/compositor conformance.
