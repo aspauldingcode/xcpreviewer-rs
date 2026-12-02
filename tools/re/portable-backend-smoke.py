@@ -20,6 +20,7 @@ def wait_for(read,predicate,seconds=45):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--require-linux',action='store_true')
+    parser.add_argument('--project',action='store_true',help='Exercise the explicit portable project provider and manifest watch')
     parser.add_argument('--clang');parser.add_argument('--wasm-ld');parser.add_argument('--node');a=parser.parse_args()
     if a.require_linux and platform.system()!='Linux':raise RuntimeError('Actual Linux host required')
     default_clang,default_ld=find_llvm();clang=a.clang or default_clang;ld=a.wasm_ld or default_ld;node=a.node or shutil.which('node')
@@ -27,12 +28,14 @@ def main():
     if not all(Path(p).is_file() for p in [clang,ld,node]):raise RuntimeError('Compiler/linker/Node executables must exist')
     # LLVM lld chooses its driver from argv[0]; preserve wasm-ld rather than resolving that symlink.
     clang,ld,node=[str(Path(p).absolute()) for p in [clang,ld,node]]
-    private=Path(tempfile.mkdtemp(prefix='canvas-portable-smoke-'));source=private/'Primary.swift';original=(ROOT/'examples/canvas-primary.swift').read_text();source.write_text(original)
+    private=Path(tempfile.mkdtemp(prefix='canvas-portable-smoke-')).resolve();source=private/'Primary.swift';original=(ROOT/'examples/canvas-primary.swift').read_text();source.write_text(original)
+    manifest=private/'libre-canvas.json';project_value=dict(schema_version=1,name='Portable smoke',backend='portable-subset',source=source.name)
+    if a.project:manifest.write_text(json.dumps(project_value))
     shims=private/'bin';shims.mkdir();marker=private/'xcrun-invoked';shim=shims/'xcrun'
     shim.write_text('#!/bin/sh\nprintf invoked > "'+str(marker)+'"\nexit 97\n');shim.chmod(0o700)
     environment=dict(os.environ,PATH=str(shims));environment.pop('SDKROOT',None);environment.pop('DEVELOPER_DIR',None)
     log=(private/'server.log').open('wb')
-    process=subprocess.Popen([sys.executable,str(ROOT/'canvas.py'),str(source),'--backend','portable','--port','0','--work-dir',str(private/'work'),'--clang',clang,'--wasm-ld',ld,'--node',node],stdout=log,stderr=log,env=environment,start_new_session=True)
+    process=subprocess.Popen([sys.executable,str(ROOT/'canvas.py'),str(private if a.project else source),'--backend','portable','--port','0','--work-dir',str(private/'work'),'--clang',clang,'--wasm-ld',ld,'--node',node],stdout=log,stderr=log,env=environment,start_new_session=True)
     result={'host_system':platform.system(),'host_machine':platform.machine(),'classification':'actual host HTTP source watch + original WASM build/Node execution','browser_rendering_tested':False,'general_swiftui_tested':False,'phone_used':False,'simulator_used':False}
     try:
         def printed_url():
@@ -66,6 +69,30 @@ def main():
             assert observed['allocation_sha256']==frame['allocation_sha256'] and observed['written']==frame['stride']*frame['height']
             return dict(module_sha256=frame['sha256'],source_sha256=frame['source_sha256'],width=frame['width'],height=frame['height'],**observed)
         initial=execute(first,'initial')
+        if a.project:
+            result['stage']='manifest-change'
+            assert first['source_binding']['source_path']==str(source) and first['project']['target']=='portable-subset'
+            manifest.write_text(json.dumps(dict(project_value,name='Renamed portable smoke')))
+            renamed=ready_after(first['generation'],initial['source_sha256'])
+            assert renamed['project']['name']=='Renamed portable smoke'
+            assert execute(renamed,'renamed')['allocation_sha256']==initial['allocation_sha256']
+            result['stage']='manifest-invalid'
+            manifest.write_text(json.dumps(dict(project_value,backend='native')))
+            invalid=wait_for(state,lambda v:v['state']=='error' and 'backend must' in (v.get('error') or ''))
+            assert invalid['frame']==renamed['frame'] and invalid['revision']==renamed['revision'] and invalid['generation']==renamed['generation']
+            result['stage']='manifest-retarget'
+            (private/'Other.swift').write_text(original)
+            manifest.write_text(json.dumps(dict(project_value,source='Other.swift')))
+            retarget=wait_for(state,lambda v:v['state']=='error' and 'restart' in (v.get('error') or ''))
+            assert 'restart' in retarget['error'] and retarget['source_binding']['source_path']==str(source)
+            assert retarget['frame']==renamed['frame'] and retarget['revision']==renamed['revision'] and retarget['generation']==renamed['generation']
+            manifest.write_text(json.dumps(project_value))
+            before=first
+            first=ready_after(retarget['generation'],initial['source_sha256'])
+            assert first['project']['name']==project_value['name']
+            assert execute(first,'manifest-restored')['allocation_sha256']==initial['allocation_sha256']
+            result['project_provider']=dict(format='libre-canvas.json',manifest_change_rebuilt=True,invalid_manifest_retained_frame=True,retarget_rejected=True,selected_source_pinned=True,manifest_restoration_exact_pixels=True,admission_failures_started_no_build=True,trace=[dict(step=label,generation=value['generation'],revision=value['revision'],state=value['state']) for label,value in [('initial',before),('manifest-name',renamed),('invalid-backend',invalid),('retarget',retarget),('manifest-restore',first)]])
+
         result['stage']='source-change'
         edited=original.replace('opacity: 0.25','opacity: 0.5');assert edited!=original;source.write_text(edited);edited_sha=hashlib.sha256(edited.encode()).hexdigest()
         changed=ready_after(first['generation'],edited_sha);changed_result=execute(changed,'changed')

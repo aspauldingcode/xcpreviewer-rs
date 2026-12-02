@@ -1,0 +1,9 @@
+# Portable project provider, schema 1
+
+A directory containing `libre-canvas.json`, or that explicit manifest path, binds one local Swift source to the existing `portable-subset` backend. No Xcode project, Apple SDK, Swift compiler, shell hook or remote Mac is required. This provider does not translate arbitrary SwiftUI or integrate Omarchy yet.
+
+The strict JSON object has exactly `schema_version` (integer 1), `name` (nonempty string, at most 120 characters), `backend` (`portable-subset`) and `source` (relative `.swift` file path). The manifest is at most 64 KiB; source at most 1 MiB and valid UTF-8. Absolute paths, parent traversal, missing/nonregular sources and symlink escapes outside the manifest directory reject. Only the explicit source is selected; no recursive search or factory inference. Unknown fields reject, including commands, dependencies and Apple deployment settings. Duplicate JSON keys reject. `--target` may be omitted or equal `portable-subset`; native-factory selections reject this format. Existing standalone files and Xcode project bindings retain their existing contracts.
+
+Metadata records project name, fixed target `portable-subset`, manifest identity, format and limited scope. Source binding reports the selected path and manifest directory. The selected source remains pinned for the session. Manifest changes participate in the input digest and are revalidated before a build; invalid revisions retain the last-good frame. Retargeting source requires a restart and rejects in a live session. Saves continue to obey the existing read-only policy; no project file is rewritten by the provider.
+
+Qualification requires synthetic parser/admission controls and actual Mac/Linux portable HTTP/watch/WASM source and manifest edit/failure/restoration controls. These do not qualify browser interaction, native SwiftUI, resources/packages, exact iPhone behavior or full Linux compatibility.

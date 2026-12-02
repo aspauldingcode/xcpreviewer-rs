@@ -119,7 +119,9 @@ class Session:
             with manifest.open('rb') as stream:manifest_bytes=stream.read(MAX_SOURCE+1)
             if len(manifest_bytes)>MAX_SOURCE:raise ValueError('Project manifest exceeds 1 MiB')
             primary,extra_sources,project=resolve_source(manifest.parent,self.factory,project['target'])
-            if primary!=self.source:raise ValueError('Preview factory moved; restart to bind its new source file')
+            if primary!=self.source:
+                label='Selected preview source' if project.get('format')=='libre-canvas.json' else 'Preview factory'
+                raise ValueError(label+' moved; restart to bind its new source file')
             with manifest.open('rb') as stream:current_manifest=stream.read(MAX_SOURCE+1)
             if current_manifest!=manifest_bytes:raise ValueError('Project changed during source discovery; waiting for a stable revision')
             with self.lock:
@@ -591,7 +593,7 @@ def main():
         result=check_portable_toolchain(a.clang,a.wasm_ld,a.node);print(json.dumps(result));return 0 if result['ok'] else 1
     if a.source is None:p.error('source is required unless --check-toolchain is selected')
     work = a.work_dir or Path.home()/'.cache/libre-canvas'/sha(str(a.source.resolve()).encode())[:16]
-    source,extra_sources,project=resolve_source(a.source,a.native_factory or 'makePreview',a.target)
+    source,extra_sources,project=resolve_source(a.source,a.native_factory,a.target)
     title=a.title
     if title is None:
         import re

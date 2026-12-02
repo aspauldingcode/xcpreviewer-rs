@@ -1,0 +1,9 @@
+# Portable one-source project provider
+
+`libre-canvas.json` provides an explicit project binding independent of Xcode: schema1, name, portable-subset backend and one relative Swift source. No hooks, packages, factory inference, source rewriting or Apple target semantics. Strict schema/duplicate-key/path/bounds/encoding/native-selection controls and a pinned-source watch contract are declared in PORTABLE_PROJECT_CONTRACT.md.
+
+Four boundary tests pass, including real files/symlink escape/nonregular manifest/source limits and metadata digest/pinned retarget. The first expected red run has3 unsupported-provider errors; no native behavior is implicated.99 development tests pass. Runtime Mac CLI/HTTP/LLVM21/Node24.22.1 proves manifest-name rebuild (generation/revision1/1 to2/2), invalid backend and retarget errors retain complete frame/revision/generation2/2, then manifest restore reaches3/3 with exact native-independent pixel allocation. Subsequent source edit changes allocation; compiler failure retains frame; source restore exactly restores WASM module and pixel allocation. Server exits0, xcrun sentinel untouched, no phone/Simulator/native producer/user source/service restart. See mac-controls.json.
+
+First Mac harness expected an unresolved temporary /var path while API correctly returned its resolved /private/var identity. Assertion failed; owned server exited0. Harness now resolves its temporary root. Before final execution, admission-failure waits were aligned with existing generation semantics (no build starts, so generation does not increment); this was a code-review correction, not an observed second timeout. No tolerance was widened. The traced final run explicitly asserts generation retention.
+
+Actual Linux provider/runtime and browser/Omarchy/general SwiftUI qualification must be reported separately. This is the existing bounded primary-color-layer compiler, not arbitrary SwiftUI compilation or native Retina.
