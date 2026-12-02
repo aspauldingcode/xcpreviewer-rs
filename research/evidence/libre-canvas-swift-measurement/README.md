@@ -1,0 +1,7 @@
+# Original measured Swift view evidence
+
+The [contract](../../../examples/wasm-measurement/CONTRACT.md) declares the bounded original Size/sizeThatFits and Color-only background model. Actual MacSwift6.3 and UbuntuSwift6.4.3 compile separate LibreUI/client modules to zero-import WASM. Root/background raster geometry depends on measured proposals/results, including different-axis stack maxima, optional/selected/empty children, fixed/padded views, Color and opacity delegation. Eight whole16384-byte allocation hashes/8event trace rows agree exactly across hosts;32invalid-render no-write controls pass. Module bytes are unqualified reproducible.
+
+Eight real source-watch stages exercise initial/layout edit, missing-member/background-type compiler errors, invalid padding, measured padding overflow, negative Size proposal traps, last-good retention, restore generation3 and watcher join. Bounded actual failure diagnostics are included with paths redacted and pre-redaction digest. Linux run46926994474 at3ac3ae4e passes this and previous subset/source/composition/optional/opacity/rounded/counter regressions;4component controls pass locally.
+
+No new browser or native oracle was run. This is original bounded layout infrastructure, not Apple's exact View API, general SwiftUI negotiation, native text/Retina, Windows or Omarchy support. Existing user source/services/deliveries were preserved; generated binaries stay private.
