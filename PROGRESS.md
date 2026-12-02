@@ -2,7 +2,7 @@
 
 ## 2026-12-02 — shared-axis nested VStack/HStack
 
-Original VStack now shares one measured layout core with HStack. Fixed cross-axis extent reports upward within Size bounds, permitting nested fixed HStack placement under a temporary smaller height offer. Conditional removal reallocates the full proposal through both stack levels. Mac passes8whole allocations/32invalid-render/8event rows/10real watcher stages; prior HStack10-stage regression retains all8allocation hashes/8event rows. Four component controls pass. Linux is pending. This is bounded original stable fitting, not general native layout/overflow parity or a new browser campaign. [Contract](examples/wasm-vstack/CONTRACT.md).
+Original VStack now shares one measured layout core with HStack. Fixed cross-axis extent reports upward within Size bounds, permitting nested fixed HStack placement under a temporary smaller height offer. Conditional removal reallocates the full proposal through both stack levels. Mac passes8whole allocations/32invalid-render/8event rows/10real watcher stages; prior HStack10-stage regression retains all8allocation hashes/8event rows. Four component controls pass. Actual Ubuntu run46965992612 passes all10stages and prior subset regressions; source/library hashes,8whole allocation hashes and8event rows agree with Mac. This is bounded original stable fitting, not general native layout/overflow parity or a new browser campaign. [Contract](examples/wasm-vstack/CONTRACT.md).
 
 ## 2026-12-02 — original two-child HStack
 

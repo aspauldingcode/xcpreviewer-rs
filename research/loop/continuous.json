@@ -20730,13 +20730,16 @@
     "cross_host": "Source/library hashes,8whole allocation hashes and8event rows agree; module bytes unqualified"
   },
   "swift_vstack_layout": {
-    "updated_at": "2026-12-02T20:40:38.047134+00:00",
-    "state": "Mac-runtime-passed-Linux-pending",
+    "updated_at": "2026-12-02T20:44:46.101369+00:00",
+    "state": "Mac-and-Linux-runtime-passed",
     "scope": "Original shared-axis VStack containing HStack; fixed cross reporting and two-level absent-child reallocation",
     "evidence": "research/evidence/libre-canvas-swift-vstack",
     "checks": "8whole allocations/32invalid-render/8event rows/10real watch stages; exact older HStack regression",
     "native_oracle_tested": false,
     "browser_tested": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "linux_run": 46965992612,
+    "linux_commit": "7dec4f96",
+    "cross_host": "Source/library hashes,8whole allocation hashes and8event rows agree; module bytes unqualified"
   }
 }

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T20:40:38.047134+00:00",
+  "updated_at": "2026-12-02T20:44:46.101369+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Original LibreUI now measures and places a bounded two-child HStack inside zero-import WASM, including fixed unequal-size children, centered spacing and full-width reallocation when one child disappears. Mac/Ubuntu pixel/input/failure controls pass. Unsupported unstable mixed layouts reject explicitly. This is an original fitting model, not general native SwiftUI layout; no new browser/native campaign. Full SwiftUI, text/Retina, Windows and Omarchy remain open.",
+  "current_focus": "Original LibreUI now composes a bounded VStack containing HStack inside zero-import WASM, with shared measured placement and full proposal reallocation when children disappear at both levels. Mac/Ubuntu pixel/input/failure controls and earlier horizontal-stack regressions pass. This is original stable fitting, not general native SwiftUI layout/overflow; no new browser/native campaign. Full SwiftUI/text/environment/state/Retina, Windows and Omarchy remain open.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "title": "Nested original Swift stacks execute in WASM",
+      "detail": "Original LibreUI now composes a bounded VStack containing HStack inside zero-import WASM, with shared measured placement and full proposal reallocation when children disappear at both levels. Mac/Ubuntu pixel/input/failure controls and earlier horizontal-stack regressions pass. This is original stable fitting, not general native SwiftUI layout/overflow; no new browser/native campaign. Full SwiftUI/text/environment/state/Retina, Windows and Omarchy remain open."
+    },
     {
       "date": "2026-12-02",
       "title": "Measured original Swift HStack runs in WASM",
@@ -714,13 +719,16 @@
     "cross_host": "Source/library hashes,8whole allocation hashes and8event rows agree; module bytes unqualified"
   },
   "swift_vstack_layout": {
-    "updated_at": "2026-12-02T20:40:38.047134+00:00",
-    "state": "Mac-runtime-passed-Linux-pending",
+    "updated_at": "2026-12-02T20:44:46.101369+00:00",
+    "state": "Mac-and-Linux-runtime-passed",
     "scope": "Original shared-axis VStack containing HStack; fixed cross reporting and two-level absent-child reallocation",
     "evidence": "research/evidence/libre-canvas-swift-vstack",
     "checks": "8whole allocations/32invalid-render/8event rows/10real watch stages; exact older HStack regression",
     "native_oracle_tested": false,
     "browser_tested": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "linux_run": 46965992612,
+    "linux_commit": "7dec4f96",
+    "cross_host": "Source/library hashes,8whole allocation hashes and8event rows agree; module bytes unqualified"
   }
 }
