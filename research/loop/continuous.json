@@ -20388,5 +20388,37 @@
     "published_status_verified_at": "2026-12-02T10:52:43.118717+00:00",
     "published_status_updated_at": "2026-12-02T10:48:35.802699+00:00",
     "issue_comment": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7343052802"
+  },
+  "swift_input_browser_checkpoint": {
+    "updated_at": "2026-12-02T10:59:54.864512+00:00",
+    "evidence": "research/evidence/libre-canvas-swift-input-browser",
+    "component": "packages/wasm-input-core/browser",
+    "module_sha256": "01ad7458c9cf51fffa68a5f7ed4f6f51e8855d9ad6c3a114ef440e51e5533d35",
+    "actual_swift_wasm": true,
+    "imports": 0,
+    "apple_sdk_used": false,
+    "original_component_not_swiftui": true,
+    "trusted_mouse_packets": 10,
+    "worker_test_packets": 12,
+    "worker_complete_frames": 14,
+    "canvas_readback": true,
+    "native_route_controls": 5,
+    "native_route_http_status": 404,
+    "delivered_url": "http://127.0.0.1:59157/",
+    "delivered_pid_at_launch": 68229,
+    "delivered_tab": 9,
+    "bundle": "/Users/8amps/.cache/libre-canvas/swift-input-browser/bundle-a",
+    "final_observed_state": {
+      "value": 0,
+      "revision": 2,
+      "sequence": 10
+    },
+    "source_reload_state_preserved": false,
+    "production_canvas_integration": false,
+    "linux_browser_tested": false,
+    "windows_tested": false,
+    "previous_services_changed": false,
+    "user_project_changed": false,
+    "next": "Integrate a declared WASM component ABI into the portable production path without native fallback; preserve delivered59156/59157 and all native reference sessions. General SwiftUI API/app compilation remains open."
   }
 }
