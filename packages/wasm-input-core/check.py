@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build and execute original Embedded Swift input core with no Apple SDK or host imports."""
-import argparse,hashlib,json,os,platform,shutil,sys,tempfile
+import argparse,hashlib,json,os,platform,shutil,sys,tempfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT/'packages/canvas-dev'))
 from server import find_llvm
@@ -14,7 +14,10 @@ def main():
     report=dict(classification='actual Swift compiler to bare WASM original input/state component',host_system=platform.system(),apple_target=None,apple_sdk_used=False,swiftui_qualified=False,stage='tools')
     try:
         if not all(v and Path(v).is_file() for v in [swift,clang,ld,node]):raise ValueError('Explicit Embedded Swift compiler, LLVM and Node required')
-        report['compiler_version']=run_tool([swift,'--version'],timeout=10).decode().splitlines()[0]
+        report['tools']={k:dict(invocation=str(Path(v).absolute()),resolved_path=str(Path(v).resolve())) for k,v in [('swiftc',swift),('clang',clang),('wasm_ld',ld),('node',node)]}
+        report['stage']='compiler-identity';started=time.monotonic()
+        report['compiler_version']=run_tool([swift,'--version'],timeout=30).decode().splitlines()[0]
+        report['compiler_identity_seconds']=round(time.monotonic()-started,3)
         with tempfile.TemporaryDirectory(prefix='canvas-embedded-swift-') as name:
             work=Path(name).resolve();bins=work/'bin';bins.mkdir();marker=work/'native-command';sentinel=bins/'xcrun';sentinel.write_text('#!/bin/sh\nprintf invoked > "'+str(marker)+'"\nexit 97\n');sentinel.chmod(0o700)
             os.environ['PATH']=str(bins);os.environ.pop('SDKROOT',None);os.environ.pop('DEVELOPER_DIR',None)
@@ -37,7 +40,10 @@ def main():
 
             assert not marker.exists() and result['module_sha256']==hashlib.sha256((work/'input.wasm').read_bytes()).hexdigest()
             report.update(state='passed',stage='complete',target='wasm32-unknown-none-wasm',source_sha256=hashlib.sha256((HERE/'Input.swift').read_bytes()).hexdigest(),module_sha256=hashlib.sha256((work/'input.wasm').read_bytes()).hexdigest(),execution=result,native_command_attempted=False)
-    except Exception as error:report.update(state='failed',error_type=type(error).__name__,error=str(error)[-2400:]);raise
+    except Exception as error:
+        report.update(state='failed',error_type=type(error).__name__,error=str(error)[-2400:])
+        if isinstance(error,ToolFailure):report['cleanup']=error.cleanup
+        raise
     finally:
         args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
