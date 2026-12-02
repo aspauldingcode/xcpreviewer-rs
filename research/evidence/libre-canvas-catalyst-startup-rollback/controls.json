@@ -1,0 +1,37 @@
+{
+  "classification": "real owned POSIX FIFO/descriptors with injected prelaunch exceptions; no UIKit failure injection",
+  "before_fix": {
+    "tests": 3,
+    "failures": 3,
+    "observed": [
+      "Log stream left open on second FIFO collision",
+      "Log stream left open on second FIFO open failure",
+      "Created FIFO left behind on subprocess launch exception"
+    ],
+    "unreached_assertions": "Pre-fix fd-closure assertions followed earlier failing log assertion; no independent pre-fix raw-fd leak count claimed"
+  },
+  "after_fix": {
+    "tests": 5,
+    "failures": 0,
+    "controls": [
+      "preexisting log exclusive creation rejection",
+      "second FIFO collision preserves existing file",
+      "second FIFO open failure",
+      "second stream wrapper failure",
+      "subprocess launch exception"
+    ],
+    "assertions": [
+      "all acquired log/managed streams closed",
+      "every observed raw descriptor is invalid after rollback",
+      "only successfully created FIFOs removed",
+      "unrelated/preexisting files preserved",
+      "no subprocess invocation before launch phase"
+    ]
+  },
+  "development_tests": 75,
+  "stable_master_expected_tests": 61,
+  "pages_tests": 4,
+  "forced_native_startup_hang": false,
+  "phone_used": false,
+  "simulator_used": false
+}

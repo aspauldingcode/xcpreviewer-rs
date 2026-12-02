@@ -1,0 +1,9 @@
+# Catalyst startup acquisition rollback, 2026-12-01
+
+Three pre-fix controls fail on actual owned filesystem objects: second-FIFO collision/open failure leaves the log stream open; launch exception leaves created FIFOs. The early log failures prevent reaching later raw-descriptor assertions; no independent pre-fix raw-fd leak count is claimed. All controls inject exceptions before any native app launch.
+
+Constructor acquisition is now guarded from the first log open. Log creation is exclusive, raw descriptor ownership transfers to managed streams before launch, and unwind closes only acquired streams/descriptors and removes only successfully created FIFO paths. Existing log/FIFO/unrelated files survive. A closed newly created stderr.log remains available for diagnosis; Session's owned-work cleanup still removes the whole owned attempt directory. Five real-POSIX/injected-exception controls pass, including output stream wrapping failure. Reproduce: `python3 -m unittest discover -s packages/canvas-dev -p test_catalyst_startup.py`.
+
+The constructor change justifies a fresh actual native lifecycle regression cohort, retained in native-after-fix.json: real SDK27.2 Catalyst target27 on macOS27.2.1, three successful native hosts through Light2x source replacement and Dark1x configuration, real compile-error last-good retention, helper exit0/native executable absence, work/FIFO/stream cleanup, watcher join and controller reacquisition. No delivered demo or user source changed.75 development tests and4Pages checks pass; stable master and Linux controls are recorded at publication.
+
+This does not exercise LaunchServices returning failure, a hung startup app, postlaunch kill escalation, browser input, exhaustive references/descriptors or private Canvas parity. Native and injected/POSIX evidence remain separate. New code loads only on a fresh/rebuilt service; delivered services are not restarted.

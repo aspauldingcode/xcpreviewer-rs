@@ -19973,5 +19973,20 @@
     "phone_used": false,
     "simulator_used": false,
     "next": "Qualify bounded startup failure/cleanup or portable project/toolchain provider contracts; do not repeat this successful replacement baseline."
+  },
+  "catalyst_startup_rollback_checkpoint": {
+    "updated_at": "2026-12-02T04:09:54.359885+00:00",
+    "evidence": "research/evidence/libre-canvas-catalyst-startup-rollback",
+    "before_fix_failed_controls": 3,
+    "after_fix_passed_controls": 5,
+    "failure_controls": "real POSIX acquisition with injected prelaunch errors; not UIKit startup hang",
+    "development_tests": 75,
+    "master_tests_expected": 61,
+    "fresh_native_lifecycle_after_fix": true,
+    "existing_files_preserved": true,
+    "forced_startup_hang_tested": false,
+    "delivered_services_restarted": false,
+    "phone_used": false,
+    "next": "Qualify postlaunch bounded startup-failure cleanup or portable project/toolchain providers; do not repeat passing acquisition rollback controls."
   }
 }
