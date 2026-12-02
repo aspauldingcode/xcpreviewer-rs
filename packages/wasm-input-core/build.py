@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile exact selected original Swift source to the declared bare WASM component ABI."""
-import argparse,hashlib,json,os,shutil,sys,tempfile
+import argparse,hashlib,json,os,shutil,stat,sys,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT/'packages/canvas-dev'))
 from server import find_llvm
@@ -13,6 +13,13 @@ def tools(swiftc=None,clang=None,wasm_ld=None,node=None):
         if not value or not Path(value).is_file() or not os.access(value,os.X_OK):raise ValueError('Missing executable '+key)
         result[key]=str(Path(value).absolute())
     return result
+def read_source(path):
+    fd=os.open(path,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW)
+    with os.fdopen(fd,'rb') as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):raise ValueError('Component source must remain a regular file')
+        data=stream.read(65537)
+    if not 0<len(data)<=65536:raise ValueError('Component source must contain1–65536 UTF8 bytes')
+    data.decode('utf-8');return data
 def build(source,selected,*,cancelled=None):
     if not 0<len(source)<=65536:raise ValueError('Component source must contain1–65536 UTF8 bytes')
     source.decode('utf-8')
@@ -37,7 +44,7 @@ def main():
     for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
     a=p.parse_args()
     if a.bundle_out.exists():p.error('Bundle output must be a new directory')
-    with a.source.open('rb') as f:source=f.read(65537)
+    source=read_source(a.source.resolve(strict=True))
     data,receipt=build(source,tools(a.swiftc,a.clang,a.wasm_ld,a.node));a.bundle_out.mkdir(parents=True,exist_ok=False)
     (a.bundle_out/'input.wasm').write_bytes(data);(a.bundle_out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))
 if __name__=='__main__':main()

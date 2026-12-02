@@ -1,5 +1,5 @@
 """Source-bound original Swift WASM ABI session; no native producer or framework shim."""
-import collections,hashlib,importlib.util,json,os,platform,stat,threading,time
+import collections,hashlib,importlib.util,json,platform,threading,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('canvas_component_build',ROOT/'packages/wasm-input-core/build.py');compiler=importlib.util.module_from_spec(spec);spec.loader.exec_module(compiler)
@@ -14,12 +14,7 @@ class ComponentSession:
         self.state=dict(state='starting',revision=0,build_ms=None,error=None,frame=None)
         self.read_source()
     def read_source(self):
-        fd=os.open(self.source,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW)
-        with os.fdopen(fd,'rb') as stream:
-            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):raise ValueError('Component source must remain a regular file')
-            data=stream.read(65537)
-        if not 0<len(data)<=65536:raise ValueError('Component source must contain1–65536 UTF8 bytes')
-        data.decode('utf-8');return data
+        return compiler.read_source(self.source)
     def snapshot(self):
         with self.lock:
             out=dict(self.state);out.update(component_abi='swift-input-v1',config=dict(self.config),backend='portable',interactive=False,platform=None,source_name=self.source.name,source_editable=False,source_watch=True,source_binding=dict(source_path=str(self.source)),devices=[dict(id='desktop',name='Original48×40 Swift component')],execution=dict(backend='portable-subset',scaling_model='pixel-scaling',host_os=platform.system(),apple_target=None,apple_sdk_required=False),can_capture_current=False,can_recapture=False,attempts=list(self.attempts))
