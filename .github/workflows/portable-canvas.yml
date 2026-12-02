@@ -16,6 +16,10 @@ jobs:
         run: |
           /usr/bin/python3 -m py_compile tools/re/portable-padding-browser-fixture.py
           node --check tools/re/fixtures/portable-padding-browser/check.js
+          /usr/bin/python3 -m py_compile packages/wasm-input-core/serve.py
+          node --check packages/wasm-input-core/browser/worker.js
+          node --check packages/wasm-input-core/browser/app.js
+          node --check packages/wasm-input-core/browser/controls.js
       - name: Source admission without tool execution
         run: /usr/bin/python3 tools/re/portable-source-check.py --require-linux --output /tmp/portable-source-result.json
       - name: Install host LLVM tools
@@ -37,7 +41,7 @@ jobs:
       - name: Portable toolchain probe and failure controls
         run: /usr/bin/python3 tools/re/portable-toolchain-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-toolchain-result.json
       - name: Compile original Embedded Swift pointer state to WASM
-        run: /usr/bin/python3 packages/wasm-input-core/check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/embedded-swift-input-result.json
+        run: /usr/bin/python3 packages/wasm-input-core/check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --bundle-out /tmp/embedded-swift-input-bundle --output /tmp/embedded-swift-input-result.json
       - name: Execute uniform padding in WASM against frozen oracle hashes
         run: /usr/bin/python3 tools/re/portable-padding-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --oracle research/evidence/libre-canvas-portable-padding/native-oracle.json --output /tmp/portable-padding-result.json
       - name: Compile, execute and hot reload the bounded WASM subset
