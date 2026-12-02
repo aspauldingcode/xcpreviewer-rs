@@ -1,0 +1,31 @@
+{
+  "optional_tool_contract_red_tests": {
+    "count": 2,
+    "error": "run_tool got unexpected env/cancelled keyword arguments",
+    "resolution": "Optional explicit environment and cancellation added;2new+11existing controls pass"
+  },
+  "first_source_harness": {
+    "error": "AssertionError while comparing changed pixels",
+    "cause": "Harness accepted ready/current source hash before accepted frame hash advanced",
+    "resolution": "Ready waits now require accepted-frame source hash; error waits require matching failed-attempt source hash"
+  },
+  "first_harness_cleanup": {
+    "error": "FileNotFoundError writing final.json after temporary directory removal",
+    "cause": "Harness closed session outside temporary-directory lifetime",
+    "resolution": "ExitStack closes watcher before temporary-directory cleanup; corrected cohort passes"
+  },
+  "deliberate_compiler_failure": "Invalid Swift text in owned fixture only",
+  "deliberate_abi_failure": "Width47 violates fixed48x40 ABI; compiled module rejected by actual Node admission",
+  "user_xcode_crash_claim": false,
+  "one_shot_cli_fifo": {
+    "first_result": "Owned test timed out after1s while source.open blocked on FIFO; subprocess.run killed/reaped its own root",
+    "resolution": "Shared NONBLOCK/NOFOLLOW/fstat regular-file source admission before compile",
+    "green_result": "CLI rejects with regular-file diagnostic before output/build; test0.104s"
+  },
+  "stale_controller_race": {
+    "first_result": "Simulated compiler/real owned-file race left production controller building instead of ready",
+    "resolution": "Invalidate observed key on stale discard so returning to prior bytes rebuilds",
+    "test_scope": "Simulated compiler outcome, actual controller and real files; not genuine Swift/WASM stale-race proof",
+    "green_result": "2source-admission/controller controls pass0.504s"
+  }
+}
