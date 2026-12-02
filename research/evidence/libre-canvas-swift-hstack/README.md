@@ -1,0 +1,7 @@
+# Original two-child Swift HStack evidence
+
+The [contract](../../../examples/wasm-hstack/CONTRACT.md) declares conservative original stable fitting, not native HStack distribution. Actual Mac and Ubuntu Swift compiler identities are recorded in runtime JSON. Genuine separate-module/client compilation executes zero-import WASM: fixed unequal-size centered group/gap, clear-background measurement/placement, optional trailing removal and flexible leading full reallocation. Eight whole16384-byte allocation hashes and8event rows agree across hosts, as do app/library source hashes;32invalid-render no-write controls pass. Module bytes are not qualified reproducible.
+
+Ten real source-watch stages include initial/layout edit, compiler missing-member and builder arity rejection, padding17/spacing-1/17/oversized-child/unstable-mixed-layout traps, last-good retention, restore generation3 and watcher join. Bounded diagnostics are retained with path redaction/pre-redaction digest. Linux run46963331292 at0905fc5e passes this and prior measured/source/composition/optional/opacity/rounded/counter/portable regressions;4component controls pass locally.
+
+No new browser/native oracle was run. Reversed-empty/both-empty/both-flexible/odd widths and general hierarchies are not separately qualified. Full native SwiftUI layout, text/state/lifecycle/Retina, Windows/Linux browser and Omarchy remain open. Existing user source/services/deliveries were preserved; generated binaries stay private.
