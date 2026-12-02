@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-02 — measured view size and Color background
+
+Original LibreUI Size/sizeThatFits now propagates bounded integer proposals/results through body, fixed/padded/stack/optional/selected/empty views; Color-only backgrounds use measured content bounds without inflating its size. Actual WASM root/background geometry changes with runtime state. Mac checks pass8whole allocations/32invalid-render/8event rows/8real watcher stages, including measured-size overflow/negative proposal traps, non-Color background/compiler rejection and last-good/restore/join. Bounded diagnostics are retained with path redaction/digests;4component tests pass. Linux is pending. This is original layout infrastructure, not general native SwiftUI negotiation or a new browser campaign. [Contract](examples/wasm-measurement/CONTRACT.md).
+
 ## 2026-12-02 — original rounded rectangle fill
 
 Original LibreUI `RoundedRectangle(cornerRadius: Int).fill(Color)` samples circular pixel-center binary coverage inside WASM. Mac checks cover runtime radius6→0, radius12 clamped4,8whole allocations/32invalid-render/8event rows and8real watcher stages including invalid radii/non-Color fill, last-good retention, restore/join. Four component tests pass. Actual Ubuntu Swift6.4.3 run46924930843 passes all8stages and prior subset regressions;8whole allocation hashes and8event rows agree with Mac. This is an explicit integer geometry subset, not native antialias/layout/shape hit-testing or a new browser campaign. [Contract](examples/wasm-rounded/CONTRACT.md).

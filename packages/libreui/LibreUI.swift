@@ -9,21 +9,32 @@
     @inlinable public init(_ x: Int,_ y: Int,_ width: Int,_ height: Int) { self.x=x;self.y=y;self.width=width;self.height=height }
     @inlinable public func contains(_ px: Int,_ py: Int) -> Bool { px>=x && py>=y && px<x+width && py<y+height }
 }
+@frozen public struct Size {
+    public let width:Int, height:Int
+    @inlinable public init(width:Int,height:Int) {
+        precondition(width>=0 && width<=48 && height>=0 && height<=40,"Size outside subset")
+        self.width=width;self.height=height
+    }
+}
 public protocol View {
     associatedtype Body: View
     @ViewBuilder var body: Body { get }
     func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel
+    func sizeThatFits(_ proposal:Size)->Size
 }
 extension View {
     @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { body._pixel(x,y,in:rect) }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { body.sizeThatFits(proposal) }
     @inlinable public func frame(width: Int,height: Int) -> FixedFrame<Self> { FixedFrame(self,width:width,height:height) }
     @inlinable public func padding(_ amount: Int) -> Padding<Self> { Padding(self,amount) }
     @inlinable public func opacity(_ value: Double) -> Opacity<Self> { Opacity(self,value) }
+    @inlinable public func background(_ color:Color)->Background<Self> { Background(self,color) }
 }
 extension Never: View {
     public typealias Body = Never
     @inlinable public var body: Never { self }
     @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { switch self {} }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { switch self {} }
 }
 @frozen public struct Color: View {
     public typealias Body = Never
@@ -31,6 +42,7 @@ extension Never: View {
     @inlinable public init(_ pixel: Pixel) { self.pixel=pixel }
     @inlinable public var body: Never { fatalError("Primitive body") }
     @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { rect.contains(x,y) ? pixel : .clear }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { proposal }
     @inlinable public static var red: Color { Color(Pixel(255,0,0)) }
     @inlinable public static var green: Color { Color(Pixel(0,255,0)) }
     @inlinable public static var blue: Color { Color(Pixel(0,0,255)) }
@@ -41,6 +53,7 @@ extension Never: View {
     @inlinable public init() {}
     @inlinable public var body: Never { fatalError("Primitive body") }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel { .clear }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { Size(width:0,height:0) }
 }
 @frozen public struct RoundedRectangle {
     public let cornerRadius:Int
@@ -55,6 +68,7 @@ extension Never: View {
     public let shape:RoundedRectangle, color:Color
     @inlinable public init(_ shape:RoundedRectangle,_ color:Color) { self.shape=shape;self.color=color }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { proposal }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         guard rect.contains(x,y) else { return .clear }
         let radius=min(shape.cornerRadius,min(rect.width,rect.height)/2)
@@ -69,6 +83,9 @@ extension Never: View {
     public let content:Content?
     @inlinable public init(_ content:Content?) { self.content=content }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size {
+        switch content { case .some(let view):return view.sizeThatFits(proposal);case .none:return Size(width:0,height:0) }
+    }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         switch content { case .some(let view):return view._pixel(x,y,in:rect);case .none:return .clear }
     }
@@ -78,6 +95,10 @@ extension Never: View {
     public let bottom:A, top:B
     @inlinable public init(_ bottom:A,_ top:B) { self.bottom=bottom;self.top=top }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size {
+        let a=bottom.sizeThatFits(proposal),b=top.sizeThatFits(proposal)
+        return Size(width:max(a.width,b.width),height:max(a.height,b.height))
+    }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         let upper=top._pixel(x,y,in:rect)
         if upper.a==255 { return upper }
@@ -99,6 +120,7 @@ extension Never: View {
         self.content=content;self.factor=UInt8(value*255+0.5)
     }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { content.sizeThatFits(proposal) }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         let sample=content._pixel(x,y,in:rect)
         let alpha=UInt8((Int(sample.a)*Int(factor)+127)/255)
@@ -109,6 +131,9 @@ extension Never: View {
     public typealias Body = Never
     case first(A), second(B)
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size {
+        switch self { case .first(let a):return a.sizeThatFits(proposal);case .second(let b):return b.sizeThatFits(proposal) }
+    }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         switch self { case .first(let a):return a._pixel(x,y,in:rect);case .second(let b):return b._pixel(x,y,in:rect) }
     }
@@ -136,6 +161,7 @@ extension Never: View {
         self.content=content;self.width=width;self.height=height
     }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { Size(width:width,height:height) }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         let inner=Rect(rect.x+(rect.width-width)/2,rect.y+(rect.height-height)/2,width,height)
         return inner.contains(x,y) ? content._pixel(x,y,in:inner) : .clear
@@ -146,8 +172,25 @@ extension Never: View {
     public let content:Content, amount:Int
     @inlinable public init(_ content:Content,_ amount:Int) { precondition(amount>=0 && amount<=16,"Padding outside subset");self.content=content;self.amount=amount }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size {
+        let inner=Size(width:max(0,proposal.width-amount*2),height:max(0,proposal.height-amount*2))
+        let child=content.sizeThatFits(inner)
+        return Size(width:child.width+amount*2,height:child.height+amount*2)
+    }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         let inner=Rect(rect.x+amount,rect.y+amount,max(0,rect.width-amount*2),max(0,rect.height-amount*2))
         return inner.contains(x,y) ? content._pixel(x,y,in:inner) : .clear
+    }
+}
+@frozen public struct Background<Content:View>: View {
+    public typealias Body = Never
+    public let content:Content, color:Color
+    @inlinable public init(_ content:Content,_ color:Color) { self.content=content;self.color=color }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size { content.sizeThatFits(proposal) }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let size=content.sizeThatFits(Size(width:rect.width,height:rect.height))
+        let bounds=Rect(rect.x+(rect.width-size.width)/2,rect.y+(rect.height-size.height)/2,size.width,size.height)
+        return bounds.contains(x,y) ? Overlay(color,content)._pixel(x,y,in:bounds) : .clear
     }
 }
