@@ -1,0 +1,27 @@
+{
+  "readback_route": {
+    "first_attempt": "CUA read-only DOM evaluate canvas.getContext",
+    "error": "getContext is not a function",
+    "resolution": "Page now performs actual canvas readback, verifies every channel against received WASM pixels and exposes hash in DOM; no unsupported evaluation bypass"
+  },
+  "initial_report_count": {
+    "reported": 15,
+    "actual": 14,
+    "resolution": "Corrected control report and reran separate worker"
+  },
+  "owned_provisional_server_restart": {
+    "verified_pid": 67694,
+    "replacement_pid": 68229,
+    "reason": "Load final page diagnostics after initial controls",
+    "previous_delivered_services_changed": false
+  },
+  "existing_bundle_rejected_without_changes": true,
+  "native_routes_requested_via_http": [
+    "/api/input",
+    "/api/capture-current",
+    "/api/recapture",
+    "/capture-worker.js",
+    "/canvas-frame.wasm"
+  ],
+  "native_route_http_status": 404
+}

@@ -1,0 +1,15 @@
+# Browser pointer transport into original Swift WASM
+
+This is actual browser execution of the original Embedded Swift component, not SwiftUI or the user's app. The compiled module has no imports; hit testing, capture state, value/revision and RGBA remain inside WASM. The host transports pointer coordinates and displays pixels. No native background app receives these actions.
+
+The real Mac in-app browser delivered10 trusted primary-mouse packets: activation, transparent-border miss, outside-action release, restoration, and captured release outside the canvas. Final observed state0/revision2/sequence10/capture0. The page compares every canvas readback channel with the received7680-byte WASM frame; exposed blue/green hashes match the separate worker test. Pointer coordinates and observed results are retained in [pointer-controls.json](pointer-controls.json).
+
+The separate browser worker control instance passes12 direct test messages and14 complete frame comparisons, including cancel/no-arm/outside release, valid imported-module rejection, module-hash mismatch, nonfinite-coordinate rejection, prior-instance continuation and fresh-instance reset. These are synthetic worker inputs, **not trusted DOM cancellation/touch/keyboard tests**. [Worker trace](worker-controls.json). The original Swift state/render semantics are unchanged from the earlier Mac/Ubuntu Node controls.
+
+The optional build export writes an original module/hash manifest only after actual Node execution and ABI failure controls pass. Existing bundle output is rejected without changing its bytes. [Sanitized build receipt](build-controls.json). This qualifies the observed compiler output; it is not module-byte reproducibility or arbitrary-module authenticity proof. No generated binary is committed.
+
+The standalone stdlib server uses a fixed route table and CSP, imports no Canvas/native backend and serves the verified module bytes pinned at startup. Five deliberate native API/asset requests return404. Existing native reference apps were preserved, not terminated.8x CSS inspection enlargement of48x40 backing pixels is not Retina or mobile/native appearance parity.
+
+The live standalone component is http://127.0.0.1:59157/ (IABTab9; PID68229 at launch, verify identity before actions). Preserve it and prior59156/native demos. Bundle is private at `~/.cache/libre-canvas/swift-input-browser/bundle-a`. Reload resets its WASM instance; no source-state preservation or hot reload integration is claimed. No user source, phone or Simulator work occurred.
+
+General SwiftUI APIs/app compilation, production Libre Canvas integration, native/private input parity, keyboard/touch/drag semantics, state-preserving reload, Linux/Windows browser coverage and Omarchy integration remain open. [Route/report failures and corrections](failures.json) distinguish tooling limitations from product failures. Review checked the transport/state boundary, serialized worker admission, exact frame ownership, fixed serving routes and scope claims; this remains a bounded development fixture.
