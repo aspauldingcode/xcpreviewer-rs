@@ -2,7 +2,7 @@ name: Portable Canvas Linux subset
 on:
   push:
     branches: [master]
-    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'tools/re/**', 'canvas.py', 'examples/canvas-primary.swift', '.github/workflows/portable-canvas.yml']
+    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', '.github/workflows/portable-canvas.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,8 @@ jobs:
           node --check tools/re/fixtures/portable-padding-browser/check.js
           /usr/bin/python3 -m py_compile packages/wasm-input-core/serve.py
           /usr/bin/python3 -m py_compile tools/re/swift-input-canvas-fixture.py
+          /usr/bin/python3 -m py_compile component.py packages/canvas-dev/component_session.py packages/wasm-input-core/build.py
+          node --check packages/wasm-input-core/admit.mjs
           node --check packages/canvas-dev/app.js
           node --check packages/wasm-input-core/browser/worker.js
           node --check packages/wasm-input-core/browser/app.js
@@ -34,6 +36,7 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_access.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_binding.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_toolchain.py
+          /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_component_tools.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_project.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_source.py
           PYTHONPATH=tools/re /usr/bin/python3 -m unittest discover -s tools/re/tests -p test_primarysource.py
@@ -46,6 +49,8 @@ jobs:
         run: /usr/bin/python3 packages/wasm-input-core/check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --bundle-out /tmp/embedded-swift-input-bundle --output /tmp/embedded-swift-input-result.json
       - name: Execute uniform padding in WASM against frozen oracle hashes
         run: /usr/bin/python3 tools/re/portable-padding-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --oracle research/evidence/libre-canvas-portable-padding/native-oracle.json --output /tmp/portable-padding-result.json
+      - name: Original Swift source watcher and failure retention
+        run: /usr/bin/python3 tools/re/swift-component-source-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/swift-component-source-result.json
       - name: Compile, execute and hot reload the bounded WASM subset
         run: /usr/bin/python3 tools/re/portable-backend-smoke.py --padding --project --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
       - uses: actions/upload-artifact@v4
@@ -54,6 +59,7 @@ jobs:
           name: portable-linux-summary
           path: |
             /tmp/embedded-swift-input-result.json
+            /tmp/swift-component-source-result.json
             /tmp/portable-padding-result.json
             /tmp/portable-source-result.json
             /tmp/portable-linux-result.json

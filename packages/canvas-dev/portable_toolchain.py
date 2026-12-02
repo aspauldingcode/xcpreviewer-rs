@@ -1,5 +1,5 @@
 """Bounded original LLVM/Node wasm32 toolchain probe; no Apple SDK dependency."""
-import hashlib,importlib.util,json,os,platform,resource,signal,subprocess,tempfile
+import hashlib,importlib.util,json,os,platform,resource,signal,subprocess,tempfile,time
 from pathlib import Path
 
 
@@ -7,13 +7,21 @@ class ToolFailure(RuntimeError):
     def __init__(self,message,cleanup=None):super().__init__(message);self.cleanup=cleanup or {}
 
 
-def run_tool(args,*,timeout=3,limit=65536):
+def run_tool(args,*,timeout=3,limit=65536,env=None,cancelled=None):
     def child_limits():
         _,hard=resource.getrlimit(resource.RLIMIT_FSIZE)
         resource.setrlimit(resource.RLIMIT_FSIZE,(limit if hard==resource.RLIM_INFINITY else min(limit,hard),hard))
     with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
-        process=subprocess.Popen(args,stdout=out,stderr=err,start_new_session=True,preexec_fn=child_limits)
-        try:process.wait(timeout=timeout)
+        if cancelled is not None and cancelled.is_set():raise ToolFailure('Owned tool cancelled before launch',dict(root_reaped=True,not_launched=True))
+        process=subprocess.Popen(args,stdout=out,stderr=err,start_new_session=True,preexec_fn=child_limits,env=env)
+        try:
+            if cancelled is None:process.wait(timeout=timeout)
+            else:
+                deadline=time.monotonic()+timeout
+                while process.poll() is None:
+                    remaining=deadline-time.monotonic()
+                    if remaining<=0:raise subprocess.TimeoutExpired(args,timeout)
+                    if cancelled.wait(min(.05,remaining)):raise ToolFailure('Owned tool cancelled')
         except BaseException as error:
             try:
                 if process.poll() is None:os.killpg(process.pid,signal.SIGKILL)
@@ -21,6 +29,7 @@ def run_tool(args,*,timeout=3,limit=65536):
             try:process.wait(timeout=2)
             except subprocess.TimeoutExpired:
                 raise ToolFailure('Owned tool cleanup exceeded 2 seconds',dict(root_reaped=False,returncode=process.poll())) from None
+            if isinstance(error,ToolFailure):raise ToolFailure(str(error),dict(root_reaped=True,returncode=process.returncode)) from None
             if not isinstance(error,subprocess.TimeoutExpired):raise
             raise ToolFailure('Tool command exceeded '+str(timeout)+' seconds',dict(root_reaped=True,returncode=process.returncode)) from None
         out.seek(0);err.seek(0);stdout=out.read(limit+1);stderr=err.read(limit+1)
