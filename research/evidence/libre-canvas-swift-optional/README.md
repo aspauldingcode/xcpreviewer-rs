@@ -1,0 +1,5 @@
+# Optional and empty Swift view-builder evidence
+
+The [contract](../../../examples/wasm-optional/CONTRACT.md) declares the original integer-grid behavior. Actual MacSwift6.3 and UbuntuSwift6.4.3 runtime files record genuine separate-module/client compilation and zero-import WASM execution, including some/nil branch transitions, empty third sibling,32invalid-render no-write controls, non-View branch compiler rejection, layout source edit, runtime admission trap, last-good retention, restore and watcher join. Linux run46921717562 at2f2556f8 succeeded. All8whole allocation hashes and8event trace rows agree across hosts; module bytes are not qualified reproducible.
+
+`review.json` records actual earlier if/else regression and4component tests. No additional browser or native oracle was run. Existing user project/services/browser deliveries were preserved. No Apple framework implementation, SwiftUI layout/state/lifecycle, native Retina, Windows or Omarchy compatibility claim. Generated binaries remain private.

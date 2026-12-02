@@ -20666,13 +20666,16 @@
     "cross_host": "8 whole-allocation hashes and8 event trace rows agree; module bytes unqualified"
   },
   "swift_optional_composition": {
-    "updated_at": "2026-12-02T16:01:28.632592+00:00",
-    "state": "Mac-runtime-passed-Linux-pending",
+    "updated_at": "2026-12-02T16:04:18.731949+00:00",
+    "state": "Mac-and-Linux-runtime-passed",
     "scope": "genuine Swift buildOptional some/nil, empty ZStack and three-child builder in original LibreUI WASM",
     "evidence": "research/evidence/libre-canvas-swift-optional",
     "controls": "8 complete allocations/32invalid-render/8event packets/6real watch stages including non-View branch compile rejection",
     "browser_tested": false,
     "native_oracle_tested": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "linux_run": 46921717562,
+    "linux_commit": "2f2556f8",
+    "cross_host": "8whole allocation hashes and8event rows agree; module-byte reproducibility unqualified"
   }
 }
