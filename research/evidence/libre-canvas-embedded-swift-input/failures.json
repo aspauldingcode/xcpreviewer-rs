@@ -1,0 +1,11 @@
+{
+  "first_attempt": {
+    "stage": "execute",
+    "error": "WASM unreachable in signature_mismatch:canvas_pixels",
+    "cause": "Raw Swift calling-convention declaration did not match C accessor ABI"
+  },
+  "route_change": "Typed original C module map/header imported by Swift; linker fatal warnings",
+  "final_negative_control": "Deliberately wrong accessor signature fails at link before execution",
+  "source_user_project_changed": false,
+  "native_oracle_or_private_protocol_test": false
+}
