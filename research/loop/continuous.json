@@ -20642,18 +20642,26 @@
     "windows_execution": "unverified"
   },
   "swift_result_builder_composition": {
-    "updated_at": "2026-12-02T15:51:52.035462+00:00",
-    "state": "local-runtime-passed",
+    "updated_at": "2026-12-02T15:54:42.477423+00:00",
+    "state": "Mac-and-Linux-runtime-plus-Mac-browser-passed",
     "evidence": "research/evidence/libre-canvas-swift-composition/mac-runtime.json",
     "scope": "Original separately compiled LibreUI Swift module, generic View.body and genuine result-builder runtime if/else in zero-import WASM",
     "checks": "8 complete allocation frames;32 invalid-render no-write;8 event packets;5 real source-watch controls;watcher joined",
     "not_qualified": [
       "Apple SwiftUI module compatibility",
       "native SwiftUI layout parity",
-      "browser execution of this fixture",
-      "Linux execution of this fixture",
       "Windows",
       "Omarchy"
-    ]
+    ],
+    "browser": {
+      "url": "http://127.0.0.1:59167/",
+      "tab": 19,
+      "state": "Mac browser click and whole PNG passed",
+      "source_watch_browser_campaign": false,
+      "is_trusted_instrumented": false
+    },
+    "linux_run": 46919887975,
+    "linux_commit": "e8c463bf",
+    "cross_host": "8 whole-allocation hashes and8 event trace rows agree; module bytes unqualified"
   }
 }
