@@ -1,0 +1,12 @@
+{
+  "classification": "actual in-app Chromium rendering and semantic native input on an owned project copy",
+  "url": "http://127.0.0.1:57962/",
+  "light": {"generation": 1, "browse_revision": 1, "counter_zero_revision": 2, "counter_one_revision": 3, "tab_selection_and_increment_observed": true, "png_button_export": true},
+  "dark": {"generation": 2, "browse_revision": 4, "counter_zero_revision": 5, "native_dark_background_and_light_text_observed": true, "web_ui_remained_light": true, "png_button_export": true, "exported_counter": 0},
+  "later_delivered_view": {"revision": 8, "input_event_sequence": 4, "counter_one_observed": true, "activity_after_revision5_not_attributed": true, "new_mutating_tests_stopped": true},
+  "presentation": {"zoom": "Fit", "canvas_scale": 2, "native_png_extent": [780,1688], "visible_deliverable_tab_kept_open": true},
+  "limitations": ["Dark increment result was not isolated before subsequent user activity; no automated Dark increment claim", "Browser canvas readback equality not asserted", "Auto media changes, 1x toggle, slider, keyboard and source reload not exercised for this project", "Original project changes do not flow into this frozen owned copy automatically", "Mac Catalyst iPad compatibility and Mac safe areas; no exact iPhone parity"],
+  "phone_used": false,
+  "simulator_used": false,
+  "original_project_written": false
+}
