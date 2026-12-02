@@ -20788,7 +20788,17 @@
       "ALL"
     ],
     "local_guest_filesystems_retained": false,
-    "local_evidence_retained": true
+    "local_evidence_retained": true,
+    "publication": {
+      "source_master": "ea71f525",
+      "pages_run_id": 46979004054,
+      "pages": "success",
+      "public_json_verified": true,
+      "standard_linux_run_id": 46979004145,
+      "standard_linux": "success",
+      "issue20_comment": 7359916104,
+      "evidence": "research/evidence/libre-canvas-linux-container/publication.json"
+    }
   },
   "linux_container_next_actions": [
     "Use passing Linux OCI recipe as reproducible host-independent subset qualification; local Apple Container retries require a materially changed controller/runtime route.",

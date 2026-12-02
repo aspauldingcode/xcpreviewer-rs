@@ -1,0 +1,36 @@
+{
+  "verified_at": "2026-12-02T21:54:42.473411+00:00",
+  "source_master": "ea71f525",
+  "development": "b671d173",
+  "pages_run_id": 46979004054,
+  "pages_conclusion": "success",
+  "public_json_verified": true,
+  "public_url": "https://aspauldingcode.github.io/xcpreviewer-rs/",
+  "public_focus": "Source-only Linux OCI passes11 campaigns; local Apple Container failures retained",
+  "issue_comment": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7359916104",
+  "existing_wasm_delivery": {
+    "url": "http://127.0.0.1:59168/",
+    "state": "ready",
+    "backend": "portable",
+    "abi": "swift-input-theme-v1",
+    "source_sha256": "8c57af88621db92b6b4aacf60c5e5e6033bef8b2b987f622b6dfa2576994ba1b",
+    "check": "Read-only session API, not new browser interaction"
+  },
+  "owned_failed_vm_runtime_pids_gone": [
+    61495,
+    62409,
+    64580,
+    65486
+  ],
+  "guest_directories_retained": false,
+  "logs_and_recovered_reports_retained": true,
+  "master_ios_capture_baseline": "9a0cf303",
+  "master_recapture_route_present": false,
+  "standard_linux_regressions": {
+    "run_id": 46979004145,
+    "source_master": "ea71f525",
+    "conclusion": "success",
+    "scope": "Existing broader portable regression workflow, separate from restricted OCI carrier"
+  },
+  "task_started_builder_runtime_stopped": true
+}
