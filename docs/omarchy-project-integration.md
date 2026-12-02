@@ -53,3 +53,7 @@ Each target requires appropriate layout/environment, input, runtime, resources a
 4. Validate complete developer workflows against native references on every claimed host/Apple target. Subset demos remain intermediate checkpoints.
 
 No current claim of full project import, full target support or Canvas parity is made. Publication approval requirements and the prohibition on publishing Apple binaries/private dumps remain unchanged.
+
+## Host/backend boundary — 2026-12-01
+
+The user confirms omarchy-apple-dev/Linux without Xcode as the eventual product foundation while this Mac remains the recovery oracle. The current [backend contract](../packages/canvas-dev/BACKENDS.md) separates actual host platform, Apple target and execution backend, gates current native producers to Mac, and keeps Apple catalog discovery out of the portable-subset path. An audited omarchy project/toolchain adapter and a compatible general SwiftUI WASM runtime remain implementation work, not implied by those routing controls. The existing pinned upstream review above is historical evidence; no new upstream execution or Linux qualification is claimed here.

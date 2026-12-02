@@ -1,0 +1,26 @@
+name: Portable Canvas Linux subset
+on:
+  push:
+    branches: [master]
+    paths: ['packages/canvas-dev/**', 'tools/re/**', 'canvas.py', 'examples/canvas-primary.swift', '.github/workflows/portable-canvas.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-subset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host LLVM tools
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends clang-18 lld-18
+      - name: Host boundary controls
+        run: python3 -m unittest discover -s packages/canvas-dev -p test_backend_contract.py
+      - name: Compile, execute and hot reload the bounded WASM subset
+        run: python3 tools/re/portable-backend-smoke.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portable-linux-summary
+          path: /tmp/portable-linux-result.json
+          if-no-files-found: warn

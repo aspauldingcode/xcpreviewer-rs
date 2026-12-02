@@ -1,0 +1,7 @@
+# Host/backend boundary, 2026-12-01
+
+The Mac is the native oracle/optional producer; the future Linux host must not require it. Additive session execution contract and explicit backend selection separate host OS, Apple target, input route and dependency flags. Portable selection skips the Apple device catalog; native selection on a simulated Linux host rejects before native work. Seven boundary tests simulate hosts; they do not establish Linux runtime support.
+
+Actual Mac HTTP smoke, original LLVM/WASM build and Node execution pass with SDKROOT/DEVELOPER_DIR removed and a rejecting xcrun sentinel: 64×48 frame, full16384-byte allocation comparison, source opacity edit changes pixels, unsupported source retains last-good frame, restoration reproduces original module/allocation, owned server exits0. Mac toolchain binaries were explicitly selected; this is no Apple SDK invocation, not an independent Linux toolchain qualification. Browser rendering and arbitrary SwiftUI are not exercised. See mac-host.json and retained harness failures.json.
+
+Reproduce: `python3 tools/re/portable-backend-smoke.py --output /tmp/portable-result.json`. Linux CI additionally requires actual Linux, explicit LLVM18 tools and runs the seven host-boundary controls. Linux results pending at this checkpoint. No native demos, user project, phone or Simulator changed. Portable integer pixel scaling is not native Retina.
