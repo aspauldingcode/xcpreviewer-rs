@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libre Canvas · Swift WASM input component</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui}body{margin:40px auto;padding:0 24px;max-width:900px}h1{font-size:26px}canvas{display:block;width:384px;height:320px;max-width:100%;touch-action:none;background:repeating-conic-gradient(#9993 0 25%,transparent 0 50%) 0/16px 16px;image-rendering:pixelated;outline:1px solid #888}p{line-height:1.6}code{font-family:monospace}a{color:light-dark(#005bb5,#84bfff)}
+</style>
+<h1>Swift inside WASM</h1><p>Click the blue region to toggle it green. Hit testing, pointer capture state, value and rendering execute inside the original Swift WASM component.</p>
+<canvas width="48" height="40" aria-label="Original Swift WASM pointer test region"></canvas><p id="status" role="status">Loading verified component…</p>
+<p>48 × 40 backing pixels, enlarged 8× for inspection. This is an original component prototype, not SwiftUI or native Retina. No AppKit/UIKit runtime, native input route or Apple SDK is used by this page.</p>
+<p><a href="/controls.html">Run isolated worker controls</a> (separate instance; preserves this canvas state).</p><script type="module" src="/app.js"></script>
+<details><summary>Pointer transport trace</summary><pre id="trace">[]</pre></details></html>
