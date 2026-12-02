@@ -43,7 +43,7 @@ Portable import-free WASM primary-color subset:
 python3 canvas.py examples/canvas-primary.swift
 ```
 
-Requires LLVM `clang`/`wasm-ld` and Node.js. Override with `--clang`, `--wasm-ld`, `--node`, or `LLVM_BIN`. The complete browser allocation is verified against the build oracle. Solid rectangle2x output repeats uniform pixels; this does not implement native text or general SwiftUI in WASM.
+Requires Python3 with Pillow (the historical validation modules import it), LLVM `clang`/`wasm-ld` and Node.js. Override with `--clang`, `--wasm-ld`, `--node`, or `LLVM_BIN`. The complete browser allocation is verified against the build oracle. Solid rectangle2x output repeats uniform pixels; this does not implement native text or general SwiftUI in WASM.
 
 ## Checks and evidence
 
