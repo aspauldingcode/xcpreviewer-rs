@@ -1,0 +1,241 @@
+{
+  "host_system": "Linux",
+  "fixture": "rounded",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "4003b587419f1c2b303cf906a3f6722da7532f8f811a1a7cf48043ea64b3e6e3",
+      "pixel_sha256": "854a60067e8a90d03efa3931403698fb2fa5e8986d8ef88a5b3d8be70d6f2eb7"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "3340db21502c110fb3a7c8a3238a7b142ad89eb7c07fa332158c5e73a1f1302c",
+      "pixel_sha256": "8fc1a6ab891fefca3b3653cf867d135ef43885ffe5a8234b85f5db12cfef866d"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "d1a2089920eb88fd180f5d640c1bba17a1c45c0b8820d88af1b1af7dae8c7b5d",
+      "retained_pixel_sha256": "8fc1a6ab891fefca3b3653cf867d135ef43885ffe5a8234b85f5db12cfef866d",
+      "failed_source_sha256": "c7a88a3e1b22275a2b620d3cd4b3dad26924eab35959df50a3984b9f71fe81a9",
+      "diagnostic_category": "Swift compiler missing member"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "d1a2089920eb88fd180f5d640c1bba17a1c45c0b8820d88af1b1af7dae8c7b5d",
+      "retained_pixel_sha256": "8fc1a6ab891fefca3b3653cf867d135ef43885ffe5a8234b85f5db12cfef866d",
+      "failed_source_sha256": "ad39d8b79a2162281084ebc9ce253a80de482e9141627cfc9ea734beeb389934",
+      "diagnostic_category": "WASM unreachable trap before acceptance"
+    },
+    {
+      "name": "invalid corner radius negative runtime admission trap",
+      "retained_module_sha256": "d1a2089920eb88fd180f5d640c1bba17a1c45c0b8820d88af1b1af7dae8c7b5d",
+      "retained_pixel_sha256": "8fc1a6ab891fefca3b3653cf867d135ef43885ffe5a8234b85f5db12cfef866d",
+      "failed_source_sha256": "c319ed20b75162c959f743555533e2fae5f24398d417134f40ae17855701601f",
+      "diagnostic_category": "WASM unreachable trap before acceptance"
+    },
+    {
+      "name": "invalid corner radius above subset runtime admission trap",
+      "retained_module_sha256": "d1a2089920eb88fd180f5d640c1bba17a1c45c0b8820d88af1b1af7dae8c7b5d",
+      "retained_pixel_sha256": "8fc1a6ab891fefca3b3653cf867d135ef43885ffe5a8234b85f5db12cfef866d",
+      "failed_source_sha256": "1b474cba15f709937d5c0db19ae189dabee290eef4bb54cfa88fc49a992656a9",
+      "diagnostic_category": "WASM unreachable trap before acceptance"
+    },
+    {
+      "name": "unsupported fill type compiler rejection",
+      "retained_module_sha256": "d1a2089920eb88fd180f5d640c1bba17a1c45c0b8820d88af1b1af7dae8c7b5d",
+      "retained_pixel_sha256": "8fc1a6ab891fefca3b3653cf867d135ef43885ffe5a8234b85f5db12cfef866d",
+      "failed_source_sha256": "e20d9f81d71a822c97c399d2bbb7c234be6c097663705dc8c30a4b70eb9c9688",
+      "diagnostic_category": "Swift compiler fill type rejection"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "854a60067e8a90d03efa3931403698fb2fa5e8986d8ef88a5b3d8be70d6f2eb7",
+      "instance_generation": 3
+    }
+  ],
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-v1",
+    "module_sha256": "f329964a78fdce70f556eb8884e6bec233c20ec3d4b2f4ac41cd7f3252fce604",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "854a60067e8a90d03efa3931403698fb2fa5e8986d8ef88a5b3d8be70d6f2eb7",
+    "allocation_sha256": "62609bcfae8f8e47c8cd75b672e4532ba3a9fba46d8107a08c04e048587a3bc9",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+    "source_sha256": "4003b587419f1c2b303cf906a3f6722da7532f8f811a1a7cf48043ea64b3e6e3",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "c3631a782a59a1d32e7b2f34219b1a26e402a97d85894fb6b62acfe0c3b5e7ce",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "f329964a78fdce70f556eb8884e6bec233c20ec3d4b2f4ac41cd7f3252fce604",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "62609bcfae8f8e47c8cd75b672e4532ba3a9fba46d8107a08c04e048587a3bc9"
+      },
+      {
+        "accent": true,
+        "stride": 197,
+        "allocation_sha256": "ebd6753445dba7fe1f19af7ac43b9006405c337633a54e5f24a75ead8092e43e"
+      },
+      {
+        "accent": true,
+        "stride": 256,
+        "allocation_sha256": "e1b9e7904041cc0a077118f91166835178933f6c79f98e1dfa73586c93a8ea40"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "92618c74f7f0ff8d3caf79c8e5933684f464934ffe02857ba8618ea9eaef4a93"
+      },
+      {
+        "accent": false,
+        "stride": 197,
+        "allocation_sha256": "63cb9f833e7066c2c21e17839f79256a6abf7129f12e9476d7e5940fe0e9e447"
+      },
+      {
+        "accent": false,
+        "stride": 256,
+        "allocation_sha256": "33a2be40fa3e13c262a157cea5f3348acf6813bad868135845e4295f95a86388"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "92618c74f7f0ff8d3caf79c8e5933684f464934ffe02857ba8618ea9eaef4a93"
+      },
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "62609bcfae8f8e47c8cd75b672e4532ba3a9fba46d8107a08c04e048587a3bc9"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "x": 20,
+        "y": 20,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      }
+    ],
+    "invalid_render_no_write": 32,
+    "scope": "Actual original LibreUI circular pixel-center RoundedRectangle.fill, runtime radius6/0 and radius12 clamped4; not native antialias/layout/device parity"
+  }
+}
