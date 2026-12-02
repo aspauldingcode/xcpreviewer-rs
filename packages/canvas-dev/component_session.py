@@ -49,6 +49,7 @@ class ComponentSession:
                     data,receipt=compiler.build(source,self.tools,cancelled=self.stopped)
                     if self.stopped.is_set():break
                     if self.read_source()!=source:
+                        observed=None
                         with self.lock:self.attempts.append(dict(state='stale-discard',source_sha256=key[0]))
                         continue
                     with self.lock:
