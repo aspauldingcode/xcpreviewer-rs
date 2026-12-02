@@ -2,7 +2,7 @@
 
 ## 2026-12-02 — optional and empty Swift view branches
 
-Original LibreUI now compiles `if condition { view }` without else through real Swift buildOptional, plus empty ZStack and three-child composition. Mac runtime checks cover8whole allocations/32invalid-render controls/8event rows and6real watcher stages, adding non-View optional-branch compiler rejection to layout edit/runtime-trap/last-good/restore/cleanup. The earlier if/else composition regression remains exact;4component tests pass. Linux is pending. This is transparent integer-grid optional sampling, not SwiftUI framework/layout/lifecycle parity or a new browser campaign. [Contract](examples/wasm-optional/CONTRACT.md).
+Original LibreUI now compiles `if condition { view }` without else through real Swift buildOptional, plus empty ZStack and three-child composition. Mac runtime checks cover8whole allocations/32invalid-render controls/8event rows and6real watcher stages, adding non-View optional-branch compiler rejection to layout edit/runtime-trap/last-good/restore/cleanup. The earlier if/else composition regression remains exact;4component tests pass. Actual Ubuntu Swift6.4.3 run46921717562 passes the same6stages and prior component regressions;8whole-allocation hashes and8event rows agree with Mac. This is transparent integer-grid optional sampling, not SwiftUI framework/layout/lifecycle parity or a new browser campaign. [Contract](examples/wasm-optional/CONTRACT.md).
 
 ## 2026-12-02 — genuine Swift result-builder WASM composition
 
