@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T15:47:12.576950+00:00",
+  "updated_at": "2026-12-02T15:51:52.035462+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
   "current_focus": "An original visible Swift WASM counter now has minus/plus controls, bitmap digits and actual Light/Dark rendering inside WASM. The Mac browser preserves count across appearance,1x/2x pixel scaling and view-only chrome changes; Web UI and Canvas appearance are independent. This is a bounded00\u201399 component, not SwiftUI app compatibility, native fonts or native Retina.",
@@ -604,5 +604,20 @@
     "existing_services": "Preserved; previously launched reference bridges are not converted to WASM by this change.",
     "general_swiftui": "unfinished",
     "windows_execution": "unverified"
+  },
+  "swift_result_builder_composition": {
+    "updated_at": "2026-12-02T15:51:52.035462+00:00",
+    "state": "local-runtime-passed",
+    "evidence": "research/evidence/libre-canvas-swift-composition/mac-runtime.json",
+    "scope": "Original separately compiled LibreUI Swift module, generic View.body and genuine result-builder runtime if/else in zero-import WASM",
+    "checks": "8 complete allocation frames;32 invalid-render no-write;8 event packets;5 real source-watch controls;watcher joined",
+    "not_qualified": [
+      "Apple SwiftUI module compatibility",
+      "native SwiftUI layout parity",
+      "browser execution of this fixture",
+      "Linux execution of this fixture",
+      "Windows",
+      "Omarchy"
+    ]
   }
 }

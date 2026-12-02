@@ -7,9 +7,10 @@ from component_session import ComponentSession,compiler
 import server
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('--work-dir',required=True,type=Path);p.add_argument('--port',type=int,default=0)
+    p.add_argument('--view-library',action='store_true',help='Compile original LibreUI result-builder subset (not Apple SwiftUI)')
     for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
     a=p.parse_args();selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node)
-    session=ComponentSession(a.source,a.work_dir,selected);http=server.make_server(session,a.port)
+    session=ComponentSession(a.source,a.work_dir,selected,view_library=a.view_library);http=server.make_server(session,a.port)
     class Handler(server.Handler):
         def do_POST(self):
             if self.path in ['/api/input','/api/capture-current','/api/recapture']:self.reply(403,dict(error='No native runtime in source-bound WASM component'));return

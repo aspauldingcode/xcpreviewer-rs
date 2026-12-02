@@ -2,7 +2,7 @@ name: Portable Canvas Linux subset
 on:
   push:
     branches: [master]
-    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', 'examples/wasm-counter/**', '.github/workflows/portable-canvas.yml']
+    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'packages/libreui/**', 'examples/wasm-composition/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', 'examples/wasm-counter/**', '.github/workflows/portable-canvas.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,6 +57,8 @@ jobs:
         run: /usr/bin/python3 tools/re/portable-backend-smoke.py --padding --project --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
       - name: Original WASM counter input, digits and appearance
         run: /usr/bin/python3 tools/re/wasm-counter-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-counter-result.json
+      - name: Genuine Swift LibreUI module composition and source failure recovery
+        run: /usr/bin/python3 tools/re/wasm-composition-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-composition-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,6 +67,7 @@ jobs:
             /tmp/embedded-swift-input-result.json
             /tmp/swift-component-source-result.json
             /tmp/wasm-counter-result.json
+            /tmp/wasm-composition-result.json
             /tmp/portable-padding-result.json
             /tmp/portable-source-result.json
             /tmp/portable-linux-result.json
