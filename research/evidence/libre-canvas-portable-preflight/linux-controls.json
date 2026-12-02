@@ -1,0 +1,61 @@
+{
+  "classification": "actual portable preflight CLI success/missing/timeout/interrupt controls",
+  "host_system": "Linux",
+  "phone_used": false,
+  "simulator_used": false,
+  "positive": {
+    "schema_version": 1,
+    "ok": true,
+    "stage": "complete",
+    "host_platform": "linux",
+    "scope": "bounded-original-wasm-toolchain-probe",
+    "apple_target": null,
+    "uses_xcode_sdk": false,
+    "tools": {
+      "clang": {
+        "invocation": "/usr/lib/llvm-18/bin/clang",
+        "resolved_path": "/usr/lib/llvm-18/bin/clang",
+        "version": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      },
+      "wasm_ld": {
+        "invocation": "/usr/lib/llvm-18/bin/wasm-ld",
+        "resolved_path": "/usr/lib/llvm-18/bin/lld",
+        "version": "Ubuntu LLD 18.1.3"
+      },
+      "node": {
+        "invocation": "/usr/local/bin/node",
+        "resolved_path": "/usr/local/bin/node",
+        "version": "v22.23.5"
+      }
+    },
+    "python_pillow_available": true,
+    "execution": {
+      "probe": 22,
+      "memory_bytes": 131072,
+      "imports": 0
+    },
+    "module_sha256": "040c0102ad4d937d57620bab425cbd08e2fdea99939e849981aa245453689b79",
+    "swiftui_qualified": false,
+    "browser_qualified": false
+  },
+  "missing_tool": {
+    "exit_code": 1,
+    "stage": "paths"
+  },
+  "timeout": {
+    "exit_code": 1,
+    "elapsed_seconds": 10.106,
+    "cleanup": {
+      "root_reaped": true,
+      "returncode": -9
+    }
+  },
+  "interrupt": {
+    "exit_code": -2,
+    "owned_tool_root_absent": true,
+    "interrupt_preserved": true
+  },
+  "state": "passed",
+  "source_and_work_untouched": true,
+  "xcrun_attempted": false
+}
