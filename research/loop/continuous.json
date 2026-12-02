@@ -20054,5 +20054,33 @@
     "linux_regression_run": 46811048409,
     "pages_run": 46811048401,
     "public_status_verified": true
+  },
+  "readonly_source_watch_checkpoint": {
+    "updated_at": "2026-12-02T04:49:16.008573+00:00",
+    "evidence": "research/evidence/libre-canvas-readonly-watch",
+    "source_editable": false,
+    "cli_flag": "--read-only",
+    "source_save_status": 403,
+    "synthetic_renderer_policy_controls": 4,
+    "native_disposable_watch_failure_restore": true,
+    "native_exact_restoration": true,
+    "original_project_bound_readonly": true,
+    "original_source_mutated": false,
+    "original_save_attempted": false,
+    "url": "http://127.0.0.1:57964/",
+    "service_pid": 49993,
+    "native_target": "arm64-apple-ios27.0-macabi",
+    "sdk": "27.2",
+    "original_extent": [
+      780,
+      1688
+    ],
+    "browser_readonly_verified": true,
+    "development_tests": 81,
+    "master_expected_tests": 67,
+    "owned_test57963_stopped": true,
+    "delivered_services_restarted": false,
+    "phone_used": false,
+    "next": "Preserve both original readonly57964 and editable-copy57962. Qualify source/project identity UI or portable project/toolchain providers; no mutating tests on delivered sources."
   }
 }

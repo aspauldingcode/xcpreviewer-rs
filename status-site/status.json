@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:35:15.106881+00:00",
+  "updated_at": "2026-12-02T04:49:16.008573+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual RootView project now runs in visible Libre Canvas57962 from an unchanged owned copy, preserving Swift5/MainActor and iOS APIs. Browser Light Counter0\u21921, native Dark rendering and780\u00d71688 PNG exports observed. Original project untouched; this instance watches its copy only. Catalyst iPad/Mac-safe-area compatibility, not exact iPhone or Linux SwiftUI.",
+  "current_focus": "Original RootView project now has a separate read-only watcher at57964: browser source/Save/Auto save are read-only, while external editor changes remain watched. Actual disposable native edit/compile-failure/exact-restoration test passes; original project hashes unchanged and native Browse rendered. Editable copy57962 preserved; original edit cycle was not tested by writing user files.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Read-only original-project watch is available",
+      "detail": "Original RootView project now has a separate read-only watcher at57964: browser source/Save/Auto save are read-only, while external editor changes remain watched. Actual disposable native edit/compile-failure/exact-restoration test passes; original project hashes unchanged and native Browse rendered. Editable copy57962 preserved; original edit cycle was not tested by writing user files."
+    },
     {
       "date": "2026-12-01",
       "title": "Current RootView app is visible in Libre Canvas",
