@@ -37,6 +37,7 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_binding.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_toolchain.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_component_tools.py
+          /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_component_source_admission.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_project.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_source.py
           PYTHONPATH=tools/re /usr/bin/python3 -m unittest discover -s tools/re/tests -p test_primarysource.py
