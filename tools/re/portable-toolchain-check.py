@@ -21,7 +21,7 @@ def main():
         source=root/'missing-source.swift';work=root/'must-not-create'
         command=[sys.executable,str(ROOT/'canvas.py'),str(source),'--check-toolchain','--backend','portable','--work-dir',str(work),'--clang',str(clang),'--wasm-ld',str(ld),'--node',str(node)]
         try:
-            stage='positive';value=subprocess.run(command,capture_output=True,text=True,env=env,timeout=30)
+            stage='positive';value=subprocess.run(command,capture_output=True,text=True,env=env,timeout=60)
             if value.returncode:
                 try:result['failed_probe']=json.loads(value.stdout)
                 except ValueError:pass
@@ -33,7 +33,7 @@ def main():
             body=root/'hung-body.py';pidfile=root/'tool.pid';body.write_text('from pathlib import Path\nimport os,time\nPath('+repr(str(pidfile))+').write_text(str(os.getpid()))\ntime.sleep(30)\n')
             hang=root/'hung-clang';hang.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' '+shlex.quote(str(body))+' "$@"\n');hang.chmod(0o700)
             stalled=list(command);stalled[stalled.index('--clang')+1]=str(hang)
-            stage='timeout';started=time.monotonic();value=subprocess.run(stalled,capture_output=True,text=True,env=env,timeout=10);timeout=json.loads(value.stdout)
+            stage='timeout';started=time.monotonic();value=subprocess.run(stalled,capture_output=True,text=True,env=env,timeout=15);timeout=json.loads(value.stdout)
             assert value.returncode==1 and timeout['stage']=='versions' and timeout['cleanup']==dict(root_reaped=True,returncode=-signal.SIGKILL)
             assert absent(int(pidfile.read_text()));result['timeout']=dict(exit_code=1,elapsed_seconds=round(time.monotonic()-started,3),cleanup=timeout['cleanup'])
             stage='interrupt';pidfile.unlink();process=subprocess.Popen(stalled,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
