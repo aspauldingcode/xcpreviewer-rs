@@ -29,9 +29,16 @@
     ]
   },
   "development_tests": 75,
-  "stable_master_expected_tests": 61,
   "pages_tests": 4,
   "forced_native_startup_hang": false,
   "phone_used": false,
-  "simulator_used": false
+  "simulator_used": false,
+  "stable_master_tests": 61,
+  "linux_ci": {
+    "run": 46807902841,
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "real_posix_rollback_controls": 5,
+    "native_uikit_executed": false
+  }
 }
