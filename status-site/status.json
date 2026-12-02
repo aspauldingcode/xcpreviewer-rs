@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T16:35:47.452513+00:00",
+  "updated_at": "2026-12-02T20:10:23.622720+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Original LibreUI compiles genuine Swift view/result-builder composition, integer frame/padding, optional branches, opacity and bounded rounded rectangle fills into zero-import WASM. Mac/Ubuntu runtime and failure controls pass. The earlier composition demo has Mac browser click/PNG evidence; rounded shapes have runtime evidence only. Full Apple SwiftUI, native layout/text/antialias/Retina, Windows and Omarchy remain unfinished.",
+  "current_focus": "Original LibreUI now measures bounded Swift view sizes inside zero-import WASM, driving real root and Color-background geometry through fixed/padded/stack/optional/empty views. Mac/Ubuntu pixel, input and compiler/runtime failure controls pass. This is original layout infrastructure; general Apple SwiftUI negotiation, native text/Retina, Windows and Omarchy remain unfinished. Measurement has no new browser/native conformance campaign.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "title": "Measured Swift view bounds drive WASM backgrounds",
+      "detail": "Original LibreUI now measures bounded Swift view sizes inside zero-import WASM, driving real root and Color-background geometry through fixed/padded/stack/optional/empty views. Mac/Ubuntu pixel, input and compiler/runtime failure controls pass. This is original layout infrastructure; general Apple SwiftUI negotiation, native text/Retina, Windows and Omarchy remain unfinished. Measurement has no new browser/native conformance campaign."
+    },
     {
       "date": "2026-12-02",
       "title": "Original Swift rounded shape fill in WASM",
@@ -678,13 +683,16 @@
     "cross_host": "8whole allocation hashes and8event rows agree; module bytes unqualified"
   },
   "swift_view_measurement": {
-    "updated_at": "2026-12-02T16:35:47.452513+00:00",
-    "state": "Mac-runtime-passed-Linux-pending",
+    "updated_at": "2026-12-02T20:10:23.622720+00:00",
+    "state": "Mac-and-Linux-runtime-passed",
     "scope": "Original bounded Size/sizeThatFits and Color background drive real WASM raster bounds",
     "evidence": "research/evidence/libre-canvas-swift-measurement",
     "checks": "8whole allocations/32invalid-render/8event rows/8real watch stages; measured overflow/negative proposal traps and non-Color background rejection",
     "native_oracle_tested": false,
     "browser_tested": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "linux_run": 46926994474,
+    "linux_commit": "3ac3ae4e",
+    "cross_host": "8whole allocation hashes and8event rows agree; module bytes unqualified"
   }
 }
