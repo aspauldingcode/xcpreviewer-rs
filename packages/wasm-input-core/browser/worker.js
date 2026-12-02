@@ -9,7 +9,12 @@ function frame(e){
   assert(at+16384<=e.memory.buffer.byteLength,'Pixel allocation outside memory');
   assert(e.canvas_render(192)===7680,'Component render failed');
   const pixels=new Uint8Array(e.memory.buffer,at,7680).slice();
-  return {pixels,value:e.canvas_value()>>>0,revision:e.canvas_revision()>>>0,sequence:e.canvas_sequence()>>>0,pressed:e.canvas_pressed()>>>0};
+  return {pixels,scheme:typeof e.canvas_scheme==='function'?e.canvas_scheme():undefined,value:e.canvas_value()>>>0,revision:e.canvas_revision()>>>0,sequence:e.canvas_sequence()>>>0,pressed:e.canvas_pressed()>>>0};
+}
+function appearance(e,scheme){
+ assert(['light','dark'].includes(scheme),'Invalid appearance');
+ assert(typeof e.canvas_set_scheme==='function','No appearance capability');
+ const mode=scheme==='dark'?1:0;assert(e.canvas_set_scheme(mode)===0&&e.canvas_scheme()===mode,'WASM appearance rejected');
 }
 let queue=Promise.resolve();
 self.onmessage=({data})=>{queue=queue.then(()=>dispatch(data));};
@@ -21,12 +26,15 @@ async function dispatch(data){
       assert(await hash(bytes)===data.sha256,'Component hash mismatch');
       const module=await WebAssembly.compile(bytes);
       assert(WebAssembly.Module.imports(module).length===0,'Component host imports forbidden');
-      assert(JSON.stringify(WebAssembly.Module.exports(module).map(e=>e.name).sort())===JSON.stringify(names),'Component export mismatch');
+      const exports=JSON.stringify(WebAssembly.Module.exports(module).map(e=>e.name).sort());
+      assert(exports===JSON.stringify(names)||exports===JSON.stringify([...names,'canvas_set_scheme','canvas_scheme'].sort()),'Component export mismatch');
       const candidate=(await WebAssembly.instantiate(module,{})).exports;
+      if(typeof candidate.canvas_set_scheme==='function')appearance(candidate,data.scheme===undefined?'light':data.scheme);
       const result=frame(candidate);current=candidate;
       self.postMessage({id:data.id,ok:true,...result},[result.pixels.buffer]);return;
     }
     assert(current,'Component not loaded');
+    if(data.type==='appearance'){appearance(current,data.scheme);const result=frame(current);self.postMessage({id:data.id,ok:true,...result},[result.pixels.buffer]);return;}
     assert(data.type==='pointer','Unknown transport request');
     const sequence=(current.canvas_sequence()>>>0)+1;
     assert(sequence<=0xffffffff,'Sequence exhausted; create a new instance');

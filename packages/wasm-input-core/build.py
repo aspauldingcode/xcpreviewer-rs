@@ -32,7 +32,7 @@ def build(source,selected,*,cancelled=None):
         run([selected['swiftc'],*flags,str(work/'Input.swift'),'-o',str(work/'input.o')],30,64*1024*1024)
         run([selected['clang'],'--target=wasm32','-O2','-nostdlib','-fno-builtin','-c',str(HERE/'Pixels.c'),'-o',str(work/'pixels.o')],10)
         exports=['pixels','capacity','width','height','render','event','value','revision','sequence','pressed']
-        run([selected['wasm_ld'],'--fatal-warnings','--no-entry','--export-memory','--initial-memory=131072','--max-memory=131072',*['--export=canvas_'+v for v in exports],str(work/'input.o'),str(work/'pixels.o'),'-o',str(work/'input.wasm')],10)
+        run([selected['wasm_ld'],'--fatal-warnings','--no-entry','--export-memory','--export-if-defined=canvas_set_scheme','--export-if-defined=canvas_scheme','--initial-memory=131072','--max-memory=131072',*['--export=canvas_'+v for v in exports],str(work/'input.o'),str(work/'pixels.o'),'-o',str(work/'input.wasm')],10)
         data=(work/'input.wasm').read_bytes()
         if len(data)>1048576:raise ValueError('Component module exceeds1MiB')
         receipt=json.loads(run([selected['node'],str(HERE/'admit.mjs'),str(work/'input.wasm')],5))
