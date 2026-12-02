@@ -1,0 +1,99 @@
+{
+  "host_system": "Darwin",
+  "apple_sdk_used": false,
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "stages": [
+    {
+      "phase": "original",
+      "frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "9ae48c311b75cf39d1bf0fccbfaaeed7af4fc3e8bc8a043b98821fae0f7b9b87",
+        "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 1,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      }
+    },
+    {
+      "phase": "real-source-color-change",
+      "frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "fa3f7fc28610081d83dea97b8e46a43d91d88f257f5ddec3f8e95fb972992890",
+        "source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+        "pixel_sha256": "6da7b049dc7ee010a4bd8bbbca4142d2d764755d7532d6b482de275ffa39ff21",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 2,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      }
+    },
+    {
+      "phase": "swift-compile-failure",
+      "frame_retained": true,
+      "source_sha256": "12f89029268cf6027f40f139606efd5ee8a7e7551354edbbf6cd5d18fe990105",
+      "error": "ions are not allowed at the top level\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- error: expressions are not allowed at the top level\n48 | \n\n<owned-build>/Input.swift:47:1: error: cannot find 'this' in scope\n45 | }\n46 | \n47 | this is invalid Swift\n   | `- error: cannot find 'this' in scope\n48 | \n\n<owned-build>/Input.swift:47:9: error: cannot find type 'invalid' in scope\n45 | }\n46 | \n47 | this is invalid Swift\n   |         `- error: cannot find type 'invalid' in scope\n48 | \n\n<owned-build>/Input.swift:47:17: error: expected module member name after module name\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- error: expected module member name after module name\n48 | \n\n<owned-build>/Input.swift:47:17: warning: expression of type 'module<Swift>' is unused [#no-usage]\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- warning: expression of type 'module<Swift>' is unused [#no-usage]\n48 | \n"
+    },
+    {
+      "phase": "runtime-abi-failure",
+      "frame_retained": true,
+      "source_sha256": "b4a6a594abfaa2a5319487ed6dc0fbe1fb68210a43292811aeaba49a7b6b2f11",
+      "error": "Tool failed: file://<repo>/packages/wasm-input-core/admit.mjs:4\nconst assert=(v,m)=>{if(!v)throw Error(m);},sha=b=>crypto.createHash('sha256').update(b).digest('hex');\n                                 ^\n\nError: Component geometry/memory mismatch\n    at assert (file://<repo>/packages/wasm-input-core/admit.mjs:4:34)\n    at file://<repo>/packages/wasm-input-core/admit.mjs:9:1\n\nNode.js v24.22.1\n"
+    },
+    {
+      "phase": "restore",
+      "frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "77080ec0d833d1480d85f540b3904faf591c2a0d6a64a16a371b3343ca5ab6b9",
+        "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 3,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      }
+    }
+  ],
+  "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+  "tools": {
+    "swiftc": {
+      "invocation": "<host-tools>/swiftc",
+      "resolved_path": "<host-tools>/swift-driver"
+    },
+    "clang": {
+      "invocation": "<host-tools>/clang",
+      "resolved_path": "<host-tools>/clang-21"
+    },
+    "wasm_ld": {
+      "invocation": "<host-tools>/wasm-ld",
+      "resolved_path": "<host-tools>/lld"
+    },
+    "node": {
+      "invocation": "<host-tools>/node",
+      "resolved_path": "<host-tools>/node"
+    }
+  },
+  "close_while_building_seconds": 0.003,
+  "state": "passed",
+  "watcher_joined": true,
+  "source_symlink_rejected": true,
+  "source_fifo_rejected": true,
+  "original_user_project_changed": false
+}

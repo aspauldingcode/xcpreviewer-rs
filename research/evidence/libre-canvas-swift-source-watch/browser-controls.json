@@ -1,0 +1,254 @@
+{
+  "observed_at": "2026-12-02T11:35:11.220346+00:00",
+  "classification": "actual production Canvas browser input/source-rebuild/failure/restoration for original ABI",
+  "actual_browser_pointer_actions": true,
+  "dom_is_trusted_flag_separately_recorded": false,
+  "initial_click": {
+    "value": 1,
+    "revision": 1,
+    "sequence": 2,
+    "module_sha256": "c87e5925318a5ad3c05ac271be781da2ad22173736b750e061244b0eeb1a3e70"
+  },
+  "source_changed_new_instance": {
+    "value": 0,
+    "revision": 0,
+    "sequence": 0,
+    "instance_generation": 2
+  },
+  "changed_click": {
+    "value": 1,
+    "revision": 1,
+    "sequence": 2
+  },
+  "compile_failure_keeps_instance": {
+    "before_click": [
+      1,
+      1,
+      2
+    ],
+    "after_click": [
+      0,
+      2,
+      4
+    ],
+    "accepted_frame_unchanged": true
+  },
+  "abi_failure_keeps_instance": {
+    "value": 0,
+    "revision": 2,
+    "sequence": 4,
+    "accepted_frame_unchanged": true
+  },
+  "restored_new_instance": {
+    "value": 0,
+    "revision": 0,
+    "sequence": 0,
+    "instance_generation": 3
+  },
+  "last_delivered_click": {
+    "value": 1,
+    "revision": 1,
+    "sequence": 2,
+    "pressed": 0
+  },
+  "phases": {
+    "changed": {
+      "state": "ready",
+      "current_source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+      "accepted_frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "781428b42344a34e3b2e5e5722ad67cb1a50fbd2cafa0c01f8c02480d1664570",
+        "source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+        "pixel_sha256": "6da7b049dc7ee010a4bd8bbbca4142d2d764755d7532d6b482de275ffa39ff21",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 2,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      },
+      "last_attempt": {
+        "state": "passed",
+        "module_sha256": "781428b42344a34e3b2e5e5722ad67cb1a50fbd2cafa0c01f8c02480d1664570",
+        "imports": 0,
+        "memory_bytes": 131072,
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "pixel_sha256": "6da7b049dc7ee010a4bd8bbbca4142d2d764755d7532d6b482de275ffa39ff21",
+        "allocation_sha256": "03873475230fd55959707e455fba82be01447ff34992e2bf1707bb36d710d5b8",
+        "initial_state": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "invalid_render_no_write": 4,
+        "invalid_event_no_mutation": true,
+        "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+        "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+        "tools": {
+          "swiftc": {
+            "invocation": "<host-tools>/swiftc",
+            "resolved_path": "<host-tools>/swift-driver"
+          },
+          "clang": {
+            "invocation": "<host-tools>/clang",
+            "resolved_path": "<host-tools>/clang-21"
+          },
+          "wasm_ld": {
+            "invocation": "<host-tools>/wasm-ld",
+            "resolved_path": "<host-tools>/lld"
+          },
+          "node": {
+            "invocation": "<host-tools>/node",
+            "resolved_path": "<host-tools>/node"
+          }
+        },
+        "source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+        "apple_sdk_used": false,
+        "native_command_attempted": false,
+        "target": "wasm32-unknown-none-wasm",
+        "swiftui_qualified": false,
+        "instance_generation": 2
+      }
+    },
+    "failed": {
+      "state": "error",
+      "current_source_sha256": "12f89029268cf6027f40f139606efd5ee8a7e7551354edbbf6cd5d18fe990105",
+      "accepted_frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "781428b42344a34e3b2e5e5722ad67cb1a50fbd2cafa0c01f8c02480d1664570",
+        "source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+        "pixel_sha256": "6da7b049dc7ee010a4bd8bbbca4142d2d764755d7532d6b482de275ffa39ff21",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 2,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      },
+      "last_attempt": {
+        "state": "failed",
+        "source_sha256": "12f89029268cf6027f40f139606efd5ee8a7e7551354edbbf6cd5d18fe990105",
+        "error": "Tool failed: <owned-build>/Input.swift:47:1: error: expressions are not allowed at the top level\n45 | }\n46 | \n47 | this is invalid Swift\n   | `- error: expressions are not allowed at the top level\n48 | \n\n<owned-build>/Input.swift:47:16: error: consecutive statements on a line must be separated by ';'\n45 | }\n46 | \n47 | this is invalid Swift\n   |                `- error: consecutive statements on a line must be separated by ';'\n48 | \n\n<owned-build>/Input.swift:47:17: error: expressions are not allowed at the top level\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- error: expressions are not allowed at the top level\n48 | \n\n<owned-build>/Input.swift:47:1: error: cannot find 'this' in scope\n45 | }\n46 | \n47 | this is invalid Swift\n   | `- error: cannot find 'this' in scope\n48 | \n\n<owned-build>/Input.swift:47:9: error: cannot find type 'invalid' in scope\n45 | }\n46 | \n47 | this is invalid Swift\n   |         `- error: cannot find type 'invalid' in scope\n48 | \n\n<owned-build>/Input.swift:47:17: error: expected module member name after module name\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- error: expected module member name after module name\n48 | \n\n<owned-build>/Input.swift:47:17: warning: expression of type 'module<Swift>' is unused [#no-usage]\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- warning: expression of type 'module<Swift>' is unused [#no-usage]\n48 | \n"
+      }
+    },
+    "abi-failed": {
+      "state": "error",
+      "current_source_sha256": "b4a6a594abfaa2a5319487ed6dc0fbe1fb68210a43292811aeaba49a7b6b2f11",
+      "accepted_frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "781428b42344a34e3b2e5e5722ad67cb1a50fbd2cafa0c01f8c02480d1664570",
+        "source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+        "pixel_sha256": "6da7b049dc7ee010a4bd8bbbca4142d2d764755d7532d6b482de275ffa39ff21",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 2,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      },
+      "last_attempt": {
+        "state": "failed",
+        "source_sha256": "b4a6a594abfaa2a5319487ed6dc0fbe1fb68210a43292811aeaba49a7b6b2f11",
+        "error": "Tool failed: file://<repo>/packages/wasm-input-core/admit.mjs:4\nconst assert=(v,m)=>{if(!v)throw Error(m);},sha=b=>crypto.createHash('sha256').update(b).digest('hex');\n                                 ^\n\nError: Component geometry/memory mismatch\n    at assert (file://<repo>/packages/wasm-input-core/admit.mjs:4:34)\n    at file://<repo>/packages/wasm-input-core/admit.mjs:9:1\n\nNode.js v24.22.1\n"
+      }
+    },
+    "restored": {
+      "state": "ready",
+      "current_source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+      "accepted_frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "sha256": "20b8e468d49a55af90a138a86f7d2039a4cbf90a5abffff4b61aa491accc3e5a",
+        "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 3,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      },
+      "last_attempt": {
+        "state": "passed",
+        "module_sha256": "20b8e468d49a55af90a138a86f7d2039a4cbf90a5abffff4b61aa491accc3e5a",
+        "imports": 0,
+        "memory_bytes": 131072,
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+        "allocation_sha256": "be1cd0363e48dc86b1fc54014ab18db54ea7146dcefa414892b61b1deccbc949",
+        "initial_state": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "invalid_render_no_write": 4,
+        "invalid_event_no_mutation": true,
+        "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+        "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+        "tools": {
+          "swiftc": {
+            "invocation": "<host-tools>/swiftc",
+            "resolved_path": "<host-tools>/swift-driver"
+          },
+          "clang": {
+            "invocation": "<host-tools>/clang",
+            "resolved_path": "<host-tools>/clang-21"
+          },
+          "wasm_ld": {
+            "invocation": "<host-tools>/wasm-ld",
+            "resolved_path": "<host-tools>/lld"
+          },
+          "node": {
+            "invocation": "<host-tools>/node",
+            "resolved_path": "<host-tools>/node"
+          }
+        },
+        "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+        "apple_sdk_used": false,
+        "native_command_attempted": false,
+        "target": "wasm32-unknown-none-wasm",
+        "swiftui_qualified": false,
+        "instance_generation": 3
+      }
+    }
+  },
+  "complete_png_checks": 4,
+  "console_errors_or_warnings_observed": [],
+  "native_routes_status": 403,
+  "source_save_status": 403,
+  "source_state_preserved_on_successful_rebuild": false,
+  "adaptive_swiftui_appearance_tested": false,
+  "native_retina": false,
+  "swiftui_qualified": false,
+  "linux_browser_tested": false,
+  "windows_tested": false,
+  "source_reload_cohort_url": "http://127.0.0.1:59162/",
+  "clean_delivery": {
+    "url": "http://127.0.0.1:59163/",
+    "pid_at_launch": 83373,
+    "tab": 15,
+    "instance_generation": 1,
+    "value": 1,
+    "revision": 1,
+    "sequence": 2,
+    "module_sha256": "ccebd19e0ea3831bdebeddd66d8487ae7d66fbe278f8c35e57942a5dfe70d0ea",
+    "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed"
+  }
+}
