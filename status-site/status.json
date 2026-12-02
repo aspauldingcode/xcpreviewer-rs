@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:06:48.844061+00:00",
+  "updated_at": "2026-12-02T10:48:35.802699+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual browser WASM padding now passes complete pixel readback, source change/failure/restoration and imported-module rejection with native routes denied. Direct canvas PNG exports match exact1x/2x backing pixels; pointer click sends no native request. A separate read-only bounded preview is delivered. This is not general SwiftUI, portable app input/state or native Retina; existing native demos preserved.",
+  "current_focus": "An original input/state component now compiles from real Embedded Swift into import-free WASM on macOS and Ubuntu, without Apple SDKs. Hit testing, capture, state, revision and pixel rendering execute inside the module;47 event packets and complete allocation checks agree across hosts. This is a component prototype, not a SwiftUI app backend; browser event wiring and framework compatibility remain open. Existing previews/project preserved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "title": "Real Swift input/state executes inside WASM",
+      "detail": "An original input/state component now compiles from real Embedded Swift into import-free WASM on macOS and Ubuntu, without Apple SDKs. Hit testing, capture, state, revision and pixel rendering execute inside the module;47 event packets and complete allocation checks agree across hosts. This is a component prototype, not a SwiftUI app backend; browser event wiring and framework compatibility remain open. Existing previews/project preserved."
+    },
     {
       "date": "2026-12-02",
       "title": "Browser WASM preview verified with native routes denied",

@@ -5,7 +5,26 @@
   "apple_sdk_used": false,
   "swiftui_qualified": false,
   "stage": "complete",
+  "tools": {
+    "swiftc": {
+      "invocation": "<host-tools>/swiftc",
+      "resolved_path": "<host-tools>/swift-driver"
+    },
+    "clang": {
+      "invocation": "<host-tools>/clang",
+      "resolved_path": "<host-tools>/clang-21"
+    },
+    "wasm_ld": {
+      "invocation": "<host-tools>/wasm-ld",
+      "resolved_path": "<host-tools>/lld"
+    },
+    "node": {
+      "invocation": "<host-tools>/node",
+      "resolved_path": "<host-tools>/node"
+    }
+  },
   "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+  "compiler_identity_seconds": 0.523,
   "bad_bridge_control": {
     "link_rejected": true,
     "diagnostic": "Tool failed: wasm-ld: error: function signature mismatch: canvas_pixels\n>>> defined as (i64, i32, i32) -> i32 in <owned-work>/bad.o\n>>> defined as () -> i32 in <owned-work>/pixels.o\n",
@@ -14,11 +33,11 @@
   "state": "passed",
   "target": "wasm32-unknown-none-wasm",
   "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
-  "module_sha256": "b712e8c5fb394714cf0ff9e9754d9d216e6191bf8c669b93d55e0fde786b643e",
+  "module_sha256": "d8d4955e589db4dd9df8f7f1c4d3ecd77125990f821f1159caee06485efed12f",
   "execution": {
     "state": "passed",
     "classification": "actual Embedded Swift WASM pointer/state and complete pixel execution",
-    "module_sha256": "b712e8c5fb394714cf0ff9e9754d9d216e6191bf8c669b93d55e0fde786b643e",
+    "module_sha256": "d8d4955e589db4dd9df8f7f1c4d3ecd77125990f821f1159caee06485efed12f",
     "imports": 0,
     "memory_bytes": 131072,
     "allocation_bytes": 16384,
