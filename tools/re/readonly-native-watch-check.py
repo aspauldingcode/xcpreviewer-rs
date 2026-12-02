@@ -66,6 +66,8 @@ def main():
         except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=3);result['forced_server_group_stop']=True
         log.close();result['owned_server_exit_code']=process.returncode
         result['remaining_host_work_dirs']=len(list((private/'work').glob('catalyst-live-*')))
+        if process.returncode!=0 or result['remaining_host_work_dirs']:
+            result.update(state='failed',cleanup_error='Owned server/host cleanup did not satisfy the shutdown contract')
         a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
     assert process.returncode==0 and result['remaining_host_work_dirs']==0;print(json.dumps(result))
 
