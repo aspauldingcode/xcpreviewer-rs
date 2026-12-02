@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T16:13:03.382873+00:00",
+  "updated_at": "2026-12-02T16:16:22.901189+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "An original visible Swift WASM counter now has minus/plus controls, bitmap digits and actual Light/Dark rendering inside WASM. The Mac browser preserves count across appearance,1x/2x pixel scaling and view-only chrome changes; Web UI and Canvas appearance are independent. This is a bounded00\u201399 component, not SwiftUI app compatibility, native fonts or native Retina.",
+  "current_focus": "Original LibreUI now compiles genuine Swift generic view/result-builder composition into zero-import WASM: nested stacks, optional/empty branches, integer frame/padding and view opacity. Mac and Ubuntu runtime/failure controls pass. The earlier composition fixture has Mac browser click/PNG evidence; opacity has runtime evidence only. Full Apple SwiftUI, native layout/text/Retina, Windows and Omarchy remain unfinished.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "title": "Genuine Swift views and opacity execute in WASM",
+      "detail": "Original LibreUI now compiles genuine Swift generic view/result-builder composition into zero-import WASM: nested stacks, optional/empty branches, integer frame/padding and view opacity. Mac and Ubuntu runtime/failure controls pass. The earlier composition fixture has Mac browser click/PNG evidence; opacity has runtime evidence only. Full Apple SwiftUI, native layout/text/Retina, Windows and Omarchy remain unfinished."
+    },
     {
       "date": "2026-12-02",
       "title": "Visible WASM counter and live appearance",
@@ -642,13 +647,16 @@
     "cross_host": "8whole allocation hashes and8event rows agree; module-byte reproducibility unqualified"
   },
   "swift_view_opacity": {
-    "updated_at": "2026-12-02T16:13:03.382873+00:00",
-    "state": "Mac-runtime-passed-Linux-pending",
+    "updated_at": "2026-12-02T16:16:22.901189+00:00",
+    "state": "Mac-and-Linux-runtime-passed",
     "scope": "Original Swift opacity0/0.5/1, nested group alpha and partial-over-partial source-over in zero-import WASM",
     "evidence": "research/evidence/libre-canvas-swift-opacity",
     "checks": "8whole allocations/32invalid-render/8event rows/9real source-watch stages including1.1/negative/NaN/infinity traps",
     "native_oracle_tested": false,
     "browser_tested": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "linux_run": 46923464145,
+    "linux_commit": "537561e5",
+    "cross_host": "8whole allocation hashes and8event rows agree; module bytes unqualified"
   }
 }
