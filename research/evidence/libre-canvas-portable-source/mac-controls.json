@@ -1,0 +1,92 @@
+{
+  "classification": "actual parser-only CLI admission controls",
+  "host_system": "Darwin",
+  "phone_used": false,
+  "simulator_used": false,
+  "state": "passed",
+  "positive": {
+    "schema_version": 1,
+    "ok": true,
+    "stage": "complete",
+    "backend": "portable-subset",
+    "language": "primary-layers-v1",
+    "compiler_executed": false,
+    "wasm_executed": false,
+    "general_swiftui_qualified": false,
+    "capabilities": {
+      "source_bytes_max": 4096,
+      "source_encoding": "ascii",
+      "layers": 3,
+      "geometry_min": 1,
+      "geometry_max": 64,
+      "alpha_denominator": 8,
+      "layer_orders": [
+        "blue/red/green",
+        "green/red/blue"
+      ],
+      "unsupported": [
+        "Swift declarations/imports",
+        "Text",
+        "Button/state/input",
+        "general layout",
+        "resources/packages",
+        "Apple targets"
+      ]
+    },
+    "source_binding": {
+      "schema_version": 1,
+      "source_path": "<owned-project>/Primary.swift",
+      "project_path": "<owned-project>",
+      "project_name": "Source check",
+      "target": "portable-subset",
+      "watch_scope": "project-local-swift-and-manifest"
+    },
+    "source_sha256": "06acea94bffa394542b49c5874cb0b01db85882d809d32fb4379a1183ac766ae",
+    "source_bytes": 203,
+    "config": {
+      "width": 64,
+      "height": 48,
+      "alphas": [
+        4,
+        2,
+        8
+      ],
+      "reverse": 0
+    }
+  },
+  "failures": [
+    {
+      "case": "text",
+      "stage": "parse",
+      "exit_code": 1
+    },
+    {
+      "case": "state",
+      "stage": "parse",
+      "exit_code": 1
+    },
+    {
+      "case": "geometry",
+      "stage": "parse",
+      "exit_code": 1
+    },
+    {
+      "case": "alpha",
+      "stage": "parse",
+      "exit_code": 1
+    },
+    {
+      "case": "unicode",
+      "stage": "read",
+      "exit_code": 1
+    },
+    {
+      "case": "size",
+      "stage": "read",
+      "exit_code": 1
+    }
+  ],
+  "restored_report_exact": true,
+  "tools_invoked": false,
+  "persistent_work_created": false
+}

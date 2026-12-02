@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Source admission without tool execution
+        run: /usr/bin/python3 tools/re/portable-source-check.py --require-linux --output /tmp/portable-source-result.json
       - name: Install host LLVM tools
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends clang-18 lld-18 python3-pil
       - name: Host boundary and lifecycle fault controls
@@ -23,6 +25,8 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_binding.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_toolchain.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_project.py
+          /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_source.py
+          PYTHONPATH=tools/re /usr/bin/python3 -m unittest discover -s tools/re/tests -p test_primarysource.py
       - name: Direct portable toolchain diagnostic
         run: /usr/bin/python3 canvas.py --check-toolchain --backend portable --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld
       - name: Portable toolchain probe and failure controls
@@ -34,6 +38,7 @@ jobs:
         with:
           name: portable-linux-summary
           path: |
+            /tmp/portable-source-result.json
             /tmp/portable-linux-result.json
             /tmp/portable-toolchain-result.json
           if-no-files-found: warn
