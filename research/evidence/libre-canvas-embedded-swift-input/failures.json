@@ -7,5 +7,15 @@
   "route_change": "Typed original C module map/header imported by Swift; linker fatal warnings",
   "final_negative_control": "Deliberately wrong accessor signature fails at link before execution",
   "source_user_project_changed": false,
-  "native_oracle_or_private_protocol_test": false
+  "native_oracle_or_private_protocol_test": false,
+  "first_linux_run": 46862213590,
+  "first_linux_failure": {
+    "stage": "tools",
+    "error": "Swift compiler version command exceeded10s",
+    "executable_identity_missing_in_first_report": true
+  },
+  "route_change_linux": "Record invocation/resolved tool identities and elapsed version time; bounded version budget30s",
+  "final_linux_version_seconds": 11.566,
+  "final_linux_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+  "latency_root_cause": "Exact startup delay cause unobserved; final first identity11.566s exceeds old10s budget"
 }
