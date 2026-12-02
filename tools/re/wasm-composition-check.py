@@ -7,23 +7,24 @@ from component_session import ComponentSession,compiler
 from portable_toolchain import run_tool
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional','opacity','rounded','measurement','hstack'],default='composition')
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional','opacity','rounded','measurement','hstack','vstack'],default='composition')
  for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
  a=p.parse_args()
  if a.require_linux and platform.system()!='Linux':raise ValueError('Actual Linux host required')
  report=dict(host_system=platform.system(),fixture=a.fixture,swiftui_qualified=False,browser_tested=False,native_oracle_tested=False,controls=[])
  try:
-  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);paths=dict(composition='examples/wasm-composition/Composition.swift',optional='examples/wasm-optional/Optional.swift',opacity='examples/wasm-opacity/Opacity.swift',rounded='examples/wasm-rounded/Rounded.swift',measurement='examples/wasm-measurement/Measurement.swift',hstack='examples/wasm-hstack/HStack.swift');source=(ROOT/paths[a.fixture]).read_bytes()
+  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);paths=dict(composition='examples/wasm-composition/Composition.swift',optional='examples/wasm-optional/Optional.swift',opacity='examples/wasm-opacity/Opacity.swift',rounded='examples/wasm-rounded/Rounded.swift',measurement='examples/wasm-measurement/Measurement.swift',hstack='examples/wasm-hstack/HStack.swift',vstack='examples/wasm-vstack/VStack.swift');source=(ROOT/paths[a.fixture]).read_bytes()
   data,receipt=compiler.build(source,selected,view_library=True)
   with tempfile.TemporaryDirectory(prefix='wasm-composition-check-') as name:
    root=Path(name);module=root/'input.wasm';module.write_bytes(data)
    env=dict(os.environ,PATH='/nonexistent');env.pop('SDKROOT',None);env.pop('DEVELOPER_DIR',None)
-   execution=json.loads(run_tool([selected['node'],str(ROOT/'examples/wasm-composition/check.mjs'),str(module),*([a.fixture] if a.fixture in ['opacity','rounded','measurement','hstack'] else [])],timeout=10,limit=1024*1024,env=env))
+   execution=json.loads(run_tool([selected['node'],str(ROOT/'examples/wasm-composition/check.mjs'),str(module),*([a.fixture] if a.fixture in ['opacity','rounded','measurement','hstack','vstack'] else [])],timeout=10,limit=1024*1024,env=env))
    if a.fixture=='optional':execution['scope']='Actual original LibreUI buildOptional some/nil, empty ZStack and three-child builder; not SwiftUI framework/native layout parity'
    if a.fixture=='opacity':execution['scope']='Actual original LibreUI opacity0/0.5/1, nested group alpha and partial-over-partial source-over; not native SwiftUI compositor parity'
    if a.fixture=='rounded':execution['scope']='Actual original LibreUI circular pixel-center RoundedRectangle.fill, runtime radius6/0 and radius12 clamped4; not native antialias/layout/device parity'
    if a.fixture=='measurement':execution['scope']='Actual original LibreUI sizeThatFits fixed/padding/stack/optional proposals driving background geometry; not general SwiftUI layout negotiation parity'
    if a.fixture=='hstack':execution['scope']='Actual original two-child HStack equal-offer stable fitting, centered placement and absent-child full proposal; not general native SwiftUI distribution parity'
+   if a.fixture=='vstack':execution['scope']='Actual original shared-axis VStack containing HStack, fixed cross-size reporting and two-level absent-child full reallocation; not native SwiftUI layout parity'
    assert execution['module_sha256']==receipt['module_sha256']
    bound=root/'Composition.swift';bound.write_bytes(source);session=ComponentSession(bound,root/'work',selected,view_library=True)
    def wait(state,content):
@@ -54,6 +55,12 @@ def main():
      failures.append(('HStack children exceed proposal runtime trap',source.replace(b'Color.red.frame(width: 12, height: 8)',b'Color.red.frame(width: 40, height: 8)'),['unreachable','RuntimeError'],'WASM HStack proposal bound trap'))
      failures.append(('HStack unstable mixed flexibility runtime trap',source.replace(b'Color.red.frame(width: 12, height: 8)',b'Color.red'),['unreachable','RuntimeError'],'WASM HStack unstable fitting rejection'))
      failures.append(('unsupported HStack arity compiler rejection',source.replace(b'                TrailingView(visible: showAccent)',b'                TrailingView(visible: showAccent)\n                Color.clear'),['extra argument','buildBlock'],'Swift compiler HStack builder arity rejection'))
+    if a.fixture=='vstack':
+     for label,value in [('negative',b'-1'),('above subset',b'17')]:
+      failures.append(('invalid VStack spacing '+label+' runtime trap',source.replace(b'VStack(spacing: 4)',b'VStack(spacing: '+value+b')'),['unreachable','RuntimeError'],'WASM VStack spacing bound trap'))
+     failures.append(('VStack children exceed major proposal runtime trap',source.replace(b'Color.green.frame(width: 20, height: 6)',b'Color.green.frame(width: 20, height: 30)'),['unreachable','RuntimeError'],'WASM VStack major proposal bound trap'))
+     failures.append(('VStack unstable mixed flexibility runtime trap',source.replace(b'Color.green.frame(width: 20, height: 6)',b'Color.green'),['unreachable','RuntimeError'],'WASM VStack unstable fitting rejection'))
+     failures.append(('unsupported VStack arity compiler rejection',source.replace(b'                FooterView(visible: showAccent)',b'                FooterView(visible: showAccent)\n                Color.clear'),['extra argument','buildBlock'],'Swift compiler VStack builder arity rejection'))
     if a.fixture=='opacity':
      for label,value in [('above one',b'1.1'),('negative',b'-0.1'),('NaN',b'Double.nan'),('infinity',b'Double.infinity')]:
       failures.append(('invalid opacity '+label+' runtime admission trap',source.replace(b'.opacity(0.5)',b'.opacity('+value+b')'),['unreachable','RuntimeError'],'WASM unreachable trap before acceptance'))

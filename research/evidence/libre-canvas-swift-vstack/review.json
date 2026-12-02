@@ -1,0 +1,7 @@
+{
+  "scope": "Original shared-axis nested stacks",
+  "review": "One AxisStack owns offers/stability/placement; HStack/VStack delegate without duplicating algorithms. Main fit remains bounded; fixed cross extent reports upward within Size budget so nested HStack can return12height for9height offer. Current nested clear-background placement exercises that case; old HStack outputs remain exact.",
+  "regression": "Actual Mac HStack compile/runtime/watch passes10stages;8allocation hashes/8event rows and app source hash unchanged",
+  "component_tests": 4,
+  "prior_linux_regression": "pending"
+}
