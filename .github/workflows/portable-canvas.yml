@@ -22,6 +22,11 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_access.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_binding.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_toolchain.py
+      - name: Bounded direct tool identities
+        run: |
+          time timeout 15 /usr/lib/llvm-18/bin/clang --version
+          time timeout 15 /usr/lib/llvm-18/bin/wasm-ld --version
+          time timeout 15 node --version
       - name: Direct portable toolchain diagnostic
         run: /usr/bin/python3 canvas.py --check-toolchain --backend portable --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld
       - name: Portable toolchain probe and failure controls

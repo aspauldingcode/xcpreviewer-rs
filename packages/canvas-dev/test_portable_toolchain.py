@@ -62,6 +62,11 @@ class Tests(unittest.TestCase):
         with patch('portable_toolchain.subprocess.Popen',return_value=process),patch('portable_toolchain.os.killpg') as kill:
             with self.assertRaises(KeyboardInterrupt):run_tool(['owned-tool'])
         kill.assert_not_called()
+    def test_version_failure_names_the_active_tool(self):
+        def fail(args,**kwargs):raise ToolFailure('owned timeout',dict(root_reaped=True,returncode=-9))
+        result=check_portable_toolchain(sys.executable,sys.executable,sys.executable,runner=fail,pillow_available=True)
+        self.assertEqual(result['active_tool'],'clang');self.assertEqual(result['stage'],'versions')
+        self.assertEqual(result['cleanup'],dict(root_reaped=True,returncode=-9))
     def test_missing_pillow_rejects_before_tool_execution(self):
         with patch('portable_toolchain.run_tool') as run:
             value=check_portable_toolchain(sys.executable,sys.executable,sys.executable,pillow_available=False)
