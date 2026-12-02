@@ -1,0 +1,60 @@
+{
+  "state": "passed",
+  "run_id": 46977390644,
+  "run_url": "https://github.com/aspauldingcode/xcpreviewer-rs/actions/runs/46977390644",
+  "source_commit": "bea961b4f4501f9c7c2810286cb1c6c80d3b45c8",
+  "artifact_id": 15658440056,
+  "artifact_zip_sha256": "35c0466b2c0b4d967d4c957264613817033ead7cac41c931cbba8e71523651b7",
+  "image_id": "sha256:1da566312827b360483076e1ea17f3de45fd4940df806713d2764c22bbe1efcc",
+  "image_os": "linux",
+  "image_architecture": "amd64",
+  "container_exit_code": 0,
+  "uid": "10001:10001",
+  "enforced_settings": {
+    "NetworkMode": "none",
+    "ReadonlyRootfs": true,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges"
+    ],
+    "Tmpfs": {
+      "/home/canvas": "rw,nosuid,size=64m,uid=10001,gid=10001",
+      "/tmp": "rw,nosuid,size=512m,mode=1777",
+      "/work": "rw,nosuid,size=64m,uid=10001,gid=10001"
+    },
+    "NanoCpus": 1000000000,
+    "Memory": 2147483648
+  },
+  "host_binds": null,
+  "mounted_host_paths": [],
+  "campaigns": [
+    "embedded-input",
+    "source-watch",
+    "counter",
+    "composition",
+    "optional",
+    "opacity",
+    "rounded",
+    "measurement",
+    "hstack",
+    "vstack",
+    "environment"
+  ],
+  "environment_comparison": {
+    "source_hash_equal": true,
+    "library_hash_equal": true,
+    "whole_allocation_hashes_equal": 17,
+    "event_rows_equal": 10,
+    "invalid_render_no_write": 68,
+    "watcher_joined": true,
+    "imports": 0,
+    "memory_bytes": 131072,
+    "key_path_probe": "compiler-rejected"
+  },
+  "scope": "Actual Linux OCI build and11 original WASM campaigns; Mac browser evidence separate; not local Apple Container reliability, general SwiftUI or universal sandbox proof",
+  "network_denial_socket_probe_tested": false,
+  "readonly_write_denial_probe_tested": false,
+  "linux_browser_tested": false
+}

@@ -14299,7 +14299,7 @@
     "retained_failure": "Expected over-limit rejections retained; all-FF text expansion contradicts universal raw-byte inference. No unexpected acquisition failure.",
     "verified_at": "2026-10-12T11:17:25.246192+00:00"
   },
-  "updated_at": "2026-12-02T21:43:03.633437+00:00",
+  "updated_at": "2026-12-02T21:49:36.895134+00:00",
   "user_opened_xcode_checkpoint": {
     "checked_at": "2026-10-19T21:16:12.989622+00:00",
     "commit": "2605d8d2cd605a6b3c20fddc400a9d1f5fe6aad8",
@@ -20745,7 +20745,7 @@
   },
   "swift_color_scheme_environment": {
     "updated_at": "2026-12-02T20:58:43.184832+00:00",
-    "state": "Mac-runtime-and-browser-passed-Linux-environment-pending",
+    "state": "Mac-Linux-OCI-runtime-and-Mac-browser-passed",
     "scope": "Original @Environment(.colorScheme) typed selector, scoped measurement/render and root Light/Dark; native key-path syntax remains unsupported",
     "evidence": "research/evidence/libre-canvas-swift-environment",
     "checks": "17whole allocations/68invalid-render/10event rows/7real watch stages plus compiler key-path probe",
@@ -20753,22 +20753,45 @@
     "browser_tested": true,
     "swiftui_qualified": false,
     "browser_evidence": "research/evidence/libre-canvas-swift-environment/browser.json",
-    "prior_ci_failure": "46969296303: earlier swift --version30s identity timeout; environment step not reached"
+    "prior_ci_failure": "46969296303: earlier swift --version30s identity timeout; environment step not reached",
+    "linux_runtime": {
+      "run_id": 46977390644,
+      "frames_equal": 17,
+      "event_rows_equal": 10,
+      "invalid_render_no_write": 68,
+      "watcher_joined": true
+    },
+    "linux_browser_tested": false
   },
   "linux_container_isolation": {
-    "updated_at": "2026-12-02T21:43:03.633437+00:00",
-    "state": "Linux-OCI-CI-pending-local-Apple-Container-failed",
+    "updated_at": "2026-12-02T21:49:36.895134+00:00",
+    "state": "Linux-OCI-runtime-passed-local-Apple-Container-failed",
     "scope": "Allowlisted original source snapshot; no user Test project or Apple SDK/framework mounts",
     "evidence": "research/evidence/libre-canvas-linux-container",
     "local_passing_campaigns": 9,
     "local_full_pass": false,
     "local_browser_tested": false,
-    "linux_oci_ci": "pending",
+    "linux_oci_ci": {
+      "run_id": 46977390644,
+      "source_commit": "bea961b4",
+      "state": "passed",
+      "campaigns": 11,
+      "artifact_id": 15658440056
+    },
     "native_runtime_constructed": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "isolated_runtime_uid": 10001,
+    "network": "none",
+    "read_only_root": true,
+    "host_binds": [],
+    "cap_drop": [
+      "ALL"
+    ],
+    "local_guest_filesystems_retained": false,
+    "local_evidence_retained": true
   },
   "linux_container_next_actions": [
-    "Qualify source-only OCI recipe on Linux CI; retain local VM faults and avoid unchanged local retry loops.",
-    "Preserve all live portable/native-reference demos and the actual Test project; no phone/Simulator work."
+    "Use passing Linux OCI recipe as reproducible host-independent subset qualification; local Apple Container retries require a materially changed controller/runtime route.",
+    "Preserve live previews and actual Test project; no phone or Simulator work. Expand original WASM contracts and qualify actual Linux browser separately."
   ]
 }
