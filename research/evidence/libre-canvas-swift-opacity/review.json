@@ -1,0 +1,15 @@
+{
+  "scope": "Original stored-byte straight-alpha model",
+  "bounds": "Channel numerator fits32-bit signed Int; denominator is positive after opaque/transparent fast paths. Opacity validates finite0..1 before UInt8 conversion.",
+  "behavior": "Child composition precedes group alpha; transparent modifier returns clear and transparent overlay preserves lower pixel. No native or host renderer.",
+  "regression": "Actual optional/empty source/watch regression passed;8allocation hashes/8event rows unchanged",
+  "component_tests": 4,
+  "not_qualified": [
+    "native compositor/color-space",
+    "all alpha factors/colors",
+    "browser campaign",
+    "Linux until CI",
+    "Windows",
+    "Omarchy"
+  ]
+}

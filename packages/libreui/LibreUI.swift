@@ -18,6 +18,7 @@ extension View {
     @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { body._pixel(x,y,in:rect) }
     @inlinable public func frame(width: Int,height: Int) -> FixedFrame<Self> { FixedFrame(self,width:width,height:height) }
     @inlinable public func padding(_ amount: Int) -> Padding<Self> { Padding(self,amount) }
+    @inlinable public func opacity(_ value: Double) -> Opacity<Self> { Opacity(self,value) }
 }
 extension Never: View {
     public typealias Body = Never
@@ -57,7 +58,29 @@ extension Never: View {
     @inlinable public var body:Never { fatalError("Primitive body") }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         let upper=top._pixel(x,y,in:rect)
-        return upper.a==0 ? bottom._pixel(x,y,in:rect) : upper
+        if upper.a==255 { return upper }
+        let lower=bottom._pixel(x,y,in:rect)
+        if upper.a==0 { return lower }
+        let sa=Int(upper.a), da=Int(lower.a), inverse=255-sa
+        let denominator=sa*255+da*inverse
+        func channel(_ source:UInt8,_ destination:UInt8)->UInt8 {
+            UInt8((Int(source)*sa*255+Int(destination)*da*inverse+denominator/2)/denominator)
+        }
+        return Pixel(channel(upper.r,lower.r),channel(upper.g,lower.g),channel(upper.b,lower.b),UInt8((denominator+127)/255))
+    }
+}
+@frozen public struct Opacity<Content:View>: View {
+    public typealias Body = Never
+    public let content:Content, factor:UInt8
+    @inlinable public init(_ content:Content,_ value:Double) {
+        precondition(value.isFinite && value>=0 && value<=1,"Opacity outside subset")
+        self.content=content;self.factor=UInt8(value*255+0.5)
+    }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let sample=content._pixel(x,y,in:rect)
+        let alpha=UInt8((Int(sample.a)*Int(factor)+127)/255)
+        return alpha==0 ? .clear : Pixel(sample.r,sample.g,sample.b,alpha)
     }
 }
 @frozen public enum Either<A:View,B:View>: View {
