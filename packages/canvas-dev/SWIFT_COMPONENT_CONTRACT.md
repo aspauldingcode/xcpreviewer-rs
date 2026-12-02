@@ -29,3 +29,5 @@ Appearance/presentation updates for this ABI stay on the accepted worker and sha
 The original LibreUI `.opacity` modifier and bounded stored-byte source-over renderer have a separate [opacity contract](../../examples/wasm-opacity/CONTRACT.md). Its integer alpha model is not native SwiftUI color/compositor conformance.
 
 Original `RoundedRectangle(cornerRadius: Int).fill(Color)` uses bounded circular pixel-center binary coverage, with a separate [rounded-shape contract](../../examples/wasm-rounded/CONTRACT.md); this is not native antialias/layout or shape hit-testing parity.
+
+Original measured `Size`/`sizeThatFits` and Color-only backgrounds drive actual WASM bounds under the [measurement contract](../../examples/wasm-measurement/CONTRACT.md). This is bounded integer proposal propagation, not general native SwiftUI layout negotiation.

@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
 """Real Swift module/result-builder WASM and source-watch failure controls; no native oracle."""
-import argparse,hashlib,json,os,platform,sys,tempfile,time
+import argparse,hashlib,json,os,platform,re,sys,tempfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'packages/canvas-dev'))
 from component_session import ComponentSession,compiler
 from portable_toolchain import run_tool
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional','opacity','rounded'],default='composition')
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional','opacity','rounded','measurement'],default='composition')
  for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
  a=p.parse_args()
  if a.require_linux and platform.system()!='Linux':raise ValueError('Actual Linux host required')
  report=dict(host_system=platform.system(),fixture=a.fixture,swiftui_qualified=False,browser_tested=False,native_oracle_tested=False,controls=[])
  try:
-  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);paths=dict(composition='examples/wasm-composition/Composition.swift',optional='examples/wasm-optional/Optional.swift',opacity='examples/wasm-opacity/Opacity.swift',rounded='examples/wasm-rounded/Rounded.swift');source=(ROOT/paths[a.fixture]).read_bytes()
+  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);paths=dict(composition='examples/wasm-composition/Composition.swift',optional='examples/wasm-optional/Optional.swift',opacity='examples/wasm-opacity/Opacity.swift',rounded='examples/wasm-rounded/Rounded.swift',measurement='examples/wasm-measurement/Measurement.swift');source=(ROOT/paths[a.fixture]).read_bytes()
   data,receipt=compiler.build(source,selected,view_library=True)
   with tempfile.TemporaryDirectory(prefix='wasm-composition-check-') as name:
    root=Path(name);module=root/'input.wasm';module.write_bytes(data)
    env=dict(os.environ,PATH='/nonexistent');env.pop('SDKROOT',None);env.pop('DEVELOPER_DIR',None)
-   execution=json.loads(run_tool([selected['node'],str(ROOT/'examples/wasm-composition/check.mjs'),str(module),*([a.fixture] if a.fixture in ['opacity','rounded'] else [])],timeout=10,limit=1024*1024,env=env))
+   execution=json.loads(run_tool([selected['node'],str(ROOT/'examples/wasm-composition/check.mjs'),str(module),*([a.fixture] if a.fixture in ['opacity','rounded','measurement'] else [])],timeout=10,limit=1024*1024,env=env))
    if a.fixture=='optional':execution['scope']='Actual original LibreUI buildOptional some/nil, empty ZStack and three-child builder; not SwiftUI framework/native layout parity'
    if a.fixture=='opacity':execution['scope']='Actual original LibreUI opacity0/0.5/1, nested group alpha and partial-over-partial source-over; not native SwiftUI compositor parity'
    if a.fixture=='rounded':execution['scope']='Actual original LibreUI circular pixel-center RoundedRectangle.fill, runtime radius6/0 and radius12 clamped4; not native antialias/layout/device parity'
+   if a.fixture=='measurement':execution['scope']='Actual original LibreUI sizeThatFits fixed/padding/stack/optional proposals driving background geometry; not general SwiftUI layout negotiation parity'
    assert execution['module_sha256']==receipt['module_sha256']
    bound=root/'Composition.swift';bound.write_bytes(source);session=ComponentSession(bound,root/'work',selected,view_library=True)
    def wait(state,content):
@@ -42,6 +43,10 @@ def main():
      for label,value in [('negative',b'-1'),('above subset',b'21')]:
       failures.append(('invalid corner radius '+label+' runtime admission trap',source.replace(b'cornerRadius: 12',b'cornerRadius: '+value),['unreachable','RuntimeError'],'WASM unreachable trap before acceptance'))
      failures.append(('unsupported fill type compiler rejection',source.replace(b'.fill(.red)',b'.fill(1)'),['Color'],'Swift compiler fill type rejection'))
+    if a.fixture=='measurement':
+     failures.append(('measured padding overflow runtime trap',source.replace(b'.padding(2)',b'.padding(16)'),['unreachable','RuntimeError'],'WASM measured Size bound trap'))
+     failures.append(('negative Size proposal runtime trap',source.replace(b'        ZStack {',b'        let _ = Size(width: -1,height: 4)\n        ZStack {',1),['unreachable','RuntimeError'],'WASM Size bound trap'))
+     failures.append(('unsupported background type compiler rejection',source.replace(b'.background(.red)',b'.background(1)'),['Color'],'Swift compiler background type rejection'))
     if a.fixture=='opacity':
      for label,value in [('above one',b'1.1'),('negative',b'-0.1'),('NaN',b'Double.nan'),('infinity',b'Double.infinity')]:
       failures.append(('invalid opacity '+label+' runtime admission trap',source.replace(b'.opacity(0.5)',b'.opacity('+value+b')'),['unreachable','RuntimeError'],'WASM unreachable trap before acceptance'))
@@ -49,7 +54,10 @@ def main():
      assert bad!=source;bound.write_bytes(bad);failed=wait('error',bad);assert failed['frame']==good
      diagnostic=failed['attempts'][-1]['error']
      assert any(part in diagnostic for part in expected_diagnostics)
-     report['controls'].append(dict(name=label,retained_module_sha256=good['sha256'],retained_pixel_sha256=good['pixel_sha256'],failed_source_sha256=hashlib.sha256(bad).hexdigest(),diagnostic_category=category))
+     excerpt=diagnostic.replace(str(root),'<fixture>').replace(str(ROOT),'<repository>')
+     for key,path in selected.items():excerpt=excerpt.replace(path,'<tool:'+key+'>')
+     excerpt=re.sub(r'/[^\s:]*canvas-swift-source-[^/\s:]+','<build>',excerpt).replace(str(Path.home()),'<home>')
+     report['controls'].append(dict(name=label,retained_module_sha256=good['sha256'],retained_pixel_sha256=good['pixel_sha256'],failed_source_sha256=hashlib.sha256(bad).hexdigest(),diagnostic_category=category,bounded_diagnostic_sha256=hashlib.sha256(diagnostic.encode()).hexdigest(),bounded_diagnostic_redacted=excerpt))
     bound.write_bytes(source);restored=wait('ready',source);assert restored['frame']['pixel_sha256']==first['frame']['pixel_sha256'];assert restored['frame']['instance_generation']==3
     report['controls'].append(dict(name='restore',pixel_sha256=restored['frame']['pixel_sha256'],instance_generation=3))
    finally:session.close()
