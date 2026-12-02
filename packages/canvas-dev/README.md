@@ -1,6 +1,6 @@
 # Libre Canvas local previewer
 
-The browser/server boundary is separate from its producer. **Native producers require macOS27+ and an Apple SDK27+**; older native deployment/SDK floors are rejected. Native bitmap decoding uses Python3/Pillow, Node.js, Cargo and `wasm32-wasip1`. The bounded portable subset uses Python3, LLVM (`clang`/`wasm-ld`) and Node.js, with no Apple SDK calls. Actual Linux/full SwiftUI execution is not yet qualified. See the [backend contract](BACKENDS.md).
+The browser/server boundary is separate from its producer. **Native producers require macOS27+ and an Apple SDK27+**; older native deployment/SDK floors are rejected. Native bitmap decoding uses Python3/Pillow, Node.js, Cargo and `wasm32-wasip1`. The bounded portable subset uses Python3/Pillow, LLVM (`clang`/`wasm-ld`) and Node.js, with no Apple SDK calls. Actual Ubuntu24.04 CLI/build/watch/Node subset execution is qualified. Linux browser, full SwiftUI and Omarchy integration remain unqualified. See the [backend contract](BACKENDS.md).
 
 ```sh
 python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview
