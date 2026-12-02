@@ -1,6 +1,7 @@
 """Explicit local project source binding; never writes or runs the application's entry point."""
 from pathlib import Path
 import json,re
+from portable_project import MANIFEST,resolve_portable_project
 
 
 def code_mask(text):
@@ -92,7 +93,11 @@ def jsonc(text):
 
 def resolve_source(path,factory,target=None):
     path=Path(path).resolve(strict=True)
+    portable=path if path.name==MANIFEST else path/MANIFEST
+    if path.name==MANIFEST or (path.is_dir() and path.suffix!='.xcodeproj' and portable.is_file()):
+        return resolve_portable_project(portable,factory,target)
     if path.is_file():return path,[],None
+    factory=factory or 'makePreview'
     manifest=path/'project.xcproj'
     if path.suffix!='.xcodeproj' or not manifest.is_file():
         raise ValueError('Choose a Swift source file or an Xcode 27 project.xcproj package; legacy project binding is not implemented')

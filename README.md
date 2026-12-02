@@ -47,3 +47,5 @@ Latest checkpoints: [owned surface handoff across processes and sender-exit life
 Latest recurring-loop findings: [failed handoff cleanup and surface recycling state](docs/reverse-engineering/2026-10-09-surface-failure.md).
 
 Further recurring-loop findings: [delayed surface reuse and repeatable native ImageRenderer references](docs/reverse-engineering/2026-10-09-reuse-renderer.md).
+
+Portable subset project (LLVM, Node and Pillow; no Xcode): `python3 canvas.py examples/portable-layers --backend portable`. The strict `libre-canvas.json` selects one local source; current renderer supports bounded primary-color layers, not arbitrary SwiftUI. See [portable project contract](packages/canvas-dev/PORTABLE_PROJECT_CONTRACT.md).

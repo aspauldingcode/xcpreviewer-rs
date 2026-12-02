@@ -22,12 +22,13 @@ jobs:
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_access.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_source_binding.py
           /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_toolchain.py
+          /usr/bin/python3 -m unittest discover -s packages/canvas-dev -p test_portable_project.py
       - name: Direct portable toolchain diagnostic
         run: /usr/bin/python3 canvas.py --check-toolchain --backend portable --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld
       - name: Portable toolchain probe and failure controls
         run: /usr/bin/python3 tools/re/portable-toolchain-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-toolchain-result.json
       - name: Compile, execute and hot reload the bounded WASM subset
-        run: /usr/bin/python3 tools/re/portable-backend-smoke.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
+        run: /usr/bin/python3 tools/re/portable-backend-smoke.py --project --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-linux-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
