@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:09:54.359885+00:00",
+  "updated_at": "2026-12-02T04:20:12.849473+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Fixed Catalyst prelaunch rollback: acquired log/FIFO streams and descriptors now close on setup/launch exceptions, only created FIFOs are removed, existing files survive. Five real-POSIX fault controls pass; fresh SDK27.2 native lifecycle passes after the constructor change. Delivered demos untouched; hung native startup/kill escalation still unqualified.",
+  "current_focus": "Owned Catalyst command-poll startup stall now tested: capture times out at8.001s; PID-file fallback checks exact executable before one owned-app SIGKILL; close takes2.035s, helper exits0, tracked streams/work/FIFOs release and controller reacquires. Synthetic identity mismatch rejects signals. No delivered demo change; arbitrary deadlock and Session stall-frame recovery remain open.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Bounded owned UIKit startup-stall cleanup qualified",
+      "detail": "Owned Catalyst command-poll startup stall now tested: capture times out at8.001s; PID-file fallback checks exact executable before one owned-app SIGKILL; close takes2.035s, helper exits0, tracked streams/work/FIFOs release and controller reacquires. Synthetic identity mismatch rejects signals. No delivered demo change; arbitrary deadlock and Session stall-frame recovery remain open."
+    },
     {
       "date": "2026-12-01",
       "title": "Native host prelaunch resource rollback fixed",

@@ -19991,5 +19991,31 @@
     "linux_posix_controls": 5,
     "pages_run": 46807902962,
     "public_status_verified": true
+  },
+  "catalyst_startup_stall_checkpoint": {
+    "updated_at": "2026-12-02T04:20:12.849473+00:00",
+    "evidence": "research/evidence/libre-canvas-catalyst-startup-stall",
+    "classification": "actual public UIKit command-poll startup withheld; direct host component",
+    "target": "arm64-apple-ios27.0-macabi",
+    "sdk": "27.2",
+    "request_timeout_seconds": 8.001,
+    "close_seconds": 2.035,
+    "on_disk_pid_fallback": true,
+    "actual_owned_native_sigkill": 1,
+    "helper_group_signals": 0,
+    "rescue_signals": 0,
+    "helper_exit_code": 0,
+    "no_frame_file": true,
+    "tracked_streams_closed": true,
+    "work_fifos_removed": true,
+    "controller_reacquired": true,
+    "synthetic_identity_controls": 2,
+    "development_tests": 77,
+    "arbitrary_main_thread_deadlock_tested": false,
+    "session_last_good_after_stall_tested": false,
+    "browser_tested": false,
+    "phone_used": false,
+    "user_demos_restarted": false,
+    "next": "Qualify Session pending-host stall failure admission/last-good recovery or portable project/toolchain provider contract; do not repeat direct host timeout baseline."
   }
 }
