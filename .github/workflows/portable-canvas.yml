@@ -2,7 +2,7 @@ name: Portable Canvas Linux subset
 on:
   push:
     branches: [master]
-    paths: ['packages/canvas-dev/**', 'tools/re/**', 'canvas.py', 'examples/canvas-primary.swift', '.github/workflows/portable-canvas.yml']
+    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'tools/re/**', 'canvas.py', 'examples/canvas-primary.swift', '.github/workflows/portable-canvas.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +36,8 @@ jobs:
         run: /usr/bin/python3 canvas.py --check-toolchain --backend portable --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld
       - name: Portable toolchain probe and failure controls
         run: /usr/bin/python3 tools/re/portable-toolchain-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/portable-toolchain-result.json
+      - name: Compile original Embedded Swift pointer state to WASM
+        run: /usr/bin/python3 packages/wasm-input-core/check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/embedded-swift-input-result.json
       - name: Execute uniform padding in WASM against frozen oracle hashes
         run: /usr/bin/python3 tools/re/portable-padding-check.py --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --oracle research/evidence/libre-canvas-portable-padding/native-oracle.json --output /tmp/portable-padding-result.json
       - name: Compile, execute and hot reload the bounded WASM subset
@@ -45,6 +47,7 @@ jobs:
         with:
           name: portable-linux-summary
           path: |
+            /tmp/embedded-swift-input-result.json
             /tmp/portable-padding-result.json
             /tmp/portable-source-result.json
             /tmp/portable-linux-result.json
