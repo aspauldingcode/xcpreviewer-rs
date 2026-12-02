@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-02 — original two-child HStack
+
+Original LibreUI HStack measures/centers two typed children inside WASM, preserves spacing for a fixed unequal-size group, removes spacing and reoffers the full proposal when one child disappears. Stability checks reject unsupported mixed fixed/flexible layouts. Mac passes8whole allocations/32invalid-render/8event rows/10real watcher stages, including spacing/proposal/unstable-layout traps and builder arity/compiler rejection, last-good retention, restore/join;4component tests pass. Linux is pending. This is a conservative original fitting model, not native general HStack distribution or a new browser campaign. [Contract](examples/wasm-hstack/CONTRACT.md).
+
 ## 2026-12-02 — measured view size and Color background
 
 Original LibreUI Size/sizeThatFits now propagates bounded integer proposals/results through body, fixed/padded/stack/optional/selected/empty views; Color-only backgrounds use measured content bounds without inflating its size. Actual WASM root/background geometry changes with runtime state. Mac checks pass8whole allocations/32invalid-render/8event rows/8real watcher stages, including measured-size overflow/negative proposal traps, non-Color background/compiler rejection and last-good/restore/join. Bounded diagnostics are retained with path redaction/digests;4component tests pass. Actual Ubuntu Swift6.4.3 run46926994474 passes all8stages and prior subset regressions;8whole allocation hashes and8event rows agree with Mac. This is original layout infrastructure, not general native SwiftUI negotiation or a new browser campaign. [Contract](examples/wasm-measurement/CONTRACT.md).

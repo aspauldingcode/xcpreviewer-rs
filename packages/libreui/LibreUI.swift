@@ -153,6 +153,55 @@ extension Never: View {
     @inlinable public init(@ViewBuilder content:()->Content) { self.content=content() }
     @inlinable public var body:Content { content }
 }
+@frozen public struct HStackChildren<A:View,B:View> {
+    public let first:A, second:B
+    @inlinable public init(_ first:A,_ second:B) { self.first=first;self.second=second }
+}
+@resultBuilder public enum HStackBuilder {
+    @inlinable public static func buildExpression<V:View>(_ view:V)->V { view }
+    @inlinable public static func buildBlock<A:View,B:View>(_ a:A,_ b:B)->HStackChildren<A,B> { HStackChildren(a,b) }
+}
+@frozen public struct HStack<A:View,B:View>: View {
+    public typealias Body = Never
+    public let children:HStackChildren<A,B>, spacing:Int
+    @inlinable public init(spacing:Int=0,@HStackBuilder content:()->HStackChildren<A,B>) {
+        precondition(spacing>=0 && spacing<=16,"HStack spacing outside subset")
+        self.spacing=spacing;self.children=content()
+    }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _layout(_ proposal:Size)->(Size,Size,Int) {
+        let available=max(0,proposal.width-spacing),firstWidth=available/2,secondWidth=available-firstWidth
+        var a=children.first.sizeThatFits(Size(width:firstWidth,height:proposal.height))
+        var b=children.second.sizeThatFits(Size(width:secondWidth,height:proposal.height))
+        let emptyA=a.width==0 && a.height==0,emptyB=b.width==0 && b.height==0
+        var gap=spacing
+        if emptyA && emptyB { gap=0 }
+        else if emptyA { b=children.second.sizeThatFits(proposal);gap=0 }
+        else if emptyB { a=children.first.sizeThatFits(proposal);gap=0 }
+        precondition(a.height<=proposal.height && b.height<=proposal.height && a.width+b.width+gap<=proposal.width,"HStack children exceed proposal")
+        if !emptyA && !emptyB {
+            let width=a.width+b.width+gap,height=max(a.height,b.height),available=width-gap
+            let checkA=children.first.sizeThatFits(Size(width:available/2,height:height))
+            let checkB=children.second.sizeThatFits(Size(width:available-available/2,height:height))
+            precondition(checkA.width==a.width && checkA.height==a.height && checkB.width==b.width && checkB.height==b.height,"HStack unstable equal-offer layout outside subset")
+        }
+        return (a,b,gap)
+    }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size {
+        let (a,b,gap)=_layout(proposal)
+        return Size(width:a.width+b.width+gap,height:max(a.height,b.height))
+    }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let (a,b,gap)=_layout(Size(width:rect.width,height:rect.height))
+        let width=a.width+b.width+gap,height=max(a.height,b.height)
+        let left=rect.x+(rect.width-width)/2,top=rect.y+(rect.height-height)/2
+        let first=Rect(left,top+(height-a.height)/2,a.width,a.height)
+        let second=Rect(left+a.width+gap,top+(height-b.height)/2,b.width,b.height)
+        if first.contains(x,y) { return children.first._pixel(x,y,in:first) }
+        if second.contains(x,y) { return children.second._pixel(x,y,in:second) }
+        return .clear
+    }
+}
 @frozen public struct FixedFrame<Content:View>: View {
     public typealias Body = Never
     public let content:Content, width:Int, height:Int

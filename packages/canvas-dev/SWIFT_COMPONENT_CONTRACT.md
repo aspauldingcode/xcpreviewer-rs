@@ -31,3 +31,5 @@ The original LibreUI `.opacity` modifier and bounded stored-byte source-over ren
 Original `RoundedRectangle(cornerRadius: Int).fill(Color)` uses bounded circular pixel-center binary coverage, with a separate [rounded-shape contract](../../examples/wasm-rounded/CONTRACT.md); this is not native antialias/layout or shape hit-testing parity.
 
 Original measured `Size`/`sizeThatFits` and Color-only backgrounds drive actual WASM bounds under the [measurement contract](../../examples/wasm-measurement/CONTRACT.md). This is bounded integer proposal propagation, not general native SwiftUI layout negotiation.
+
+The original two-expression HStack builder and conservative measured placement have a separate [HStack contract](../../examples/wasm-hstack/CONTRACT.md). Unsupported unstable mixed-flexibility layouts reject; this is not native general HStack distribution parity.
