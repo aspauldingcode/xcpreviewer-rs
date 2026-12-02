@@ -1,0 +1,7 @@
+# Original shared-axis nested stack evidence
+
+The [contract](../../../examples/wasm-vstack/CONTRACT.md) declares a bounded original stable-fitting model. Actual Mac/Ubuntu compiler identities are recorded in runtime JSON. Genuine separate-module/client compilation executes zero-import WASM: nested fixed HStack above footer, clear-background measurement/placement, fixed cross extent reporting and two-level absent-child full reallocation. Eight whole16384-byte allocation hashes/8event rows agree across hosts, as do source/library hashes;32invalid-render no-write controls pass. Module byte reproducibility is unqualified.
+
+Ten real watcher stages cover initial/edit, compiler missing-member/arity rejection, padding/spacing/excessive-major/unstable-fit traps, last-good retention, restore generation3 and watcher join. Bounded actual diagnostics are path-redacted with original digest. Linux run46965992612 at7dec4f96 succeeds including previous horizontal/measured/source/composition/optional/opacity/rounded/counter/portable regressions. Actual Mac HStack10-stage regression preserves its previous8frame hashes/8event rows;4component controls pass.
+
+This extends original HStack cross-axis reporting, not native general layout/overflow conformance. No new browser/native oracle was run. General permutations/arity/text/environment/state/lifecycle/Retina, Windows/Linux browser and Omarchy remain open. Existing user source/services/deliveries were preserved; generated binaries stay private.

@@ -1,0 +1,269 @@
+{
+  "host_system": "Linux",
+  "fixture": "vstack",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "b61110b050d2d6de41a707e0a0184d651bb06946aa6bf1ed42aa8f5839fdc8c4",
+      "pixel_sha256": "22cc3ea7781d9c5443eebb20c1c33e58861e39afd3311b1862512ec4e2b23318"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "d21b00b759128ff62c0e038dbc73422d4e978435ff3b1d02154928a1c1dd23f6",
+      "pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "5d49c0562dfc97750239e09c3b1720049085e1803333385de56674ff1aee111e",
+      "diagnostic_category": "Swift compiler missing member",
+      "bounded_diagnostic_sha256": "4319a1c7c45c9104e9c19478d6db4e6a75455411baeab1f5897d43b890d72f65",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:7:24: error: value of type 'Color' has no member 'font'\n 5 |     var body: some View {\n 6 |         ZStack {\n 7 |             Color.blue.font(1)\n   |                        `- error: value of type 'Color' has no member 'font'\n 8 |             VStack(spacing: 4) {\n 9 |                 HStack(spacing: 4) {\n"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "f945836d879068479b393b01cd9bb2f97a9ab8a55fc2fcfd65bc523b773d2871",
+      "diagnostic_category": "WASM unreachable trap before acceptance",
+      "bounded_diagnostic_sha256": "d8864a55169733265549738f8607ab465e7654fed17dfcfed28cbe3ca172747c",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-84ee027e:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-84ee027e:wasm-function[13]:0x38b)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-84ee027e:wasm-function[12]:0x366)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v22.23.5\n"
+    },
+    {
+      "name": "invalid VStack spacing negative runtime trap",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "a3ee17bdd4b648465e8ab57f9a55235fdd83f842742e1bed06e18ab7e60335f8",
+      "diagnostic_category": "WASM VStack spacing bound trap",
+      "bounded_diagnostic_sha256": "d8864a55169733265549738f8607ab465e7654fed17dfcfed28cbe3ca172747c",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-84ee027e:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-84ee027e:wasm-function[13]:0x38b)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-84ee027e:wasm-function[12]:0x366)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v22.23.5\n"
+    },
+    {
+      "name": "invalid VStack spacing above subset runtime trap",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "99be543ad1766d7c37c247ea03d557163ab9e223255b393ca674f4aeec7f2e30",
+      "diagnostic_category": "WASM VStack spacing bound trap",
+      "bounded_diagnostic_sha256": "d8864a55169733265549738f8607ab465e7654fed17dfcfed28cbe3ca172747c",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-84ee027e:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-84ee027e:wasm-function[13]:0x38b)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-84ee027e:wasm-function[12]:0x366)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v22.23.5\n"
+    },
+    {
+      "name": "VStack children exceed major proposal runtime trap",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "7dba989d56d2be9b8dfc9f545b118d131022270b721b3b81fefbe3bc3486f1c6",
+      "diagnostic_category": "WASM VStack major proposal bound trap",
+      "bounded_diagnostic_sha256": "6e0dd5ab3d875bfbba5f7c39c9bdf6c233d50276acc9f3d2511082167a1f691b",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-0eb21592:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e7LibreUI9AxisStackV7_layoutyAA4SizeV_AFSitAFFAA6HStackVy5input11LeadingView33_5A953F0380A2C1482DBD4C1386430B31LLVAI08TrailingJ0AKLLVG_AI06FooterJ0AKLLVTg5 (wasm://wasm/input.wasm-0eb21592:wasm-function[6]:0xa42)\n    at input.wasm.$e7LibreUI4ViewPAAE12sizeThatFitsyAA4SizeVAFFAA6VStackVyAA6HStackVy5input07LeadingC033_5A953F0380A2C1482DBD4C1386430B31LLVAK08TrailingC0AMLLVGAK06FooterC0AMLLVG_Tg5 (wasm://wasm/input.wasm-0eb21592:wasm-function[5]:0x6be)\n    at input.wasm.$e7LibreUI7OverlayV12sizeThatFitsyAA4SizeVAFFAA5ColorV_AA10BackgroundVyAA6VStackVyAA6HStackVy5input11LeadingView33_5A953F0380A2C1482DBD4C1386430B31LLVAO08TrailingN0AQLLVGAO06FooterN0AQLLVGGTg5 (wasm://wasm/input.wasm-0eb21592:wasm-function[25]:0x14b1)\n    at input.wasm.$e7LibreUI7PaddingV12sizeThatFitsyAA4SizeVAFFAA6ZStackVyAA7OverlayVyAA5ColorVAA10BackgroundVyAA6VStackVyAA6HStackVy5input11LeadingView33_5A953F0380A2C1482DBD4C1386430B31LLVAS08TrailingP0AULLVGAS06FooterP0AULLVGGGG_Tg5 (wasm://wasm/input.wasm-0eb21592:wasm-function[4]:0x5e9)\n    at input.wasm.$e7LibreUI4ViewPAAE12sizeThatFitsyAA4SizeVAFF5input4Demo33_5A953F0380A2C1482DBD4C1386430B31LLV_Tg5 (wasm://wasm/input.wasm-0eb21592:wasm-function[3]:0x512)\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-0eb21592:wasm-function[22]:0x10c5)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-0eb21592:wasm-function[21]:0x1065)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v22.23.5\n"
+    },
+    {
+      "name": "VStack unstable mixed flexibility runtime trap",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "9c0b63700a84f432657374b44b300d82ab5f7ed5fb8c150b3ed6715f76c3bb8a",
+      "diagnostic_category": "WASM VStack unstable fitting rejection",
+      "bounded_diagnostic_sha256": "69b563312660b9e59a83b301bf7f7d9192ceebf90d16dac7d74602a7f88870b7",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-8f8644ae:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e7LibreUI9AxisStackV7_layoutyAA4SizeV_AFSitAFFAA6HStackVy5input11LeadingView33_5A953F0380A2C1482DBD4C1386430B31LLVAI08TrailingJ0AKLLVG_AI06FooterJ0AKLLVTg5 (wasm://wasm/input.wasm-8f8644ae:wasm-function[6]:0xa17)\n    at input.wasm.$e7LibreUI4ViewPAAE12sizeThatFitsyAA4SizeVAFFAA6VStackVyAA6HStackVy5input07LeadingC033_5A953F0380A2C1482DBD4C1386430B31LLVAK08TrailingC0AMLLVGAK06FooterC0AMLLVG_Tg5 (wasm://wasm/input.wasm-8f8644ae:wasm-function[5]:0x60c)\n    at input.wasm.$e7LibreUI7OverlayV12sizeThatFitsyAA4SizeVAFFAA5ColorV_AA10BackgroundVyAA6VStackVyAA6HStackVy5input11LeadingView33_5A953F0380A2C1482DBD4C1386430B31LLVAO08TrailingN0AQLLVGAO06FooterN0AQLLVGGTg5 (wasm://wasm/input.wasm-8f8644ae:wasm-function[25]:0x148c)\n    at input.wasm.$e7LibreUI7PaddingV12sizeThatFitsyAA4SizeVAFFAA6ZStackVyAA7OverlayVyAA5ColorVAA10BackgroundVyAA6VStackVyAA6HStackVy5input11LeadingView33_5A953F0380A2C1482DBD4C1386430B31LLVAS08TrailingP0AULLVGAS06FooterP0AULLVGGGG_Tg5 (wasm://wasm/input.wasm-8f8644ae:wasm-function[4]:0x537)\n    at input.wasm.$e7LibreUI4ViewPAAE12sizeThatFitsyAA4SizeVAFF5input4Demo33_5A953F0380A2C1482DBD4C1386430B31LLV_Tg5 (wasm://wasm/input.wasm-8f8644ae:wasm-function[3]:0x460)\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-8f8644ae:wasm-function[22]:0x10a0)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-8f8644ae:wasm-function[21]:0x1040)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v22.23.5\n"
+    },
+    {
+      "name": "unsupported VStack arity compiler rejection",
+      "retained_module_sha256": "9e1876e2b19b538bf060290948ce6256c2970d28e0e16775e3de880f44f8bc0f",
+      "retained_pixel_sha256": "6def293683631a108955bba448f6ef296d0588105b56387ef2e046f92c8bbcfd",
+      "failed_source_sha256": "809246f6d090535fd3c2dc37396f63076fca0e5df4fc6d77e7edddf8b30b33b6",
+      "diagnostic_category": "Swift compiler VStack builder arity rejection",
+      "bounded_diagnostic_sha256": "de24d0960b9b84850eea2da0bafa37b95dfa6521de819b522b320732872dd12a",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:14:17: error: extra argument in call\n12 |                 }\n13 |                 FooterView(visible: showAccent)\n14 |                 Color.clear\n   |                 `- error: extra argument in call\n15 |             }.background(.clear)\n16 |         }.padding(4)\n"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "22cc3ea7781d9c5443eebb20c1c33e58861e39afd3311b1862512ec4e2b23318",
+      "instance_generation": 3
+    }
+  ],
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-v1",
+    "module_sha256": "cc6251af78a317ba6f238e513a36ab354af784b5177df6dea64b271c55625a6b",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "22cc3ea7781d9c5443eebb20c1c33e58861e39afd3311b1862512ec4e2b23318",
+    "allocation_sha256": "e419cb7c076202040403cbb9d4d06cadea34d3aafe7358202e28f11760644b15",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+    "source_sha256": "b61110b050d2d6de41a707e0a0184d651bb06946aa6bf1ed42aa8f5839fdc8c4",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "2a83a7a62260e5f862162477c6dd82a75c78594798d3bb3ead67fc176c37fd6d",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "cc6251af78a317ba6f238e513a36ab354af784b5177df6dea64b271c55625a6b",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "e419cb7c076202040403cbb9d4d06cadea34d3aafe7358202e28f11760644b15"
+      },
+      {
+        "accent": true,
+        "stride": 197,
+        "allocation_sha256": "cbcf38b151fd5a29b2f4d98278b75f9d233a90908f391c3563641fd3b6e52090"
+      },
+      {
+        "accent": true,
+        "stride": 256,
+        "allocation_sha256": "64cbd9031e75b3fc0d8c7ced1ae86eacf933cbff0e3a3380c07096920c107098"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "aa98e9bdf3fa6b1d1983e2fa9c362812c316a4943bbc67a2475a38f7e699b34e"
+      },
+      {
+        "accent": false,
+        "stride": 197,
+        "allocation_sha256": "ee406061011b32fa3ca4819192da56900502e99ba4ac293e3f2a6f26e33d27a7"
+      },
+      {
+        "accent": false,
+        "stride": 256,
+        "allocation_sha256": "4d05fcf070805aaa5ab10e64d1b1195b8cea099f812a3f28398344f734a87b19"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "aa98e9bdf3fa6b1d1983e2fa9c362812c316a4943bbc67a2475a38f7e699b34e"
+      },
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "e419cb7c076202040403cbb9d4d06cadea34d3aafe7358202e28f11760644b15"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "x": 20,
+        "y": 20,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      }
+    ],
+    "invalid_render_no_write": 32,
+    "scope": "Actual original shared-axis VStack containing HStack, fixed cross-size reporting and two-level absent-child full reallocation; not native SwiftUI layout parity"
+  }
+}
