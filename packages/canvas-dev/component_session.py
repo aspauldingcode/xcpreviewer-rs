@@ -18,7 +18,7 @@ class ComponentSession:
     def snapshot(self):
         with self.lock:
             out=dict(self.state);out.update(component_abi='swift-input-v1',config=dict(self.config),backend='portable',interactive=False,platform=None,source_name=self.source.name,source_editable=False,source_watch=True,source_binding=dict(source_path=str(self.source)),devices=[dict(id='desktop',name='Original48×40 Swift component')],execution=dict(backend='portable-subset',scaling_model='pixel-scaling',host_os=platform.system(),apple_target=None,apple_sdk_required=False),can_capture_current=False,can_recapture=False,attempts=list(self.attempts))
-            if out['frame']:out['frame']={**out['frame'],**{k:self.config[k] for k in ['scale','chrome','color_scheme']}}
+            if out['frame']:out['component_abi']=out['frame']['abi'];out['frame']={**out['frame'],**{k:self.config[k] for k in ['scale','chrome','color_scheme']}}
         try:
             data=self.read_source();out.update(source=data.decode(),source_sha256=sha(data))
         except (OSError,ValueError,UnicodeError) as error:out.update(source=None,source_sha256=None,source_error=str(error))
@@ -55,7 +55,7 @@ class ComponentSession:
                     with self.lock:
                         self.generation+=1;self.blobs[receipt['module_sha256']]=data
                         while len(self.blobs)>8:del self.blobs[next(iter(self.blobs))]
-                        frame=dict(kind='portable',abi='swift-input-v1',sha256=receipt['module_sha256'],source_sha256=key[0],pixel_sha256=receipt['pixel_sha256'],width=48,height=40,stride=192,instance_generation=self.generation,title=self.source.stem)
+                        frame=dict(kind='portable',abi=receipt.get('abi','swift-input-v1'),dark_pixel_sha256=receipt.get('dark_pixel_sha256'),sha256=receipt['module_sha256'],source_sha256=key[0],pixel_sha256=receipt['pixel_sha256'],width=48,height=40,stride=192,instance_generation=self.generation,title=self.source.stem)
                         self.state.update(state='ready',error=None,frame=frame,revision=self.state['revision']+1,build_ms=round((time.monotonic()-started)*1000))
                         self.attempts.append(dict(receipt,instance_generation=self.generation));self.work.joinpath('last-build.json').write_text(json.dumps(receipt,indent=2)+'\n')
                 except (OSError,ValueError,RuntimeError,UnicodeError) as error:
