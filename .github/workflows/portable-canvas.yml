@@ -17,6 +17,8 @@ jobs:
           /usr/bin/python3 -m py_compile tools/re/portable-padding-browser-fixture.py
           node --check tools/re/fixtures/portable-padding-browser/check.js
           /usr/bin/python3 -m py_compile packages/wasm-input-core/serve.py
+          /usr/bin/python3 -m py_compile tools/re/swift-input-canvas-fixture.py
+          node --check packages/canvas-dev/app.js
           node --check packages/wasm-input-core/browser/worker.js
           node --check packages/wasm-input-core/browser/app.js
           node --check packages/wasm-input-core/browser/controls.js

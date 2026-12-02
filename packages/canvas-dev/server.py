@@ -545,6 +545,7 @@ def make_server(session, port=0, decoder=None):
     server.assets = {'/':(ASSETS/'index.html','text/html; charset=utf-8')}
     for name in ['app.js','preview-worker.js']:
         server.assets['/'+name] = (ASSETS/name,'text/javascript; charset=utf-8')
+    server.assets['/swift-input-worker.js'] = (ROOT/'packages/wasm-input-core/browser/worker.js','text/javascript; charset=utf-8')
     server.assets['/icon.svg'] = (ASSETS/'icon.svg','image/svg+xml')
     if decoder:
         server.assets['/canvas-frame.wasm'] = (decoder,'application/wasm')
