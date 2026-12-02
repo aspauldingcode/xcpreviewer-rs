@@ -21,7 +21,11 @@ def main():
         source=root/'missing-source.swift';work=root/'must-not-create'
         command=[sys.executable,str(ROOT/'canvas.py'),str(source),'--check-toolchain','--backend','portable','--work-dir',str(work),'--clang',str(clang),'--wasm-ld',str(ld),'--node',str(node)]
         try:
-            stage='positive';value=subprocess.run(command,capture_output=True,text=True,env=env,timeout=30);assert value.returncode==0,value.stderr
+            stage='positive';value=subprocess.run(command,capture_output=True,text=True,env=env,timeout=30)
+            if value.returncode:
+                try:result['failed_probe']=json.loads(value.stdout)
+                except ValueError:pass
+                raise RuntimeError(value.stderr or value.stdout or 'Probe exited '+str(value.returncode))
             positive=json.loads(value.stdout);assert positive['ok'] and positive['execution']==dict(probe=22,memory_bytes=131072,imports=0)
             result['positive']=positive
             stage='missing';missing=list(command);missing[missing.index('--clang')+1]=str(root/'absent-clang');value=subprocess.run(missing,capture_output=True,text=True,env=env,timeout=5)
