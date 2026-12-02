@@ -1,0 +1,107 @@
+{
+  "native_controller_calls": 0,
+  "native_host_calls": 0,
+  "denied_requests": [
+    {
+      "method": "POST",
+      "path": "/api/input"
+    },
+    {
+      "method": "POST",
+      "path": "/api/capture-current"
+    },
+    {
+      "method": "POST",
+      "path": "/api/recapture"
+    },
+    {
+      "method": "GET",
+      "path": "/capture-worker.js"
+    },
+    {
+      "method": "GET",
+      "path": "/canvas-frame.wasm"
+    }
+  ],
+  "portable_worker_gets": 5,
+  "completed": {
+    "classification": "actual in-browser portable WASM pixel readback with native routes denied",
+    "state": "passed",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "rows": [
+      {
+        "padding": 3,
+        "width": 46,
+        "height": 30,
+        "scale": 2,
+        "module_sha256": "92c1fbc46206f10eec35ff8d6d259f4efd118d660acfd2ae0577b38d82f59b8b",
+        "source_sha256": "be4b15546fad47fc8af61c56ee87dd11076af05f990bef711bdb8d26fd4cd2ab",
+        "pixels_sha256": "e12860ea25fc9ffc91ac7c796a80b85d18c4d32fb94d97aaea0a287ef836f264",
+        "imports": 0,
+        "generation": 1,
+        "revision": 1,
+        "diagnostic": ""
+      },
+      {
+        "padding": 8,
+        "width": 66,
+        "height": 50,
+        "scale": 2,
+        "module_sha256": "e33bb9e00522b4b57f739c4205088a66c76537ecf3445d7f1fa5e4786dc0bcc3",
+        "source_sha256": "d0cf5fcba958111939a2b3afa28e72c0f77f9e6555111b5b40c75eae69202f7b",
+        "pixels_sha256": "831d43ed045d9ee4c8c5fc003e7c43b6ad25e46407abd6660540fb5f5eed2aea",
+        "imports": 0,
+        "generation": 2,
+        "revision": 2,
+        "diagnostic": ""
+      },
+      {
+        "padding": 3,
+        "width": 46,
+        "height": 30,
+        "scale": 2,
+        "module_sha256": "92c1fbc46206f10eec35ff8d6d259f4efd118d660acfd2ae0577b38d82f59b8b",
+        "source_sha256": "be4b15546fad47fc8af61c56ee87dd11076af05f990bef711bdb8d26fd4cd2ab",
+        "pixels_sha256": "e12860ea25fc9ffc91ac7c796a80b85d18c4d32fb94d97aaea0a287ef836f264",
+        "imports": 0,
+        "generation": 4,
+        "revision": 3,
+        "diagnostic": ""
+      }
+    ],
+    "invalid_source_retained_pixels": true,
+    "imported_module_rejected": true,
+    "import_failure_retained_pixels": true,
+    "restored_diagnostic_clear": true,
+    "native_routes": [
+      {
+        "path": "/api/input",
+        "status": 403
+      },
+      {
+        "path": "/api/capture-current",
+        "status": 403
+      },
+      {
+        "path": "/api/recapture",
+        "status": 403
+      },
+      {
+        "path": "/capture-worker.js",
+        "status": 403
+      },
+      {
+        "path": "/canvas-frame.wasm",
+        "status": 403
+      }
+    ],
+    "native_controller_calls": 0,
+    "native_host_calls": 0,
+    "native_command_attempted": false,
+    "portable_worker_gets": 4,
+    "portable_input_state_implemented": false,
+    "windows_tested": false,
+    "general_swiftui_tested": false
+  },
+  "native_command_attempted": false
+}

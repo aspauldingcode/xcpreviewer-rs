@@ -12,6 +12,10 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Browser fixture syntax only (not browser execution)
+        run: |
+          /usr/bin/python3 -m py_compile tools/re/portable-padding-browser-fixture.py
+          node --check tools/re/fixtures/portable-padding-browser/check.js
       - name: Source admission without tool execution
         run: /usr/bin/python3 tools/re/portable-source-check.py --require-linux --output /tmp/portable-source-result.json
       - name: Install host LLVM tools

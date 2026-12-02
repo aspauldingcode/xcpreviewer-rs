@@ -1,0 +1,32 @@
+{
+  "classification": "actual browser UI canvas click,1x/2x toggle and PNG button downloads",
+  "png_exports": [
+    {
+      "scale": 1,
+      "width": 23,
+      "height": 15,
+      "rgba_sha256": "37b275c4b5a581abd990f50b7652b20e95b467c89a79dff69b3a37702104daaf",
+      "png_sha256": "68fc73c728223643a2784fa741a2e98f0113e7f0cc3ec57abaec6c922e701cce",
+      "all_pixels_equal": true,
+      "export_scope": "actual canvas backing; CSS zoom excluded"
+    },
+    {
+      "scale": 2,
+      "width": 46,
+      "height": 30,
+      "rgba_sha256": "e12860ea25fc9ffc91ac7c796a80b85d18c4d32fb94d97aaea0a287ef836f264",
+      "png_sha256": "5390487fd387c6ca224f8eb267873250c358dae11ec055db8967a17f718b7c7c",
+      "all_pixels_equal": true,
+      "export_scope": "actual canvas backing; CSS zoom excluded"
+    }
+  ],
+  "canvas_click_forwarded_native_request": false,
+  "denied_count_after_click_and_exports": 5,
+  "native_controller_calls": 0,
+  "native_host_calls": 0,
+  "portable_worker_gets": 7,
+  "iframe_download_event": "timed out; direct top-level export then succeeded",
+  "iframe_console_observation": "MutationObserver observe parameter not Node; source not attributed",
+  "portable_input_state_implemented": false,
+  "pixel_scaling_is_native_retina": false
+}
