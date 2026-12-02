@@ -53,3 +53,5 @@ Further recurring-loop findings: [delayed surface reuse and repeatable native Im
 Portable subset project (LLVM, Node and Pillow; no Xcode): `python3 canvas.py examples/portable-layers --backend portable`. The strict `libre-canvas.json` selects one local source; current renderer supports bounded primary-color layers, not arbitrary SwiftUI. See [portable project contract](packages/canvas-dev/PORTABLE_PROJECT_CONTRACT.md).
 
 Check source admission before building: `python3 canvas.py examples/portable-layers --check-source --backend portable`. This reports the current grammar and unsupported capabilities without a compiler/server; passing admission alone does not verify rendering.
+
+The bounded WASM renderer supports explicit uniform `.padding(P)` after its fixed primary-layer frame. Run `python3 canvas.py examples/portable-padding --backend portable`; this produces transparent border pixels inside WASM and does not launch a native preview app. Limits: [padding contract](packages/canvas-dev/PORTABLE_PADDING_CONTRACT.md).

@@ -18,6 +18,21 @@ def lower(config):
     source=(ROOT/'tools/re/fixtures/portable_layers.c').read_text()
     if source.count('unsigned render(')!=1:raise ValueError('Trusted layer kernel signature changed')
     source=source.replace('unsigned render(','static unsigned render_layers(')
+    padding=config.get('padding',0)
+    if padding:
+        w,h=config['width'],config['height'];inner_w,inner_h=w-2*padding,h-2*padding
+        return source+f'''
+unsigned render(unsigned stride) {{
+    if(stride<{w*4} || stride>256) return 0;
+    render_layers({inner_w},{inner_h},stride,{config['alphas'][0]},{config['alphas'][1]},{config['alphas'][2]},{config['reverse']});
+    for(unsigned y={inner_h};y-->0;) for(unsigned x={inner_w*4};x-->0;) buffer[(y+{padding})*stride+{padding*4}+x]=buffer[y*stride+x];
+    for(unsigned y=0;y<{h};y++) {{
+        for(unsigned x=0;x<{w};x++) if(y<{padding} || y>={h-padding} || x<{padding} || x>={w-padding}) for(unsigned c=0;c<4;c++) buffer[y*stride+x*4+c]=0;
+        for(unsigned i={w*4};i<stride;i++) buffer[y*stride+i]=0xa5;
+    }}
+    return stride*{h};
+}}
+'''
     return source+'\nunsigned render(unsigned stride) { return render_layers(%d,%d,stride,%d,%d,%d,%d); }\n'%(*[config[k] for k in ('width','height')],*config['alphas'],config['reverse'])
 
 
@@ -39,7 +54,12 @@ def expected(config,stride):
         for c in range(4):
             total=(alpha if c in (channel,3) else 0)+values[c]*(1-alpha)
             values[c]=Fraction((2*(total*255).numerator+(total*255).denominator)//(2*(total*255).denominator),255)
-    pixel=bytes(int(v*255) for v in values);raw=(pixel*config['width']+bytes([165])*(stride-config['width']*4))*config['height']
+    pixel=bytes(int(v*255) for v in values);padding=config.get('padding',0)
+    rows=[]
+    for y in range(config['height']):
+        row=b''.join(pixel if padding<=x<config['width']-padding and padding<=y<config['height']-padding else bytes(4) for x in range(config['width']))
+        rows.append(row+bytes([165])*(stride-config['width']*4))
+    raw=b''.join(rows)
     return raw+bytes([195])*(16384-len(raw))
 
 

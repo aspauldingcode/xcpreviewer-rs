@@ -8,10 +8,10 @@ from reloop.primarygrammar import parse
 
 
 def check_source(path,target=None):
-    value=dict(schema_version=1,ok=False,stage='binding',backend='portable-subset',language='primary-layers-v1',
+    value=dict(schema_version=1,ok=False,stage='binding',backend='portable-subset',language='primary-layers-v2',
         compiler_executed=False,wasm_executed=False,general_swiftui_qualified=False,
         capabilities=dict(source_bytes_max=4096,source_encoding='ascii',layers=3,geometry_min=1,geometry_max=64,
-            alpha_denominator=8,layer_orders=['blue/red/green','green/red/blue'],
+            alpha_denominator=8,uniform_padding_max=31,layer_orders=['blue/red/green','green/red/blue'],
             unsupported=['Swift declarations/imports','Text','Button/state/input','general layout','resources/packages','Apple targets']))
     try:
         source,extra,project=resolve_source(path,None,target)

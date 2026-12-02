@@ -1,0 +1,87 @@
+{
+  "classification": "public SwiftUI ImageRenderer intrinsic padding oracle",
+  "reference_only": true,
+  "apple_sdk_dependency": true,
+  "actual_wasm_execution": false,
+  "fixture_constructs_native_window": false,
+  "stage": "complete",
+  "host_version": "27.2.1",
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "source_sha256": "8d336f324f21518b8811a749dfacdd653fc5db7f290362eefb6ba900a775ee29",
+  "state": "passed",
+  "rows": [
+    {
+      "height": 9,
+      "padding": 0,
+      "scheme": "light",
+      "width": 17,
+      "bytes": 612,
+      "sha256": "51c7e96415dfeb60eb8fa6e94e091d383c3f0cd9258a2c531231db273711114c",
+      "exact_expected": true
+    },
+    {
+      "height": 11,
+      "padding": 1,
+      "scheme": "light",
+      "width": 19,
+      "bytes": 836,
+      "sha256": "820b4c2abed0919ba2165b02fe92dac476fb49b15264c6223e9f56e530705f7f",
+      "exact_expected": true
+    },
+    {
+      "height": 15,
+      "padding": 3,
+      "scheme": "light",
+      "width": 23,
+      "bytes": 1380,
+      "sha256": "37b275c4b5a581abd990f50b7652b20e95b467c89a79dff69b3a37702104daaf",
+      "exact_expected": true
+    },
+    {
+      "height": 25,
+      "padding": 8,
+      "scheme": "light",
+      "width": 33,
+      "bytes": 3300,
+      "sha256": "5fbdff4e332e45bd0b09dfb608083d7aeee9ea488f302ce9c99c69c108484243",
+      "exact_expected": true
+    },
+    {
+      "height": 9,
+      "padding": 0,
+      "scheme": "dark",
+      "width": 17,
+      "bytes": 612,
+      "sha256": "51c7e96415dfeb60eb8fa6e94e091d383c3f0cd9258a2c531231db273711114c",
+      "exact_expected": true
+    },
+    {
+      "height": 11,
+      "padding": 1,
+      "scheme": "dark",
+      "width": 19,
+      "bytes": 836,
+      "sha256": "820b4c2abed0919ba2165b02fe92dac476fb49b15264c6223e9f56e530705f7f",
+      "exact_expected": true
+    },
+    {
+      "height": 15,
+      "padding": 3,
+      "scheme": "dark",
+      "width": 23,
+      "bytes": 1380,
+      "sha256": "37b275c4b5a581abd990f50b7652b20e95b467c89a79dff69b3a37702104daaf",
+      "exact_expected": true
+    },
+    {
+      "height": 25,
+      "padding": 8,
+      "scheme": "dark",
+      "width": 33,
+      "bytes": 3300,
+      "sha256": "5fbdff4e332e45bd0b09dfb608083d7aeee9ea488f302ce9c99c69c108484243",
+      "exact_expected": true
+    }
+  ]
+}

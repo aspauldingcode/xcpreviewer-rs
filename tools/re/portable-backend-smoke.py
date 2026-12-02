@@ -20,6 +20,7 @@ def wait_for(read,predicate,seconds=45):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--require-linux',action='store_true')
+    parser.add_argument('--padding',action='store_true',help='Exercise WASM uniform-padding source changes')
     parser.add_argument('--project',action='store_true',help='Exercise the explicit portable project provider and manifest watch')
     parser.add_argument('--clang');parser.add_argument('--wasm-ld');parser.add_argument('--node');a=parser.parse_args()
     if a.require_linux and platform.system()!='Linux':raise RuntimeError('Actual Linux host required')
@@ -29,6 +30,9 @@ def main():
     # LLVM lld chooses its driver from argv[0]; preserve wasm-ld rather than resolving that symlink.
     clang,ld,node=[str(Path(p).absolute()) for p in [clang,ld,node]]
     private=Path(tempfile.mkdtemp(prefix='canvas-portable-smoke-')).resolve();source=private/'Primary.swift';original=(ROOT/'examples/canvas-primary.swift').read_text();source.write_text(original)
+    if a.padding:
+        original=original.replace('width: 64, height: 48','width: 17, height: 9').replace('opacity: 0.5','opacity: 1.0').replace('opacity: 0.25','opacity: 1.0')+'.padding(3)\n'
+        source.write_text(original)
     manifest=private/'libre-canvas.json';project_value=dict(schema_version=1,name='Portable smoke',backend='portable-subset',source=source.name)
     if a.project:manifest.write_text(json.dumps(project_value))
     shims=private/'bin';shims.mkdir();marker=private/'xcrun-invoked';shim=shims/'xcrun'
@@ -64,7 +68,7 @@ def main():
             frame=value['frame'];blob=urllib.request.urlopen(url+'/artifact/'+frame['sha256'],timeout=3).read()
             assert hashlib.sha256(blob).hexdigest()==frame['sha256'] and blob[:4]==b'\0asm'
             path=private/(name+'.wasm');path.write_bytes(blob)
-            script="""const fs=require('fs'),crypto=require('crypto');(async()=>{const bytes=fs.readFileSync(process.argv[1]),module=await WebAssembly.compile(bytes);if(WebAssembly.Module.imports(module).length)throw Error('Unexpected imports');const e=(await WebAssembly.instantiate(module,{})).exports;if(e.capacity()!==16384||e.memory.buffer.byteLength!==131072)throw Error('Unexpected memory');const a=new Uint8Array(e.memory.buffer,e.pixels(),16384);a.fill(0xc3);const written=e.render(Number(process.argv[2]));console.log(JSON.stringify({written,allocation_sha256:crypto.createHash('sha256').update(a).digest('hex'),first_pixel:Array.from(a.slice(0,4))}));})();"""
+            script="""const fs=require('fs'),crypto=require('crypto');(async()=>{const bytes=fs.readFileSync(process.argv[1]),module=await WebAssembly.compile(bytes);if(WebAssembly.Module.imports(module).length)throw Error('Unexpected imports');const e=(await WebAssembly.instantiate(module,{})).exports;if(e.capacity()!==16384||e.memory.buffer.byteLength!==131072)throw Error('Unexpected memory');const a=new Uint8Array(e.memory.buffer,e.pixels(),16384);a.fill(0xc3);const written=e.render(Number(process.argv[2]));console.log(JSON.stringify({written,allocation_sha256:crypto.createHash('sha256').update(a).digest('hex'),first_pixel:Array.from(a.slice(0,4)),image_sha256:crypto.createHash('sha256').update(a.slice(0,written)).digest('hex')}));})();"""
             r=subprocess.run([node,'-e',script,str(path),str(frame['stride'])],capture_output=True,text=True,timeout=5,check=True);observed=json.loads(r.stdout)
             assert observed['allocation_sha256']==frame['allocation_sha256'] and observed['written']==frame['stride']*frame['height']
             return dict(module_sha256=frame['sha256'],source_sha256=frame['source_sha256'],width=frame['width'],height=frame['height'],**observed)
@@ -105,15 +109,15 @@ def main():
             result['project_provider']=dict(format='libre-canvas.json',manifest_change_rebuilt=True,invalid_manifest_retained_frame=True,retarget_rejected=True,selected_source_pinned=True,manifest_restoration_exact_pixels=True,admission_failures_started_no_build=True,nonregular_manifest_rejected=True,nonregular_source_rejected=True,trace=[dict(step=label,generation=value['generation'],revision=value['revision'],state=value['state']) for label,value in [('initial',before),('manifest-name',renamed),('invalid-backend',invalid),('nonregular-manifest',nonregular),('nonregular-source',nonregular_source),('retarget',retarget),('manifest-restore',first)]])
 
         result['stage']='source-change'
-        edited=original.replace('opacity: 0.25','opacity: 0.5');assert edited!=original;source.write_text(edited);edited_sha=hashlib.sha256(edited.encode()).hexdigest()
+        edited=original.replace('.padding(3)','.padding(8)') if a.padding else original.replace('opacity: 0.25','opacity: 0.5');assert edited!=original;source.write_text(edited);edited_sha=hashlib.sha256(edited.encode()).hexdigest()
         changed=ready_after(first['generation'],edited_sha);changed_result=execute(changed,'changed')
         assert changed_result['allocation_sha256']!=initial['allocation_sha256']
         result['stage']='failure-retention'
-        source.write_text('UnsupportedSwiftUI()');failed=wait_for(state,lambda v:v['state']=='error');assert failed['revision']==changed['revision'] and failed['frame']==changed['frame']
+        source.write_text(original.replace('.padding(3)','.padding(-1)') if a.padding else 'UnsupportedSwiftUI()');failed=wait_for(state,lambda v:v['state']=='error');assert failed['revision']==changed['revision'] and failed['frame']==changed['frame']
         result['stage']='source-restoration'
         source.write_text(original);restored=ready_after(failed['generation'],initial['source_sha256']);restored_result=execute(restored,'restored');assert restored_result['module_sha256']==initial['module_sha256'] and restored_result['allocation_sha256']==initial['allocation_sha256']
         assert not marker.exists(),'Apple SDK command attempted on portable path'
-        result.update(state='passed',stage='complete',execution=first['execution'],initial=initial,changed=changed_result,restored=restored_result,compile_failure_retained_frame=True,xcrun_attempted=False,source_updates_exercised=True)
+        result.update(state='passed',stage='complete',execution=first['execution'],initial=initial,changed=changed_result,restored=restored_result,compile_failure_retained_frame=True,padding_modifier_exercised=a.padding,xcrun_attempted=False,source_updates_exercised=True)
     except Exception as error:
         result.update(state='failed',error_type=type(error).__name__,error=str(error).replace(str(private),'<owned-work>')[-2000:]);raise
     finally:
