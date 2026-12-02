@@ -1,0 +1,11 @@
+# Preview backend boundary
+
+The product must run on Linux through an audited omarchy-apple-dev integration without Xcode or a hidden remote Mac. This Mac remains the native reference/reconstruction host and supplies optional native producers during development. A native frame streamed to a WASM viewer does not satisfy standalone SwiftUI execution.
+
+`--backend auto` preserves existing selection: an explicit native factory selects a native producer, otherwise the bounded portable subset. `--backend portable` and `--backend native` make that choice explicit. Contradictory factory/backend arguments reject instead of silently falling back. `--platform` selects the Apple target/producer route for native mode; it is not the host operating system. Older `platform` session fields remain compatible; new consumers use the execution contract.
+
+`GET /api/session` adds `execution` schema1 with stable backend ID, actual host platform, execution kind, Apple target (null for the current portable subset), Mac/Xcode dependency flags, input route, scaling model and implementation scope. It describes the selected path, not a conformance claim. IDs: portable-subset, macos-appkit, macos-imagerenderer, catalyst-uikit, physical-ios. Native producers reject non-Mac hosts before catalog lookup, compilation or application launch. Portable sessions do not inspect an installed Xcode device catalog; their frame declares its own extent.
+
+Portable-subset executes original import-free WASM for bounded primary-color layers, built with LLVM and validated through Node. It is not arbitrary SwiftUI, native Retina, native input or a verified Linux release. Native producers currently require macOS27+/Apple SDK27+; their browser executes the bitmap viewer/decoder, while SwiftUI runs natively. Existing physical-device work remains paused by user instruction.
+
+Tool discovery uses explicit LLVM_BIN or PATH and common tool locations; Mac-only search locations are consulted only on macOS. Future project/toolchain/device-catalog providers must declare dependencies and preserve the app's Apple target semantics independently of the preview host. An omarchy adapter, compatible SwiftUI runtime, resources/dependencies and real Linux end-to-end qualification remain unfinished. Tests that simulate a Linux host establish routing/absence of native calls only, not Linux runtime support.

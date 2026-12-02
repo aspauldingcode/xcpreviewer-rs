@@ -1,12 +1,22 @@
 # Libre Canvas local previewer
 
-Requires **macOS27+ and an Apple SDK27+**. Native builds use the installed Xcode compiler; older deployment/SDK floors are rejected. Python3/Pillow, Node.js, Cargo and `wasm32-wasip1` are needed for the local server and original WASI decoder.
+The browser/server boundary is separate from its producer. **Native producers require macOS27+ and an Apple SDK27+**; older native deployment/SDK floors are rejected. Native bitmap decoding uses Python3/Pillow, Node.js, Cargo and `wasm32-wasip1`. The bounded portable subset uses Python3, LLVM (`clang`/`wasm-ld`) and Node.js, with no Apple SDK calls. Actual Linux/full SwiftUI execution is not yet qualified. See the [backend contract](BACKENDS.md).
 
 ```sh
 python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview
 ```
 
 If another project changes your Rust default, qualify `rustup target list --installed --toolchain stable` and install `wasm32-wasip1` for that toolchain if needed. Run with `PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview` to scope toolchain selection to Canvas without changing the global default.
+
+Explicit backend selection:
+
+```sh
+# Original bounded primary-color WASM execution; no native factory or Apple target.
+python3 canvas.py examples/canvas-primary.swift --backend portable
+# Existing native commands also accept --backend native explicitly.
+```
+
+`--platform` chooses a native Apple producer/target, independently of host OS. Portable mode rejects native factory/device flags rather than silently using a Mac fallback. The session API reports host, execution backend, Apple target and dependency flags separately. `auto` preserves existing native-factory selection.
 
 Open the printed loopback URL. Native mode defaults to an owned persistent AppKit/SwiftUI host. Browser clicks become native left mouse-down/up events in that process; SwiftUI owns the counter state. Use `--snapshot` to select the public ImageRenderer reference producer instead. No Simulator or Xcode session is launched.
 

@@ -44,3 +44,7 @@ A direct local toolchain check now establishes ordinary Swift 6.3 source compila
 Ordinary Swift-to-WASM feasibility and existing render/protocol components remain useful preparatory evidence. The previous local missing SwiftUI module result is not a claim that no reusable compatibility work exists elsewhere. Upstream simulation/build work must be evaluated at its measured scope and native parity verified independently.
 
 Active priority is the usable no-Simulator local preview and scoped runtime validation described above. Existing milestones and the full end goal remain incomplete. Publication approval and the prohibition on publishing Apple binaries/private dumps remain unchanged.
+
+## Host boundary clarification — 2026-12-01
+
+The user reiterates Linux/omarchy-apple-dev operation without Xcode as the future normal product route. This Mac is still required for the current native Xcode Canvas reconstruction and conformance work; it is an oracle and optional native producer, not a permanent runtime dependency. Keep host OS, Apple application target and preview execution backend separate. Portable execution must not silently dispatch to a Mac/Xcode service. Current bounded WASM color-layer execution is distinct from native SwiftUI snapshots and the unfinished general compatible SwiftUI runtime. Simulated Linux routing tests do not qualify an actual Linux host. No fresh upstream installation/import or expanded upstream compatibility claim accompanies this boundary change.

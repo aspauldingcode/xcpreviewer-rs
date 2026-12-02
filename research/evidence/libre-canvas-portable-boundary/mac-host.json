@@ -1,0 +1,68 @@
+{
+  "host_system": "Darwin",
+  "host_machine": "arm64",
+  "classification": "actual host HTTP source watch + original WASM build/Node execution",
+  "browser_rendering_tested": false,
+  "general_swiftui_tested": false,
+  "phone_used": false,
+  "simulator_used": false,
+  "state": "passed",
+  "execution": {
+    "schema_version": 1,
+    "backend": "portable-subset",
+    "host_platform": "macos",
+    "execution_kind": "wasm",
+    "apple_target": null,
+    "requires_macos": false,
+    "uses_xcode_sdk": false,
+    "input_mode": "none",
+    "scaling_model": "integer-raster-scaling",
+    "scope": "bounded-primary-color-layers"
+  },
+  "initial": {
+    "module_sha256": "be2f87bd440c9dc18d9f5c7e34e5033c22f2a2d0eee9c84911e058e21ca07994",
+    "source_sha256": "06acea94bffa394542b49c5874cb0b01db85882d809d32fb4379a1183ac766ae",
+    "width": 64,
+    "height": 48,
+    "written": 12288,
+    "allocation_sha256": "03b2db2ed342f482862c401ae028a98efccb79ef56fb6db2e70b3bfa17f8779d",
+    "first_pixel": [
+      96,
+      64,
+      95,
+      255
+    ]
+  },
+  "changed": {
+    "module_sha256": "c1291d92049c8ab710b2e6e7c4d0f16139378101e82ac6e1c0fa02a1cbe5d9f7",
+    "source_sha256": "4e23cbc19d71c038c78a2652481ce2b9fc82293b689bd1216b1e39d7d7364b4a",
+    "width": 64,
+    "height": 48,
+    "written": 12288,
+    "allocation_sha256": "71b37c88ec7187641d88b47007854904c84598961fd3c5adf26cfcc1adf4af2f",
+    "first_pixel": [
+      64,
+      128,
+      63,
+      255
+    ]
+  },
+  "restored": {
+    "module_sha256": "be2f87bd440c9dc18d9f5c7e34e5033c22f2a2d0eee9c84911e058e21ca07994",
+    "source_sha256": "06acea94bffa394542b49c5874cb0b01db85882d809d32fb4379a1183ac766ae",
+    "width": 64,
+    "height": 48,
+    "written": 12288,
+    "allocation_sha256": "03b2db2ed342f482862c401ae028a98efccb79ef56fb6db2e70b3bfa17f8779d",
+    "first_pixel": [
+      96,
+      64,
+      95,
+      255
+    ]
+  },
+  "compile_failure_retained_frame": true,
+  "xcrun_attempted": false,
+  "source_updates_exercised": true,
+  "owned_server_exit_code": 0
+}

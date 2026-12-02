@@ -1,0 +1,16 @@
+{
+  "classification": "Harness controls; retained failures, corrected before passing run",
+  "failures": [
+    {
+      "route": "first Mac smoke",
+      "error": "wasm-ld symlink resolved to lld; generic LLVM driver rejects invocation",
+      "correction": "Preserve executable invocation basename rather than resolving symlink"
+    },
+    {
+      "route": "source-edit positive control",
+      "error": "Changed layer order outside declared subset; compiler rejected supported layer-order contract",
+      "correction": "Change supported green-layer opacity from 0.25 to 0.5"
+    }
+  ],
+  "no_general_swiftui_claim": true
+}

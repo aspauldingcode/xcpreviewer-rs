@@ -12,6 +12,7 @@ from project import resolve_source, preview_snapshot, select_factory, strip_prev
 from device_profiles import load_profiles
 from live_host import NativeHost
 from startup import run_decoder_build
+from backend_contract import describe_backend,require_host,select_backend
 MAX_SOURCE = 1024 * 1024
 
 
@@ -53,11 +54,14 @@ class Session:
         self.platform,self.ios_device=platform,ios_device
         if platform=='ios':interactive=False
         if interactive and not factory:raise ValueError('Interactive input requires a native SwiftUI factory')
+        require_host(describe_backend(factory,platform,interactive))
         self.interactive=interactive;self.host=None;self.pending_host=None
         self.ios_context=None;self.pending_ios=None
         self.extra_sources = extra_sources or []; self.project = project
         self.title = title or self.source.stem
-        self.devices,self.device_masks=load_profiles();self.pending_assets={}
+        if factory:self.devices,self.device_masks=load_profiles()
+        else:self.devices={'desktop':dict(id='desktop',name='Portable viewport',family='desktop',evidence='Original WASM subset; frame declares its own extent')};self.device_masks={}
+        self.pending_assets={}
         if platform=='ios':self.devices={'physical-ios':dict(id='physical-ios',name='Physical iOS device',family='iPhone')};self.device_masks={}
         self.config = dict(appearance='auto', color_scheme='light', scale=2,
                            chrome=bool(factory), width=width, height=height, device='desktop')
@@ -93,6 +97,7 @@ class Session:
             value['devices'] = list(self.devices.values())
             value['protocol_version'] = 1
             value['platform'] = self.platform
+            value['execution'] = describe_backend(self.factory,self.platform,self.interactive)
             value['can_capture_current'] = self.platform in ['macos','catalyst'] and self.host is not None
             value['can_recapture'] = self.platform=='ios' and self.ios_context is not None
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
@@ -569,8 +574,10 @@ def find_llvm():
     clang = shutil.which('clang')
     if clang and '.swiftly' not in Path(clang).parts:
         bins.append(Path(clang).parent)
-    bins += sorted((Path.home()/'Library/Developer/Toolchains').glob('*.xctoolchain/usr/bin'), reverse=True)
-    bins += [Path('/opt/homebrew/opt/llvm/bin'), Path('/usr/local/opt/llvm/bin'), Path('/usr/bin')]
+    if platform.system()=='Darwin':
+        bins += sorted((Path.home()/'Library/Developer/Toolchains').glob('*.xctoolchain/usr/bin'), reverse=True)
+        bins += [Path('/opt/homebrew/opt/llvm/bin'),Path('/usr/local/opt/llvm/bin')]
+    bins += [Path('/usr/local/bin'),Path('/usr/bin')]
     for folder in bins:
         if (folder/'clang').is_file() and (folder/'wasm-ld').is_file():
             return str(folder/'clang'), str(folder/'wasm-ld')
@@ -583,14 +590,21 @@ def main():
     p.add_argument('--work-dir', type=Path); default_clang, default_ld = find_llvm()
     p.add_argument('--clang', default=default_clang)
     p.add_argument('--wasm-ld', default=default_ld); p.add_argument('--node', default=shutil.which('node'))
+    p.add_argument('--backend',choices=['auto','portable','native'],default='auto',help='Execution backend; portable is currently the bounded WASM subset')
     p.add_argument('--native-factory', help='SwiftUI factory or zero-argument View constructor; Mac live host, local Catalyst or physical iOS snapshot')
     p.add_argument('--width', type=int, default=600); p.add_argument('--height', type=int, default=400)
     p.add_argument('--target'); p.add_argument('--title')
-    p.add_argument('--platform',choices=['macos','ios','catalyst'],default='macos')
+    p.add_argument('--platform',choices=['macos','ios','catalyst'],help='Native Apple target/producer route; separate from host OS')
     p.add_argument('--ios-device',help='Explicit paired physical iOS27+ device identifier; no Simulator')
     p.add_argument('--interactive',action='store_true',default=True,help='Persistent Mac AppKit or Catalyst accessibility host; rebuild resets state')
     p.add_argument('--snapshot',action='store_false',dest='interactive',help='Use native snapshots instead of persistent input')
     a = p.parse_args()
+    try:
+        selected_backend=select_backend(a.backend,a.native_factory)
+        if selected_backend=='portable' and (a.platform is not None or a.ios_device):raise ValueError('--platform/--ios-device select native producers and cannot be used with the portable subset')
+        native_target=a.platform or 'macos'
+        require_host(describe_backend(a.native_factory,native_target,a.interactive))
+    except ValueError as error:p.error(str(error))
     work = a.work_dir or Path.home()/'.cache/libre-canvas'/sha(str(a.source.resolve()).encode())[:16]
     source,extra_sources,project=resolve_source(a.source,a.native_factory or 'makePreview',a.target)
     title=a.title
@@ -600,7 +614,7 @@ def main():
         title=match.group(1) if match else source.stem
     session = Session(source, work, factory=a.native_factory, interactive=a.interactive and bool(a.native_factory), width=a.width, height=a.height,
                       extra_sources=extra_sources,project=project,title=title,
-                      clang=a.clang, wasm_ld=a.wasm_ld, node=a.node,platform=a.platform,ios_device=a.ios_device)
+                      clang=a.clang, wasm_ld=a.wasm_ld, node=a.node,platform=native_target,ios_device=a.ios_device)
     decoder = None
     if a.native_factory:
         target = work/'decoder'; target.mkdir(parents=True, exist_ok=True)
