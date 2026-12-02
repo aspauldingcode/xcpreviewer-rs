@@ -1,0 +1,32 @@
+{
+  "classification": "actual owned public UIKit process with command-poll startup deliberately withheld",
+  "phone_used": false,
+  "simulator_used": false,
+  "browser_tested": false,
+  "main_thread_deadlock_tested": false,
+  "signals": [
+    {
+      "target": "owned-native-app",
+      "signal": 9
+    }
+  ],
+  "capture_error": "Native input exceeded 8 seconds",
+  "request_seconds": 8.001,
+  "close_seconds": 2.035,
+  "state": "passed",
+  "target": "arm64-apple-ios27.0-macabi",
+  "sdk": "27.2",
+  "variant": [
+    {
+      "original_sha256": "a956f31d060dee6ee7c2f2979f5325d974458d4a3809ade049de1ead563ca3f2",
+      "variant_sha256": "2049a9468b57a8ac4b5d41eaefe44d7f86187e9b573a529046e7d8689f6725dd"
+    }
+  ],
+  "pid_file_fallback": true,
+  "no_frame_published": true,
+  "helper_exit_code": 0,
+  "owned_native_executable_absent": true,
+  "streams_closed": true,
+  "work_fifos_removed": true,
+  "controller_reacquired": true
+}
