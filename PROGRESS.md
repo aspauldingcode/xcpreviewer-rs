@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-02 — genuine Swift result-builder WASM composition
+
+A separately compiled original `LibreUI` module now supports generic View/body, ZStack, fixed integer frames/padding and runtime result-builder if/else through real Swift compilation into zero-import WASM. The Mac runtime passes8complete allocation frames/32invalid-render controls and8event packets; a real watcher changes layout, rejects unsupported API compilation and invalid-padding WASM admission, retains the last-good frame, restores original pixels and joins. Four existing component admission/tool tests pass. This is an original integer-grid API subset, not Apple SwiftUI, native layout parity, @State/Button or general app support. Linux and this fixture’s browser execution remain pending. [Contract](examples/wasm-composition/CONTRACT.md).
+
 ## 2026-12-02 — explicit native reference boundary
 
 Default/auto CLI selection now stays portable on every host. Supplying a native factory without explicit `--backend native` fails before source resolution, decoder build or app launch. Eleven backend/source-admission/tool controls pass locally, including simulated host boundaries; these controls do not establish general SwiftUI portability or actual Windows execution. Existing native reference services were preserved. WASM bitmap decoding of a native frame remains a reference bridge, not isolated app execution.

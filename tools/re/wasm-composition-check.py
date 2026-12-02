@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Real Swift module/result-builder WASM and source-watch failure controls; no native oracle."""
+import argparse,hashlib,json,os,platform,sys,tempfile,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'packages/canvas-dev'))
+from component_session import ComponentSession,compiler
+from portable_toolchain import run_tool
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true')
+ for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
+ a=p.parse_args()
+ if a.require_linux and platform.system()!='Linux':raise ValueError('Actual Linux host required')
+ report=dict(host_system=platform.system(),swiftui_qualified=False,browser_tested=False,native_oracle_tested=False,controls=[])
+ try:
+  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);source=(ROOT/'examples/wasm-composition/Composition.swift').read_bytes()
+  data,receipt=compiler.build(source,selected,view_library=True)
+  with tempfile.TemporaryDirectory(prefix='wasm-composition-check-') as name:
+   root=Path(name);module=root/'input.wasm';module.write_bytes(data)
+   env=dict(os.environ,PATH='/nonexistent');env.pop('SDKROOT',None);env.pop('DEVELOPER_DIR',None)
+   execution=json.loads(run_tool([selected['node'],str(ROOT/'examples/wasm-composition/check.mjs'),str(module)],timeout=10,limit=1024*1024,env=env))
+   assert execution['module_sha256']==receipt['module_sha256']
+   bound=root/'Composition.swift';bound.write_bytes(source);session=ComponentSession(bound,root/'work',selected,view_library=True)
+   def wait(state,content):
+    digest=hashlib.sha256(content).hexdigest();deadline=time.monotonic()+45
+    while time.monotonic()<deadline:
+     s=session.snapshot()
+     if state=='ready' and s['state']=='ready' and s['frame']['source_sha256']==digest:return s
+     if state=='error' and s['state']=='error' and s['attempts'] and s['attempts'][-1].get('source_sha256')==digest:return s
+     time.sleep(.03)
+    raise TimeoutError('Source watch '+state+' deadline')
+   try:
+    session.start();first=wait('ready',source);good=first['frame'];report['controls'].append(dict(name='initial',source_sha256=good['source_sha256'],pixel_sha256=good['pixel_sha256']))
+    edit=source.replace(b'}.padding(4)',b'}.padding(5)');assert edit!=source;bound.write_bytes(edit);changed=wait('ready',edit);good=changed['frame'];assert good['pixel_sha256']!=first['frame']['pixel_sha256']
+    report['controls'].append(dict(name='actual Swift layout source edit',source_sha256=good['source_sha256'],pixel_sha256=good['pixel_sha256']))
+    for label,bad in [('unsupported API compile rejection',source.replace(b'Color.blue',b'Color.blue.font(1)')),('invalid padding runtime admission trap',source.replace(b'}.padding(4)',b'}.padding(17)'))]:
+     assert bad!=source;bound.write_bytes(bad);failed=wait('error',bad);assert failed['frame']==good
+     diagnostic=failed['attempts'][-1]['error']
+     assert ('font' in diagnostic) if label.startswith('unsupported') else ('unreachable' in diagnostic or 'RuntimeError' in diagnostic)
+     report['controls'].append(dict(name=label,retained_module_sha256=good['sha256'],retained_pixel_sha256=good['pixel_sha256'],failed_source_sha256=hashlib.sha256(bad).hexdigest(),diagnostic_category='Swift compiler missing member' if label.startswith('unsupported') else 'WASM unreachable trap before acceptance'))
+    bound.write_bytes(source);restored=wait('ready',source);assert restored['frame']['pixel_sha256']==first['frame']['pixel_sha256'];assert restored['frame']['instance_generation']==3
+    report['controls'].append(dict(name='restore',pixel_sha256=restored['frame']['pixel_sha256'],instance_generation=3))
+   finally:session.close()
+   assert not session.thread.is_alive();report['watcher_joined']=True
+  report.update(state='passed',build=receipt,execution=execution)
+ except Exception as error:report.update(state='failed',error=str(error)[-2000:]);raise
+ finally:
+  a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+'\n')
+ print(json.dumps(dict(state=report['state'],frames=len(execution['frames']),controls=len(report['controls']))))
+if __name__=='__main__':main()

@@ -5,10 +5,10 @@ ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('canvas_component_build',ROOT/'packages/wasm-input-core/build.py');compiler=importlib.util.module_from_spec(spec);spec.loader.exec_module(compiler)
 def sha(data):return hashlib.sha256(data).hexdigest()
 class ComponentSession:
-    def __init__(self,source,work,selected):
+    def __init__(self,source,work,selected,*,view_library=False):
         self.source=Path(source).resolve(strict=True)
         if self.source.suffix!='.swift':raise ValueError('Select one original Swift component file')
-        self.work=Path(work);self.work.mkdir(parents=True,exist_ok=False);self.tools=selected
+        self.work=Path(work);self.work.mkdir(parents=True,exist_ok=False);self.tools=selected;self.view_library=view_library
         self.lock=threading.RLock();self.stopped=threading.Event();self.thread=None;self.force=0;self.generation=0
         self.blobs={};self.attempts=collections.deque(maxlen=100);self.config=dict(appearance='auto',color_scheme='light',scale=2,chrome=False,device='desktop',width=48,height=40)
         self.state=dict(state='starting',revision=0,build_ms=None,error=None,frame=None)
@@ -46,7 +46,7 @@ class ComponentSession:
                 observed=key;started=time.monotonic()
                 with self.lock:self.state.update(state='building',error=None)
                 try:
-                    data,receipt=compiler.build(source,self.tools,cancelled=self.stopped)
+                    data,receipt=compiler.build(source,self.tools,cancelled=self.stopped,view_library=self.view_library)
                     if self.stopped.is_set():break
                     if self.read_source()!=source:
                         observed=None

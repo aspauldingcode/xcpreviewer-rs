@@ -1,0 +1,91 @@
+// Original integer-grid view composition subset. Not Apple's SwiftUI implementation.
+@frozen public struct Pixel {
+    public let r: UInt8, g: UInt8, b: UInt8, a: UInt8
+    @inlinable public init(_ r: UInt8,_ g: UInt8,_ b: UInt8,_ a: UInt8 = 255) { self.r=r;self.g=g;self.b=b;self.a=a }
+    @inlinable public static var clear: Pixel { Pixel(0,0,0,0) }
+}
+@frozen public struct Rect {
+    public let x: Int, y: Int, width: Int, height: Int
+    @inlinable public init(_ x: Int,_ y: Int,_ width: Int,_ height: Int) { self.x=x;self.y=y;self.width=width;self.height=height }
+    @inlinable public func contains(_ px: Int,_ py: Int) -> Bool { px>=x && py>=y && px<x+width && py<y+height }
+}
+public protocol View {
+    associatedtype Body: View
+    @ViewBuilder var body: Body { get }
+    func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel
+}
+extension View {
+    @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { body._pixel(x,y,in:rect) }
+    @inlinable public func frame(width: Int,height: Int) -> FixedFrame<Self> { FixedFrame(self,width:width,height:height) }
+    @inlinable public func padding(_ amount: Int) -> Padding<Self> { Padding(self,amount) }
+}
+extension Never: View {
+    public typealias Body = Never
+    @inlinable public var body: Never { self }
+    @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { switch self {} }
+}
+@frozen public struct Color: View {
+    public typealias Body = Never
+    public let pixel: Pixel
+    @inlinable public init(_ pixel: Pixel) { self.pixel=pixel }
+    @inlinable public var body: Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { rect.contains(x,y) ? pixel : .clear }
+    @inlinable public static var red: Color { Color(Pixel(255,0,0)) }
+    @inlinable public static var green: Color { Color(Pixel(0,255,0)) }
+    @inlinable public static var blue: Color { Color(Pixel(0,0,255)) }
+    @inlinable public static var clear: Color { Color(.clear) }
+}
+@frozen public struct Overlay<A:View,B:View>: View {
+    public typealias Body = Never
+    public let bottom:A, top:B
+    @inlinable public init(_ bottom:A,_ top:B) { self.bottom=bottom;self.top=top }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let upper=top._pixel(x,y,in:rect)
+        return upper.a==0 ? bottom._pixel(x,y,in:rect) : upper
+    }
+}
+@frozen public enum Either<A:View,B:View>: View {
+    public typealias Body = Never
+    case first(A), second(B)
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        switch self { case .first(let a):return a._pixel(x,y,in:rect);case .second(let b):return b._pixel(x,y,in:rect) }
+    }
+}
+@resultBuilder public enum ViewBuilder {
+    @inlinable public static func buildExpression<V:View>(_ view:V)->V { view }
+    @inlinable public static func buildBlock<V:View>(_ view:V)->V { view }
+    @inlinable public static func buildBlock<A:View,B:View>(_ a:A,_ b:B)->Overlay<A,B> { Overlay(a,b) }
+    @inlinable public static func buildBlock<A:View,B:View,C:View>(_ a:A,_ b:B,_ c:C)->Overlay<Overlay<A,B>,C> { Overlay(Overlay(a,b),c) }
+    @inlinable public static func buildEither<A:View,B:View>(first:A)->Either<A,B> { .first(first) }
+    @inlinable public static func buildEither<A:View,B:View>(second:B)->Either<A,B> { .second(second) }
+}
+@frozen public struct ZStack<Content:View>: View {
+    public let content:Content
+    @inlinable public init(@ViewBuilder content:()->Content) { self.content=content() }
+    @inlinable public var body:Content { content }
+}
+@frozen public struct FixedFrame<Content:View>: View {
+    public typealias Body = Never
+    public let content:Content, width:Int, height:Int
+    @inlinable public init(_ content:Content,width:Int,height:Int) {
+        precondition(width>0 && width<=48 && height>0 && height<=40,"Fixed frame outside subset")
+        self.content=content;self.width=width;self.height=height
+    }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let inner=Rect(rect.x+(rect.width-width)/2,rect.y+(rect.height-height)/2,width,height)
+        return inner.contains(x,y) ? content._pixel(x,y,in:inner) : .clear
+    }
+}
+@frozen public struct Padding<Content:View>: View {
+    public typealias Body = Never
+    public let content:Content, amount:Int
+    @inlinable public init(_ content:Content,_ amount:Int) { precondition(amount>=0 && amount<=16,"Padding outside subset");self.content=content;self.amount=amount }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let inner=Rect(rect.x+amount,rect.y+amount,max(0,rect.width-amount*2),max(0,rect.height-amount*2))
+        return inner.contains(x,y) ? content._pixel(x,y,in:inner) : .clear
+    }
+}
