@@ -19980,12 +19980,16 @@
     "after_fix_passed_controls": 5,
     "failure_controls": "real POSIX acquisition with injected prelaunch errors; not UIKit startup hang",
     "development_tests": 75,
-    "master_tests_expected": 61,
     "fresh_native_lifecycle_after_fix": true,
     "existing_files_preserved": true,
     "forced_startup_hang_tested": false,
     "delivered_services_restarted": false,
     "phone_used": false,
-    "next": "Qualify postlaunch bounded startup-failure cleanup or portable project/toolchain providers; do not repeat passing acquisition rollback controls."
+    "next": "Qualify postlaunch bounded startup-failure cleanup or portable project/toolchain providers; do not repeat passing acquisition rollback controls.",
+    "master_tests": 61,
+    "linux_ci_run": 46807902841,
+    "linux_posix_controls": 5,
+    "pages_run": 46807902962,
+    "public_status_verified": true
   }
 }
