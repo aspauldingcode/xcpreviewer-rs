@@ -1,0 +1,124 @@
+{
+  "host_system": "Linux",
+  "host_machine": "x86_64",
+  "classification": "actual host HTTP source watch + original WASM build/Node execution",
+  "browser_rendering_tested": false,
+  "general_swiftui_tested": false,
+  "phone_used": false,
+  "simulator_used": false,
+  "stage": "complete",
+  "project_provider": {
+    "format": "libre-canvas.json",
+    "manifest_change_rebuilt": true,
+    "invalid_manifest_retained_frame": true,
+    "retarget_rejected": true,
+    "selected_source_pinned": true,
+    "manifest_restoration_exact_pixels": true,
+    "admission_failures_started_no_build": true,
+    "nonregular_manifest_rejected": true,
+    "nonregular_source_rejected": true,
+    "trace": [
+      {
+        "step": "initial",
+        "generation": 1,
+        "revision": 1,
+        "state": "ready"
+      },
+      {
+        "step": "manifest-name",
+        "generation": 2,
+        "revision": 2,
+        "state": "ready"
+      },
+      {
+        "step": "invalid-backend",
+        "generation": 2,
+        "revision": 2,
+        "state": "error"
+      },
+      {
+        "step": "nonregular-manifest",
+        "generation": 2,
+        "revision": 2,
+        "state": "error"
+      },
+      {
+        "step": "nonregular-source",
+        "generation": 2,
+        "revision": 2,
+        "state": "error"
+      },
+      {
+        "step": "retarget",
+        "generation": 2,
+        "revision": 2,
+        "state": "error"
+      },
+      {
+        "step": "manifest-restore",
+        "generation": 3,
+        "revision": 3,
+        "state": "ready"
+      }
+    ]
+  },
+  "state": "passed",
+  "execution": {
+    "schema_version": 1,
+    "backend": "portable-subset",
+    "host_platform": "linux",
+    "execution_kind": "wasm",
+    "apple_target": null,
+    "requires_macos": false,
+    "uses_xcode_sdk": false,
+    "input_mode": "none",
+    "scaling_model": "integer-raster-scaling",
+    "scope": "bounded-primary-color-layers"
+  },
+  "initial": {
+    "module_sha256": "ce6be30b2415d07b20dc821dd416aa35063058b71f72a9b52c0431fe7e665d89",
+    "source_sha256": "06acea94bffa394542b49c5874cb0b01db85882d809d32fb4379a1183ac766ae",
+    "width": 64,
+    "height": 48,
+    "written": 12288,
+    "allocation_sha256": "03b2db2ed342f482862c401ae028a98efccb79ef56fb6db2e70b3bfa17f8779d",
+    "first_pixel": [
+      96,
+      64,
+      95,
+      255
+    ]
+  },
+  "changed": {
+    "module_sha256": "2966352470705f4fada8c381119a6105fcba9c9671e3eea391463c45d8f3e862",
+    "source_sha256": "4e23cbc19d71c038c78a2652481ce2b9fc82293b689bd1216b1e39d7d7364b4a",
+    "width": 64,
+    "height": 48,
+    "written": 12288,
+    "allocation_sha256": "71b37c88ec7187641d88b47007854904c84598961fd3c5adf26cfcc1adf4af2f",
+    "first_pixel": [
+      64,
+      128,
+      63,
+      255
+    ]
+  },
+  "restored": {
+    "module_sha256": "ce6be30b2415d07b20dc821dd416aa35063058b71f72a9b52c0431fe7e665d89",
+    "source_sha256": "06acea94bffa394542b49c5874cb0b01db85882d809d32fb4379a1183ac766ae",
+    "width": 64,
+    "height": 48,
+    "written": 12288,
+    "allocation_sha256": "03b2db2ed342f482862c401ae028a98efccb79ef56fb6db2e70b3bfa17f8779d",
+    "first_pixel": [
+      96,
+      64,
+      95,
+      255
+    ]
+  },
+  "compile_failure_retained_frame": true,
+  "xcrun_attempted": false,
+  "source_updates_exercised": true,
+  "owned_server_exit_code": 0
+}

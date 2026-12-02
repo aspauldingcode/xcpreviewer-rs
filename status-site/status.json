@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:47:49.972660+00:00",
+  "updated_at": "2026-12-02T05:57:17.741525+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Portable toolchain preflight now passes on Mac and fresh Ubuntu without Xcode: original WASM compilation/execution plus missing-tool, bounded timeout and interrupt cleanup controls. Fixed a measured first LLVM version launch exceeding the old3s budget; new10s bound remains enforced. Existing Linux subset hot reload also passes. Full SwiftUI/Linux browser/Omarchy integration remain open; delivered previews unchanged.",
+  "current_focus": "Added an Xcode-independent portable project format with one explicit local source. Actual Mac and Ubuntu tests pass manifest/source hot reload, invalid and nonregular input rejection, pinned source identity, last-good retention and exact pixel restoration. Scope remains bounded color-layer WASM; full SwiftUI and Omarchy integration remain open. Existing native demos and user project preserved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Portable projects now bind without Xcode",
+      "detail": "Added an Xcode-independent portable project format with one explicit local source. Actual Mac and Ubuntu tests pass manifest/source hot reload, invalid and nonregular input rejection, pinned source identity, last-good retention and exact pixel restoration. Scope remains bounded color-layer WASM; full SwiftUI and Omarchy integration remain open. Existing native demos and user project preserved."
+    },
     {
       "date": "2026-12-01",
       "title": "Portable preflight and cleanup verified on Linux",
