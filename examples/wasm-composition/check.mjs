@@ -5,7 +5,7 @@ assert.equal(WebAssembly.Module.imports(module).length,0);
 const e=(await WebAssembly.instantiate(module,{})).exports,at=e.canvas_pixels()>>>0;
 assert.equal(e.memory.buffer.byteLength,131072);assert.equal(e.canvas_capacity(),16384);
 const allocation=new Uint8Array(e.memory.buffer,at,16384),frames=[],trace=[];
-const opacity=process.argv[3]==='opacity',rounded=process.argv[3]==='rounded',measurement=process.argv[3]==='measurement',hstack=process.argv[3]==='hstack';assert.ok(process.argv[3]===undefined||opacity||rounded||measurement||hstack,'Unknown fixture model');
+const opacity=process.argv[3]==='opacity',rounded=process.argv[3]==='rounded',measurement=process.argv[3]==='measurement',hstack=process.argv[3]==='hstack',vstack=process.argv[3]==='vstack';assert.ok(process.argv[3]===undefined||opacity||rounded||measurement||hstack||vstack,'Unknown fixture model');
 // Frozen row insets from pixel-center circular geometry, not implementation calls.
 const redInsets=[4,2,1,1,0,0,0,0,0,0,0,0,1,1,2,4],greenInsets=[2,1,0,0,0,0,1,2];
 function frame(accent,stride){
@@ -15,14 +15,15 @@ function frame(accent,stride){
   for(let x=0;x<48;x++){
    let rgba=[0,0,0,0];
    if(x>=4&&x<44&&y>=4&&y<36)rgba=opacity?[0,0,255,64]:[0,0,255,255];
-   if(hstack){
-    if(accent&&x>=12&&x<24&&y>=16&&y<24)rgba=[255,0,0,255];
-    if(accent&&x>=28&&x<36&&y>=14&&y<26)rgba=[0,255,0,255];
+   if(hstack||vstack){
+    if(accent&&x>=12&&x<24&&y>=(vstack?11:16)&&y<(vstack?19:24))rgba=[255,0,0,255];
+    if(accent&&x>=28&&x<36&&y>=(vstack?9:14)&&y<(vstack?21:26))rgba=[0,255,0,255];
+    if(vstack&&accent&&x>=14&&x<34&&y>=25&&y<31)rgba=[0,255,0,255];
     if(!accent&&x>=4&&x<44&&y>=4&&y<36)rgba=[255,0,0,255];
    }else if(measurement){
     if(x>=(accent?10:12)&&x<(accent?38:36)&&y>=10&&y<30)rgba=[255,0,0,255];
    }else if(x>=12&&x<36&&y>=12&&y<28&&(!rounded||!accent||(x>=12+redInsets[y-12]&&x<36-redInsets[y-12])))rgba=opacity?[170,0,85,96]:[255,0,0,255];
-   if(!hstack&&accent&&x>=(measurement?17:18)&&x<(measurement?31:30)&&y>=16&&y<24&&(!rounded||(x>=18+greenInsets[y-16]&&x<30-greenInsets[y-16])))rgba=opacity?[73,146,36,112]:[0,255,0,255];
+   if(!hstack&&!vstack&&accent&&x>=(measurement?17:18)&&x<(measurement?31:30)&&y>=16&&y<24&&(!rounded||(x>=18+greenInsets[y-16]&&x<30-greenInsets[y-16])))rgba=opacity?[73,146,36,112]:[0,255,0,255];
    expected.set(rgba,y*stride+x*4);
   }
   expected.fill(0xa5,y*stride+192,(y+1)*stride);

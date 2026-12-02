@@ -161,46 +161,68 @@ extension Never: View {
     @inlinable public static func buildExpression<V:View>(_ view:V)->V { view }
     @inlinable public static func buildBlock<A:View,B:View>(_ a:A,_ b:B)->HStackChildren<A,B> { HStackChildren(a,b) }
 }
-@frozen public struct HStack<A:View,B:View>: View {
+@frozen public struct AxisStack<A:View,B:View>: View {
     public typealias Body = Never
-    public let children:HStackChildren<A,B>, spacing:Int
-    @inlinable public init(spacing:Int=0,@HStackBuilder content:()->HStackChildren<A,B>) {
-        precondition(spacing>=0 && spacing<=16,"HStack spacing outside subset")
-        self.spacing=spacing;self.children=content()
+    public let children:HStackChildren<A,B>, spacing:Int, vertical:Bool
+    @inlinable public init(_ children:HStackChildren<A,B>,spacing:Int,vertical:Bool) {
+        precondition(spacing>=0 && spacing<=16,"Stack spacing outside subset")
+        self.children=children;self.spacing=spacing;self.vertical=vertical
     }
     @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _major(_ size:Size)->Int { vertical ? size.height : size.width }
+    @inlinable public func _cross(_ size:Size)->Int { vertical ? size.width : size.height }
+    @inlinable public func _size(_ major:Int,_ cross:Int)->Size {
+        vertical ? Size(width:cross,height:major) : Size(width:major,height:cross)
+    }
     @inlinable public func _layout(_ proposal:Size)->(Size,Size,Int) {
-        let available=max(0,proposal.width-spacing),firstWidth=available/2,secondWidth=available-firstWidth
-        var a=children.first.sizeThatFits(Size(width:firstWidth,height:proposal.height))
-        var b=children.second.sizeThatFits(Size(width:secondWidth,height:proposal.height))
+        let available=max(0,_major(proposal)-spacing),first=available/2,second=available-first
+        var a=children.first.sizeThatFits(_size(first,_cross(proposal)))
+        var b=children.second.sizeThatFits(_size(second,_cross(proposal)))
         let emptyA=a.width==0 && a.height==0,emptyB=b.width==0 && b.height==0
         var gap=spacing
         if emptyA && emptyB { gap=0 }
         else if emptyA { b=children.second.sizeThatFits(proposal);gap=0 }
         else if emptyB { a=children.first.sizeThatFits(proposal);gap=0 }
-        precondition(a.height<=proposal.height && b.height<=proposal.height && a.width+b.width+gap<=proposal.width,"HStack children exceed proposal")
+        precondition(_major(a)+_major(b)+gap<=_major(proposal),"Stack children exceed major proposal")
         if !emptyA && !emptyB {
-            let width=a.width+b.width+gap,height=max(a.height,b.height),available=width-gap
-            let checkA=children.first.sizeThatFits(Size(width:available/2,height:height))
-            let checkB=children.second.sizeThatFits(Size(width:available-available/2,height:height))
-            precondition(checkA.width==a.width && checkA.height==a.height && checkB.width==b.width && checkB.height==b.height,"HStack unstable equal-offer layout outside subset")
+            let major=_major(a)+_major(b)+gap,cross=max(_cross(a),_cross(b)),available=major-gap
+            let checkA=children.first.sizeThatFits(_size(available/2,cross))
+            let checkB=children.second.sizeThatFits(_size(available-available/2,cross))
+            precondition(checkA.width==a.width && checkA.height==a.height && checkB.width==b.width && checkB.height==b.height,"Stack unstable equal-offer layout outside subset")
         }
         return (a,b,gap)
     }
     @inlinable public func sizeThatFits(_ proposal:Size)->Size {
         let (a,b,gap)=_layout(proposal)
-        return Size(width:a.width+b.width+gap,height:max(a.height,b.height))
+        return _size(_major(a)+_major(b)+gap,max(_cross(a),_cross(b)))
     }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
         let (a,b,gap)=_layout(Size(width:rect.width,height:rect.height))
-        let width=a.width+b.width+gap,height=max(a.height,b.height)
-        let left=rect.x+(rect.width-width)/2,top=rect.y+(rect.height-height)/2
-        let first=Rect(left,top+(height-a.height)/2,a.width,a.height)
-        let second=Rect(left+a.width+gap,top+(height-b.height)/2,b.width,b.height)
+        let size=_size(_major(a)+_major(b)+gap,max(_cross(a),_cross(b)))
+        let left=rect.x+(rect.width-size.width)/2,top=rect.y+(rect.height-size.height)/2
+        let first=vertical ? Rect(left+(size.width-a.width)/2,top,a.width,a.height) : Rect(left,top+(size.height-a.height)/2,a.width,a.height)
+        let second=vertical ? Rect(left+(size.width-b.width)/2,top+a.height+gap,b.width,b.height) : Rect(left+a.width+gap,top+(size.height-b.height)/2,b.width,b.height)
         if first.contains(x,y) { return children.first._pixel(x,y,in:first) }
         if second.contains(x,y) { return children.second._pixel(x,y,in:second) }
         return .clear
     }
+}
+@frozen public struct HStack<A:View,B:View>: View {
+    public let children:HStackChildren<A,B>, spacing:Int
+    @inlinable public init(spacing:Int=0,@HStackBuilder content:()->HStackChildren<A,B>) {
+        precondition(spacing>=0 && spacing<=16,"HStack spacing outside subset")
+        self.spacing=spacing;self.children=content()
+    }
+    @inlinable public var body:AxisStack<A,B> { AxisStack(children,spacing:spacing,vertical:false) }
+    @inlinable public func _layout(_ proposal:Size)->(Size,Size,Int) { body._layout(proposal) }
+}
+@frozen public struct VStack<A:View,B:View>: View {
+    public let children:HStackChildren<A,B>, spacing:Int
+    @inlinable public init(spacing:Int=0,@HStackBuilder content:()->HStackChildren<A,B>) {
+        precondition(spacing>=0 && spacing<=16,"VStack spacing outside subset")
+        self.spacing=spacing;self.children=content()
+    }
+    @inlinable public var body:AxisStack<A,B> { AxisStack(children,spacing:spacing,vertical:true) }
 }
 @frozen public struct FixedFrame<Content:View>: View {
     public typealias Body = Never

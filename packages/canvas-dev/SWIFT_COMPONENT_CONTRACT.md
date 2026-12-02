@@ -33,3 +33,5 @@ Original `RoundedRectangle(cornerRadius: Int).fill(Color)` uses bounded circular
 Original measured `Size`/`sizeThatFits` and Color-only backgrounds drive actual WASM bounds under the [measurement contract](../../examples/wasm-measurement/CONTRACT.md). This is bounded integer proposal propagation, not general native SwiftUI layout negotiation.
 
 The original two-expression HStack builder and conservative measured placement have a separate [HStack contract](../../examples/wasm-hstack/CONTRACT.md). Unsupported unstable mixed-flexibility layouts reject; this is not native general HStack distribution parity.
+
+Shared-axis HStack/VStack now qualify one nested fixed/collapsing composition under the [VStack contract](../../examples/wasm-vstack/CONTRACT.md); cross-axis fixed-size reporting is bounded and is not native layout/overflow conformance.
