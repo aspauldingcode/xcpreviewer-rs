@@ -1,0 +1,143 @@
+{
+  "classification": "actual LLVM/Node WASM uniform padding execution",
+  "host_system": "Linux",
+  "native_runtime_used": false,
+  "phone_used": false,
+  "simulator_used": false,
+  "rows": [
+    {
+      "padding": 0,
+      "config": {
+        "width": 17,
+        "height": 9,
+        "alphas": [
+          8,
+          8,
+          8
+        ],
+        "reverse": 0
+      },
+      "stride": 68,
+      "module_sha256": "32a065c9c44150d9b2a75194195b37288b8a59f84dec3f3cb0b6b4d89f975e90",
+      "allocation_sha256": "8a29b27a32ac13ad179fd238949f0b5d72e57e9b2cbee1b7353f09416926e65a",
+      "image_sha256": "51c7e96415dfeb60eb8fa6e94e091d383c3f0cd9258a2c531231db273711114c",
+      "imports": 0,
+      "invalid_requests": 4,
+      "invalid_unchanged": true,
+      "frozen_native_light_dark_exact": true
+    },
+    {
+      "padding": 1,
+      "config": {
+        "width": 19,
+        "height": 11,
+        "alphas": [
+          8,
+          8,
+          8
+        ],
+        "reverse": 0,
+        "padding": 1
+      },
+      "stride": 76,
+      "module_sha256": "082c528a1d645a05233e436b5ac43734fe44005c70730f5963942ad138aff2dd",
+      "allocation_sha256": "145bd4bfe887a26120aa30d7820e5a7e5d3e2705ca689817f06a631b07057eb0",
+      "image_sha256": "820b4c2abed0919ba2165b02fe92dac476fb49b15264c6223e9f56e530705f7f",
+      "imports": 0,
+      "invalid_requests": 4,
+      "invalid_unchanged": true,
+      "frozen_native_light_dark_exact": true
+    },
+    {
+      "padding": 3,
+      "config": {
+        "width": 23,
+        "height": 15,
+        "alphas": [
+          8,
+          8,
+          8
+        ],
+        "reverse": 0,
+        "padding": 3
+      },
+      "stride": 92,
+      "module_sha256": "9d42f0b5fa09572c354347579a20dc52edfd7836d5d657503385839be1b8a889",
+      "allocation_sha256": "e8907287a792f7a82dd74f5d017b133bdcad61fab9f847a904fa5ddb9edfe49a",
+      "image_sha256": "37b275c4b5a581abd990f50b7652b20e95b467c89a79dff69b3a37702104daaf",
+      "imports": 0,
+      "invalid_requests": 4,
+      "invalid_unchanged": true,
+      "frozen_native_light_dark_exact": true
+    },
+    {
+      "padding": 8,
+      "config": {
+        "width": 33,
+        "height": 25,
+        "alphas": [
+          8,
+          8,
+          8
+        ],
+        "reverse": 0,
+        "padding": 8
+      },
+      "stride": 132,
+      "module_sha256": "0cffa09a1908df175484a8f3fe0a40be04332b86e0eec9e911956e0ef6ff6457",
+      "allocation_sha256": "e9a2e7705d4ad334a87f4185022e2113b99f7faac6d5ddb6931f52e5fc4e7adf",
+      "image_sha256": "5fbdff4e332e45bd0b09dfb608083d7aeee9ea488f302ce9c99c69c108484243",
+      "imports": 0,
+      "invalid_requests": 4,
+      "invalid_unchanged": true,
+      "frozen_native_light_dark_exact": true
+    },
+    {
+      "padding": 31,
+      "config": {
+        "width": 64,
+        "height": 64,
+        "alphas": [
+          8,
+          8,
+          8
+        ],
+        "reverse": 0,
+        "padding": 31
+      },
+      "stride": 256,
+      "module_sha256": "f9cca384dafb4502d4dcaaaed6e99df94a89e5e20f997c216823d056a02995ce",
+      "allocation_sha256": "8291ab7b1d8da03441b00473693991cc9d478035a6eb13c9ff1765eb01002f6d",
+      "image_sha256": "8291ab7b1d8da03441b00473693991cc9d478035a6eb13c9ff1765eb01002f6d",
+      "imports": 0,
+      "invalid_requests": 4,
+      "invalid_unchanged": true
+    },
+    {
+      "padding": 3,
+      "config": {
+        "width": 13,
+        "height": 11,
+        "alphas": [
+          4,
+          4,
+          4
+        ],
+        "reverse": 1,
+        "padding": 3
+      },
+      "stride": 64,
+      "module_sha256": "2c883cf9e01af7685e27d9723f6935041adfe7f6e557e8e57ea164bbe81583be",
+      "allocation_sha256": "69c5f0fe1f9bf4835ed41ad566fa1144a76d2d6673d53a837517c87037eb5460",
+      "image_sha256": "556bd4b6683162e6b2ebcf270cfc127b606244bb23968fcd9faf0b34f52f5a9f",
+      "imports": 0,
+      "invalid_requests": 4,
+      "invalid_unchanged": true
+    }
+  ],
+  "state": "passed",
+  "xcrun_attempted": false,
+  "full_allocation_bytes": 16384,
+  "windows_tested": false,
+  "browser_tested": false
+}
