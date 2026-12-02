@@ -22,6 +22,16 @@ public protocol View {
     func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel
     func sizeThatFits(_ proposal:Size)->Size
 }
+public enum ColorScheme:UInt32 { case light=0, dark=1 }
+public enum EnvironmentKey { case colorScheme }
+@usableFromInline nonisolated(unsafe) var _renderColorScheme:ColorScheme = .light
+@inlinable public var renderColorScheme:ColorScheme { _renderColorScheme }
+@inlinable public func setRenderColorScheme(_ scheme:ColorScheme) { _renderColorScheme=scheme }
+@propertyWrapper @frozen public struct Environment {
+    public let key:EnvironmentKey
+    @inlinable public init(_ key:EnvironmentKey) { self.key=key }
+    @inlinable public var wrappedValue:ColorScheme { _renderColorScheme }
+}
 extension View {
     @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { body._pixel(x,y,in:rect) }
     @inlinable public func sizeThatFits(_ proposal:Size)->Size { body.sizeThatFits(proposal) }
@@ -29,6 +39,23 @@ extension View {
     @inlinable public func padding(_ amount: Int) -> Padding<Self> { Padding(self,amount) }
     @inlinable public func opacity(_ value: Double) -> Opacity<Self> { Opacity(self,value) }
     @inlinable public func background(_ color:Color)->Background<Self> { Background(self,color) }
+    @inlinable public func environment(_ key:EnvironmentKey,_ scheme:ColorScheme)->EnvironmentView<Self> { EnvironmentView(self,key,scheme) }
+}
+@frozen public struct EnvironmentView<Content:View>: View {
+    public typealias Body = Never
+    public let content:Content, key:EnvironmentKey, scheme:ColorScheme
+    @inlinable public init(_ content:Content,_ key:EnvironmentKey,_ scheme:ColorScheme) { self.content=content;self.key=key;self.scheme=scheme }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func sizeThatFits(_ proposal:Size)->Size {
+        let previous=_renderColorScheme;_renderColorScheme=scheme
+        defer { _renderColorScheme=previous }
+        return content.sizeThatFits(proposal)
+    }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        let previous=_renderColorScheme;_renderColorScheme=scheme
+        defer { _renderColorScheme=previous }
+        return content._pixel(x,y,in:rect)
+    }
 }
 extension Never: View {
     public typealias Body = Never

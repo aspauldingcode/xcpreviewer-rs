@@ -1,0 +1,373 @@
+{
+  "host_system": "Darwin",
+  "fixture": "environment",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "8c57af88621db92b6b4aacf60c5e5e6033bef8b2b987f622b6dfa2576994ba1b",
+      "pixel_sha256": "a846549cc320e81b23d1e7ee0e6cf1b14b1ace19bc6ebd6b23a159bb4539a3f5"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "d9ba7f089bb31ab337f8d0335bd452f842d37bf2d147580cae0904d3d5ba45cb",
+      "pixel_sha256": "8998d02b9d6415ee141ef3114899a76d08294e0ce062c4bc4a6cb074f4dcbde7"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "3aaa4ea172740cbec2327c5e6810070d821db783892035eedbcb76d141b9995c",
+      "retained_pixel_sha256": "8998d02b9d6415ee141ef3114899a76d08294e0ce062c4bc4a6cb074f4dcbde7",
+      "failed_source_sha256": "8e226954543ae5e5a41971b15205fc7835bd216050acede1317228c616e82fe5",
+      "diagnostic_category": "Swift compiler missing member",
+      "bounded_diagnostic_sha256": "17f0b05ea0efcc1e68afd5774024f0218c21a05ddfa9f2c05c4e2c8071581eed",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:17:41: error: value of type 'Color' has no member 'font'\n15 |     @Environment(.colorScheme) private var scheme: ColorScheme\n16 |     var body: some View {\n17 |         if scheme == .dark { Color.blue.font(1) } else { Color.green }\n   |                                         `- error: value of type 'Color' has no member 'font'\n18 |     }\n19 | }\n"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "3aaa4ea172740cbec2327c5e6810070d821db783892035eedbcb76d141b9995c",
+      "retained_pixel_sha256": "8998d02b9d6415ee141ef3114899a76d08294e0ce062c4bc4a6cb074f4dcbde7",
+      "failed_source_sha256": "4e93f24252fc516d340402e3ac51f8a6f0d61107d24f9157ca915b98ca27a1d3",
+      "diagnostic_category": "WASM unreachable trap before acceptance",
+      "bounded_diagnostic_sha256": "6bd0b82ab3774d8e79f8c8814145938c72c73de7cc45bc4975d686a6148d968d",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-d0a22502:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-d0a22502:wasm-function[17]:0x40c)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-d0a22502:wasm-function[16]:0x3e7)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v24.22.1\n"
+    },
+    {
+      "name": "unsupported environment key compiler rejection",
+      "retained_module_sha256": "3aaa4ea172740cbec2327c5e6810070d821db783892035eedbcb76d141b9995c",
+      "retained_pixel_sha256": "8998d02b9d6415ee141ef3114899a76d08294e0ce062c4bc4a6cb074f4dcbde7",
+      "failed_source_sha256": "8e146adc85bb8e96f77c1cf2aeb21afcb4b8b5752b4316062215cb5310493b07",
+      "diagnostic_category": "Swift compiler unsupported environment key",
+      "bounded_diagnostic_sha256": "2fdcba7054a4bdd293f69c3fc1878d0a3feba916483d72054a1676a7b0c581ed",
+      "bounded_diagnostic_redacted": "Tool failed: locale) private var scheme: ColorScheme\n   |                   `- error: type 'EnvironmentKey' has no member 'locale'\n16 |     var body: some View {\n17 |         if scheme == .dark { Color.blue } else { Color.green }\n\n<build>/Input.swift:21:19: error: type 'EnvironmentKey' has no member 'locale'\n19 | }\n20 | private struct AccentView: View {\n21 |     @Environment(.locale) private var scheme: ColorScheme\n   |                   `- error: type 'EnvironmentKey' has no member 'locale'\n22 |     let visible: Bool\n23 |     var body: some View {\n\n<build>/Input.swift:34:19: error: type 'EnvironmentKey' has no member 'locale'\n32 | }\n33 | private struct FixedSchemeView: View {\n34 |     @Environment(.locale) private var scheme: ColorScheme\n   |                   `- error: type 'EnvironmentKey' has no member 'locale'\n35 |     var body: some View {\n36 |         if scheme == .dark {\n\n<build>/Input.swift:9:44: error: type 'EnvironmentKey' has no member 'locale'\n 7 |             RootFill()\n 8 |             AccentView(visible: showAccent)\n 9 |             FixedSchemeView().environment(.locale, .dark)\n   |                                            `- error: type 'EnvironmentKey' has no member 'locale'\n10 |                 .environment(.locale, .light).background(Color(Pixel(255,255,0)))\n11 |         }.padding(4)\n\n<build>/Input.swift:10:31: error: type 'EnvironmentKey' has no member 'locale'\n 8 |             AccentView(visible: showAccent)\n 9 |             FixedSchemeView().environment(.locale, .dark)\n10 |                 .environment(.locale, .light).background(Color(Pixel(255,255,0)))\n   |                               `- error: type 'EnvironmentKey' has no member 'locale'\n11 |         }.padding(4)\n12 |     }\n"
+    },
+    {
+      "name": "unsupported colorScheme value compiler rejection",
+      "retained_module_sha256": "3aaa4ea172740cbec2327c5e6810070d821db783892035eedbcb76d141b9995c",
+      "retained_pixel_sha256": "8998d02b9d6415ee141ef3114899a76d08294e0ce062c4bc4a6cb074f4dcbde7",
+      "failed_source_sha256": "96b2881cd90b4c068a26273f34635d1517c04ba0fff32f19ce67cc987c03b78a",
+      "diagnostic_category": "Swift compiler environment value type rejection",
+      "bounded_diagnostic_sha256": "2e47abeb03559050d517aaf9f195b70287c21a8fd51e03b9c2d754f8ad92a44e",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:9:57: error: cannot convert value of type 'Int' to expected argument type 'ColorScheme'\n 7 |             RootFill()\n 8 |             AccentView(visible: showAccent)\n 9 |             FixedSchemeView().environment(.colorScheme, 1)\n   |                                                         `- error: cannot convert value of type 'Int' to expected argument type 'ColorScheme'\n10 |                 .environment(.colorScheme, .light).background(Color(Pixel(255,255,0)))\n11 |         }.padding(4)\n"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "a846549cc320e81b23d1e7ee0e6cf1b14b1ace19bc6ebd6b23a159bb4539a3f5",
+      "instance_generation": 3
+    }
+  ],
+  "key_path_probe": {
+    "state": "compiler-rejected",
+    "source_sha256": "39d4d8ae75021e731a3df4ef2499c4be0a283a6a831ee70816732df091373d77",
+    "bounded_diagnostic_sha256": "befac0f884cd5282534f7eb87ab56c51062f4be816c2bb4fd735366c3c41497a",
+    "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:2:91: error: cannot use key path in embedded Swift [#EmbeddedRestrictions]\n 1 | private struct TraitProbe { var dark: Bool }\n 2 | private func readTrait(_ dark: Bool) -> Bool { let values=TraitProbe(dark:dark); let path=\\TraitProbe.dark; return values[keyPath:path] }\n   |                                                                                           `- error: cannot use key path in embedded Swift [#EmbeddedRestrictions]\n 3 | // Original single-worker component; not a SwiftUI or private Canvas implementation.\n 4 | import CanvasPixels\n\n[#EmbeddedRestrictions]: <https://docs.swift.org/compiler/documentation/diagnostics/embedded-restrictions>\n",
+    "scope": "Selected Embedded compiler rejects native key-path syntax; explicit original typed selector used instead"
+  },
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-theme-v1",
+    "dark_pixel_sha256": "6492a58432bcdf20d3889c474e25d7fb741b07af68bbd73d13885d3a845e791a",
+    "module_sha256": "290bd3d56aeddaeaa0144a0804e293771771a13a79088e345810325370b83f2e",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "a846549cc320e81b23d1e7ee0e6cf1b14b1ace19bc6ebd6b23a159bb4539a3f5",
+    "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+    "source_sha256": "8c57af88621db92b6b4aacf60c5e5e6033bef8b2b987f622b6dfa2576994ba1b",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "8448ac775ad18bad91cb430bf1044376c633fadbf98118b3fbe69d436d6796f3",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "290bd3d56aeddaeaa0144a0804e293771771a13a79088e345810325370b83f2e",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 197,
+        "allocation_sha256": "197a8030c92ad49824b665a63d3d2e687d3df8f9fec499a2b33ecdd5e467983c"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 256,
+        "allocation_sha256": "f666dfa2b944ca6e66131c809cd00d51ed6aae92cad29fc0021bc6f200cff2a9"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "537baf1d49b3798a351197eb7b896ab3c1a706a696defcdea5302a66ab79fd78"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 197,
+        "allocation_sha256": "e6eff0e46bb782400d0b400d089f6658273a3a600eb291b4175dd5eb88a641f6"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 256,
+        "allocation_sha256": "d17382689e8fe027992a36d6070bef71c48bd1dcdb95a25fec06e9ad732a4cc7"
+      },
+      {
+        "accent": false,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "6bbaefd0ea86e2e195f07e023919a07bcf16f13884d17660b7b35572b59fcc0d"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "537baf1d49b3798a351197eb7b896ab3c1a706a696defcdea5302a66ab79fd78"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "537baf1d49b3798a351197eb7b896ab3c1a706a696defcdea5302a66ab79fd78"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "9f9b3580f24e240711362b7f443a8e685e424aa8983c38255efd90a43b135b1d"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 197,
+        "allocation_sha256": "afc0c971c97a7535ecaa04a2c728704cda7a72654e344d9e4ffa9467f87e9864"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 256,
+        "allocation_sha256": "700d0802af3f853db3c7848e8b8f0782204e89b260f2663b6c129f80494860c4"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "9f9b3580f24e240711362b7f443a8e685e424aa8983c38255efd90a43b135b1d"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "9f9b3580f24e240711362b7f443a8e685e424aa8983c38255efd90a43b135b1d"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 8,
+        "expected_revision": 2,
+        "result": 0,
+        "value": 0,
+        "revision": 2,
+        "sequence": 8,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 9,
+        "expected_revision": 2,
+        "result": 0,
+        "value": 0,
+        "revision": 2,
+        "sequence": 9,
+        "pressed": 0
+      }
+    ],
+    "schemes": [
+      {
+        "scheme": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "scheme": 0,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "scheme": 1,
+        "state": [
+          0,
+          2,
+          7,
+          0
+        ]
+      },
+      {
+        "scheme": 0,
+        "state": [
+          0,
+          2,
+          8,
+          1
+        ]
+      },
+      {
+        "scheme": 1,
+        "state": [
+          0,
+          2,
+          8,
+          1
+        ]
+      },
+      {
+        "scheme": 0,
+        "state": [
+          0,
+          2,
+          9,
+          0
+        ]
+      }
+    ],
+    "invalid_render_no_write": 68,
+    "invalid_scheme_no_mutation": true,
+    "scope": "Original typed-selector Environment property wrapper, scoped colorScheme measurement/render restoration and state-preserving root traits; not SwiftUI key-path/environment/native color parity"
+  }
+}

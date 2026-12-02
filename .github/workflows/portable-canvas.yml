@@ -2,7 +2,7 @@ name: Portable Canvas Linux subset
 on:
   push:
     branches: [master]
-    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'packages/libreui/**', 'examples/wasm-composition/**', 'examples/wasm-optional/**', 'examples/wasm-opacity/**', 'examples/wasm-rounded/**', 'examples/wasm-measurement/**', 'examples/wasm-hstack/**', 'examples/wasm-vstack/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', 'examples/wasm-counter/**', '.github/workflows/portable-canvas.yml']
+    paths: ['packages/canvas-dev/**', 'packages/wasm-input-core/**', 'packages/libreui/**', 'examples/wasm-composition/**', 'examples/wasm-optional/**', 'examples/wasm-opacity/**', 'examples/wasm-rounded/**', 'examples/wasm-measurement/**', 'examples/wasm-hstack/**', 'examples/wasm-vstack/**', 'examples/wasm-environment/**', 'tools/re/**', 'canvas.py', 'component.py', 'examples/canvas-primary.swift', 'examples/wasm-counter/**', '.github/workflows/portable-canvas.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
           /usr/bin/python3 -m py_compile component.py packages/canvas-dev/component_session.py packages/wasm-input-core/build.py
           node --check packages/wasm-input-core/admit.mjs
           node --check examples/wasm-counter/check.mjs
+          node --check examples/wasm-environment/check.mjs
           node --check packages/canvas-dev/app.js
           node --check packages/wasm-input-core/browser/worker.js
           node --check packages/wasm-input-core/browser/app.js
@@ -71,6 +72,8 @@ jobs:
         run: /usr/bin/python3 tools/re/wasm-composition-check.py --fixture hstack --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-hstack-result.json
       - name: Original shared-axis nested Swift stacks
         run: /usr/bin/python3 tools/re/wasm-composition-check.py --fixture vstack --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-vstack-result.json
+      - name: Original typed color-scheme environment and scope restoration
+        run: /usr/bin/python3 tools/re/wasm-composition-check.py --fixture environment --require-linux --clang /usr/lib/llvm-18/bin/clang --wasm-ld /usr/lib/llvm-18/bin/wasm-ld --output /tmp/wasm-environment-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,6 +89,7 @@ jobs:
             /tmp/wasm-measurement-result.json
             /tmp/wasm-hstack-result.json
             /tmp/wasm-vstack-result.json
+            /tmp/wasm-environment-result.json
             /tmp/portable-padding-result.json
             /tmp/portable-source-result.json
             /tmp/portable-linux-result.json
