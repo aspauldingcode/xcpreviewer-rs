@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:27:40.331943+00:00",
+  "updated_at": "2026-12-02T10:06:48.844061+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Uniform .padding(P) now produces transparent border pixels inside the bounded WASM renderer. Actual Mac and Ubuntu execution passes full-allocation, invalid-write, source hot-reload and failure-restoration controls without native runtime helpers. Opaque reference extents match an explicit offline SDK27.2 ImageRenderer oracle in Light/Dark. Browser/input/state/general SwiftUI remain unfinished; existing native demos preserved.",
+  "current_focus": "Actual browser WASM padding now passes complete pixel readback, source change/failure/restoration and imported-module rejection with native routes denied. Direct canvas PNG exports match exact1x/2x backing pixels; pointer click sends no native request. A separate read-only bounded preview is delivered. This is not general SwiftUI, portable app input/state or native Retina; existing native demos preserved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "title": "Browser WASM preview verified with native routes denied",
+      "detail": "Actual browser WASM padding now passes complete pixel readback, source change/failure/restoration and imported-module rejection with native routes denied. Direct canvas PNG exports match exact1x/2x backing pixels; pointer click sends no native request. A separate read-only bounded preview is delivered. This is not general SwiftUI, portable app input/state or native Retina; existing native demos preserved."
+    },
     {
       "date": "2026-12-01",
       "title": "Uniform padding now renders inside WASM",
