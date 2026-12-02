@@ -1,0 +1,5 @@
+# Original rounded rectangle runtime evidence
+
+The [contract](../../../examples/wasm-rounded/CONTRACT.md) declares bounded circular pixel-center binary coverage. Actual MacSwift6.3 and UbuntuSwift6.4.3 separate module/client compilation executes zero-import WASM: runtime radius6→0, radius12 clamped4,8whole16384-byte allocations/32invalid-render no-write/8event rows and8real source-watch stages. Negative/above20 radius traps and non-Color fill/compiler/padding failures retain accepted frame/module; restore and watcher join pass. Independent frozen row masks agree with all pixels. All8allocation hashes/8event rows agree across hosts; module bytes unqualified.
+
+Linux run46924930843 atfe0a1814 succeeds, including prior source/component/optional/opacity/counter/portable regressions. Four component unit controls pass locally. No new browser or native oracle was run; no native SwiftUI antialias/layout/shape hit-test, full framework, Windows or Omarchy claim. Existing user source/services/deliveries were preserved; generated binaries stay private.
