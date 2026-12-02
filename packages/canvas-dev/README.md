@@ -105,3 +105,11 @@ Catalyst task/Reset/schedule input has [declared scope](CATALYST_INPUT_CONTRACT.
 Settings Notifications/Offline switches have [native Light/Dark and browser Dark/Fit evidence](../../research/evidence/libre-canvas-catalyst-settings-input/README.md). The qualified fresh Settings service is port57960; older57958 remains a snapshot service. Slider/drag input stays unsupported. Native switches can require capture-only settling for exact pixel restoration; no continuous animation stream is claimed.
 
 Persistent Catalyst source/config replacement and real compiler-failure last-good retention have [direct native lifecycle coverage](CATALYST_LIFECYCLE_CONTRACT.md) on an owned Tasks copy. Tracked host streams, work/FIFOs, watcher and controller cleanup are asserted; forced-startup failure, exhaustive resources and long-running stress remain open.
+
+Watch the original project while editing only in your external editor:
+
+```sh
+python3 canvas.py /path/to/Test.xcodeproj --native-factory RootView --platform catalyst --read-only
+```
+
+Source is visibly read-only in the browser and valid source-save requests return403; external edits still trigger native rebuilds and last-good failure recovery. Existing commands remain editable by default. [Contract](SOURCE_ACCESS_CONTRACT.md). New local original-project preview: port57964. The separate editable owned-copy preview57962 remains available.

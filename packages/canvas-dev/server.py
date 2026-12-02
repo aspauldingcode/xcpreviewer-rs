@@ -44,10 +44,11 @@ def native_controller(wait_seconds=0,cancelled=None):
 
 class Session:
     def __init__(self, source, work, *, factory=None, interactive=False, width=600, height=400, extra_sources=None, project=None, title=None,
-                 clang=None, wasm_ld=None, node=None, debounce=.2, platform='macos', ios_device=None):
+                 clang=None, wasm_ld=None, node=None, debounce=.2, platform='macos', ios_device=None, read_only=False):
         self.source = Path(source).resolve(strict=True)
         self.work = Path(work).resolve(); self.work.mkdir(parents=True, exist_ok=True)
         self.factory, self.width, self.height = factory, width, height
+        self.read_only=bool(read_only)
         if platform not in ['macos','ios','catalyst']:raise ValueError('Unsupported platform')
         if platform=='ios' and (not factory or not ios_device):raise ValueError('iOS requires a factory and an explicitly selected physical device')
         if platform=='catalyst' and (not factory or ios_device):raise ValueError('Catalyst requires a factory and no device identifier')
@@ -96,6 +97,7 @@ class Session:
             value['devices'] = list(self.devices.values())
             value['protocol_version'] = 1
             value['platform'] = self.platform
+            value['source_editable'] = not self.read_only
             value['execution'] = describe_backend(self.factory,self.platform,self.interactive)
             value['can_capture_current'] = self.platform in ['macos','catalyst'] and self.host is not None
             value['project'] = {k:self.project[k] for k in ['name','target','scope']} if self.project else None
@@ -152,6 +154,7 @@ class Session:
             return dict(self.config)
 
     def save(self, text, expected):
+        if self.read_only:raise PermissionError('Source is read-only; edit it in your editor. File changes still refresh the preview.')
         if not isinstance(text, str) or len(text.encode('utf-8')) > MAX_SOURCE:
             raise ValueError('Source must be UTF-8 text of at most 1 MiB')
         with self.lock:
@@ -513,6 +516,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self.server.session.refresh(); self.reply(200, {'ok':True})
             else:
                 self.reply(404, {'error':'Not found'})
+        except PermissionError as error:
+            self.reply(403, {'error':str(error)})
         except FileExistsError as error:
             self.reply(409, {'error':str(error)})
         except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
@@ -562,6 +567,7 @@ def main():
     p.add_argument('--clang', default=default_clang)
     p.add_argument('--wasm-ld', default=default_ld); p.add_argument('--node', default=shutil.which('node'))
     p.add_argument('--backend',choices=['auto','portable','native'],default='auto',help='Execution backend; portable is currently the bounded WASM subset')
+    p.add_argument('--read-only',action='store_true',help='Watch selected source/project while rejecting browser saves')
     p.add_argument('--native-factory', help='SwiftUI factory or zero-argument View constructor; Mac live host, local Catalyst or physical iOS snapshot')
     p.add_argument('--width', type=int, default=600); p.add_argument('--height', type=int, default=400)
     p.add_argument('--target'); p.add_argument('--title')
@@ -585,7 +591,7 @@ def main():
         title=match.group(1) if match else source.stem
     session = Session(source, work, factory=a.native_factory, interactive=a.interactive and bool(a.native_factory), width=a.width, height=a.height,
                       extra_sources=extra_sources,project=project,title=title,
-                      clang=a.clang, wasm_ld=a.wasm_ld, node=a.node,platform=native_target,ios_device=a.ios_device)
+                      clang=a.clang, wasm_ld=a.wasm_ld, node=a.node,platform=native_target,ios_device=a.ios_device,read_only=a.read_only)
     decoder = None
     if a.native_factory:
         target = work/'decoder'; target.mkdir(parents=True, exist_ok=True)
