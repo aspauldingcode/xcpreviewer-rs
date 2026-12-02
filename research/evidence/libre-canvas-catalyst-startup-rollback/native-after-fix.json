@@ -1,0 +1,98 @@
+{
+  "classification": "actual local public Catalyst source/config lifecycle and native compiler failure",
+  "phone_used": false,
+  "simulator_used": false,
+  "browser_tested": false,
+  "forced_startup_hang_tested": false,
+  "state": "passed",
+  "trace": [
+    {
+      "stage": "initial-light2x",
+      "generation": 1,
+      "revision": 1,
+      "host_identity": "ebd48dc0de4f2717d7287d6fedd495c8",
+      "source_sha256": "a736629a50207ffcf5edff70a03da3d0a573e39321544f224010ffb3338f1017",
+      "pixels_sha256": "0a35187b2c975e7596fff666eef02f605562b219e136ccc0b14001f2c558ae1c",
+      "extent": [
+        780,
+        1688
+      ],
+      "scheme": "light",
+      "target": "arm64-apple-ios27.0-macabi",
+      "sdk": "27.2"
+    },
+    {
+      "stage": "compiler-failure",
+      "frame_and_revision_retained": true,
+      "old_host_retained": true,
+      "input_rejected": true,
+      "generation": 2,
+      "error_contains_compiler_marker": true
+    },
+    {
+      "stage": "source-replacement",
+      "generation": 3,
+      "revision": 2,
+      "host_identity": "901a142ac1c8cdc6e861346f27ad276f",
+      "source_sha256": "cc997b2256bb0535efc9114241098130182c678c04917fc3caa6d8be59ec503e",
+      "pixels_sha256": "f8bfe43998ca956238516daf5167792b6455ab0b4b2da5f66b18c0c80a44b464",
+      "extent": [
+        780,
+        1688
+      ],
+      "scheme": "light",
+      "target": "arm64-apple-ios27.0-macabi",
+      "sdk": "27.2",
+      "previous_host_cleanup": {
+        "normal_helper_exit": 0,
+        "owned_native_executable_absent": true,
+        "work_and_fifos_removed": true,
+        "streams_closed": true
+      }
+    },
+    {
+      "stage": "config-dark1x",
+      "generation": 4,
+      "revision": 3,
+      "host_identity": "edf6a5fd20355950d7a97cca6a0ed901",
+      "source_sha256": "cc997b2256bb0535efc9114241098130182c678c04917fc3caa6d8be59ec503e",
+      "pixels_sha256": "3a8c863982cb92cd1bd589af55822c8ffbea8d955213bac75032ca7d1d822508",
+      "extent": [
+        390,
+        844
+      ],
+      "scheme": "dark",
+      "target": "arm64-apple-ios27.0-macabi",
+      "sdk": "27.2",
+      "previous_host_cleanup": {
+        "normal_helper_exit": 0,
+        "owned_native_executable_absent": true,
+        "work_and_fifos_removed": true,
+        "streams_closed": true
+      }
+    }
+  ],
+  "original_fixture_unchanged": true,
+  "final_host_cleanup": [
+    {
+      "normal_helper_exit": 0,
+      "owned_native_executable_absent": true,
+      "work_and_fifos_removed": true,
+      "streams_closed": true
+    },
+    {
+      "normal_helper_exit": 0,
+      "owned_native_executable_absent": true,
+      "work_and_fifos_removed": true,
+      "streams_closed": true
+    },
+    {
+      "normal_helper_exit": 0,
+      "owned_native_executable_absent": true,
+      "work_and_fifos_removed": true,
+      "streams_closed": true
+    }
+  ],
+  "watcher_joined": true,
+  "controller_reacquired": true
+}

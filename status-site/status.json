@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:59:52.517255+00:00",
+  "updated_at": "2026-12-02T04:09:54.359885+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Persistent Catalyst source/config lifecycle tested on disposable Tasks: real compile failure retains last-good frame/revision/live host; valid source and Dark1x changes replace native hosts and retire owned work/FIFOs/streams. Watcher joins and controller releases. No delivered demo/phone change; forced-startup failure and full resource closure remain open.",
+  "current_focus": "Fixed Catalyst prelaunch rollback: acquired log/FIFO streams and descriptors now close on setup/launch exceptions, only created FIFOs are removed, existing files survive. Five real-POSIX fault controls pass; fresh SDK27.2 native lifecycle passes after the constructor change. Delivered demos untouched; hung native startup/kill escalation still unqualified.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Native host prelaunch resource rollback fixed",
+      "detail": "Fixed Catalyst prelaunch rollback: acquired log/FIFO streams and descriptors now close on setup/launch exceptions, only created FIFOs are removed, existing files survive. Five real-POSIX fault controls pass; fresh SDK27.2 native lifecycle passes after the constructor change. Delivered demos untouched; hung native startup/kill escalation still unqualified."
+    },
     {
       "date": "2026-12-01",
       "title": "Persistent UIKit source/config cleanup qualified",

@@ -10,15 +10,24 @@ class CatalystHost(NativeHost):
         self.identity=secrets.token_hex(16);self.work=Path(work);self.work.mkdir(parents=True,exist_ok=True)
         self.lock=threading.Lock();self.sequence=0;self.buffer=b'';self.logs=[];self.closed=False;self.native_pid=None
         self.width,self.height,self.scale=width,height,scale
-        self.stderr=(self.work/'stderr.log').open('wb')
-        for name in ['commands.fifo','replies.fifo']:os.mkfifo(self.work/name)
-        input_fd=os.open(self.work/'commands.fifo',os.O_RDWR|os.O_NONBLOCK)
-        output_fd=os.open(self.work/'replies.fifo',os.O_RDWR|os.O_NONBLOCK)
+        self.stderr=None;streams=[];created=[];input_fd=output_fd=None
         try:
+            # Never overwrite a previous owner's log or remove its existing FIFO.
+            self.stderr=(self.work/'stderr.log').open('xb');streams.append(self.stderr)
+            for name in ['commands.fifo','replies.fifo']:
+                path=self.work/name;os.mkfifo(path);created.append(path)
+            input_fd=os.open(self.work/'commands.fifo',os.O_RDWR|os.O_NONBLOCK)
+            output_fd=os.open(self.work/'replies.fifo',os.O_RDWR|os.O_NONBLOCK)
+            stdin=os.fdopen(input_fd,'wb',buffering=0);input_fd=None;streams.append(stdin)
+            stdout=os.fdopen(output_fd,'rb',buffering=0);output_fd=None;streams.append(stdout)
             self.process=subprocess.Popen(['/usr/bin/open','-n','-W','--stdin',str(self.work/'commands.fifo'),'--stdout',str(self.work/'replies.fifo'),'--stderr',str(self.work/'native.log'),str(self.executable.parents[2]),'--args',str(width),str(height),str(scale),str(self.work)],stdout=subprocess.DEVNULL,stderr=self.stderr,start_new_session=True)
-            self.process.stdin=os.fdopen(input_fd,'wb',buffering=0);self.process.stdout=os.fdopen(output_fd,'rb',buffering=0)
+            self.process.stdin=stdin;self.process.stdout=stdout
         except BaseException:
-            os.close(input_fd);os.close(output_fd);self.stderr.close();raise
+            for stream in reversed(streams):stream.close()
+            for fd in [input_fd,output_fd]:
+                if fd is not None:os.close(fd)
+            for path in reversed(created):path.unlink(missing_ok=True)
+            raise
 
     def request(self,action,**values):
         with self.action_lock:
