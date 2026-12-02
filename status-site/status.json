@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:11:43.060701+00:00",
+  "updated_at": "2026-12-02T06:27:40.331943+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Architecture requirement clarified: the product must execute preview rendering, state and input inside WASM on every host, including macOS, without Xcode or background native apps. Current AppKit/UIKit demos remain explicit reference bridges; their forwarded native input does not satisfy isolation. Full browser-only SwiftUI and all-host parity remain unfinished. No runtime change or new sandbox verification in this update.",
+  "current_focus": "Uniform .padding(P) now produces transparent border pixels inside the bounded WASM renderer. Actual Mac and Ubuntu execution passes full-allocation, invalid-write, source hot-reload and failure-restoration controls without native runtime helpers. Opaque reference extents match an explicit offline SDK27.2 ImageRenderer oracle in Light/Dark. Browser/input/state/general SwiftUI remain unfinished; existing native demos preserved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "Uniform padding now renders inside WASM",
+      "detail": "Uniform .padding(P) now produces transparent border pixels inside the bounded WASM renderer. Actual Mac and Ubuntu execution passes full-allocation, invalid-write, source hot-reload and failure-restoration controls without native runtime helpers. Opaque reference extents match an explicit offline SDK27.2 ImageRenderer oracle in Light/Dark. Browser/input/state/general SwiftUI remain unfinished; existing native demos preserved."
+    },
     {
       "date": "2026-12-01",
       "title": "WASM isolation required on macOS as well as other hosts",
