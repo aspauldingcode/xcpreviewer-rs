@@ -2,7 +2,7 @@
 
 ## 2026-12-02 — original two-child HStack
 
-Original LibreUI HStack measures/centers two typed children inside WASM, preserves spacing for a fixed unequal-size group, removes spacing and reoffers the full proposal when one child disappears. Stability checks reject unsupported mixed fixed/flexible layouts. Mac passes8whole allocations/32invalid-render/8event rows/10real watcher stages, including spacing/proposal/unstable-layout traps and builder arity/compiler rejection, last-good retention, restore/join;4component tests pass. Linux is pending. This is a conservative original fitting model, not native general HStack distribution or a new browser campaign. [Contract](examples/wasm-hstack/CONTRACT.md).
+Original LibreUI HStack measures/centers two typed children inside WASM, preserves spacing for a fixed unequal-size group, removes spacing and reoffers the full proposal when one child disappears. Stability checks reject unsupported mixed fixed/flexible layouts. Mac passes8whole allocations/32invalid-render/8event rows/10real watcher stages, including spacing/proposal/unstable-layout traps and builder arity/compiler rejection, last-good retention, restore/join;4component tests pass. Actual Ubuntu run46963331292 passes all10stages and prior subset regressions; source/library hashes,8whole allocation hashes and8event rows agree with Mac. This is a conservative original fitting model, not native general HStack distribution or a new browser campaign. [Contract](examples/wasm-hstack/CONTRACT.md).
 
 ## 2026-12-02 — measured view size and Color background
 
