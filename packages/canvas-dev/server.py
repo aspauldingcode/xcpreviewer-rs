@@ -83,6 +83,9 @@ class Session:
         self.blobs = {}
 
     def read_source(self):
+        if self.project and self.project.get('format')=='libre-canvas.json':
+            if not self.source.is_file() or self.source.resolve()!=self.source:
+                raise ValueError('Portable source must retain its selected regular-file identity')
         with self.source.open('rb') as stream:
             data = stream.read(MAX_SOURCE + 1)
         if len(data) > MAX_SOURCE:
@@ -116,6 +119,7 @@ class Session:
         project=self.project
         if project:
             manifest=Path(project['manifest'])
+            if not manifest.is_file():raise ValueError('Project manifest must remain a regular file')
             with manifest.open('rb') as stream:manifest_bytes=stream.read(MAX_SOURCE+1)
             if len(manifest_bytes)>MAX_SOURCE:raise ValueError('Project manifest exceeds 1 MiB')
             primary,extra_sources,project=resolve_source(manifest.parent,self.factory,project['target'])

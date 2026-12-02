@@ -41,6 +41,21 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):resolve_source(directory,None)
             manifest.unlink();os.mkfifo(manifest)
             with self.assertRaises(ValueError):resolve_source(manifest,None)
+    def test_live_nonregular_and_replaced_source_reject_before_reads(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name).resolve();source,manifest,value=self.fixture(root);primary,extras,metadata=resolve_source(root,None)
+            session=Session(primary,root/'work',project=metadata)
+            try:
+                manifest.unlink();os.mkfifo(manifest)
+                with self.assertRaisesRegex(ValueError,'regular file'):session.read_inputs()
+                manifest.unlink();manifest.write_text(json.dumps(value));source.unlink();os.mkfifo(source)
+                with self.assertRaisesRegex(ValueError,'regular-file'):session.read_source()
+                source.unlink();outside=root.parent/(root.name+'-outside.swift')
+                try:
+                    outside.write_text('outside');source.symlink_to(outside)
+                    with self.assertRaisesRegex(ValueError,'identity'):session.read_source()
+                finally:outside.unlink(missing_ok=True)
+            finally:session.close()
     def test_manifest_digest_changes_and_pinned_retarget_failure(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name).resolve();source,manifest,value=self.fixture(root);primary,extras,metadata=resolve_source(root,None)
