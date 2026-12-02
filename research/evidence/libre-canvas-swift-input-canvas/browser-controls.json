@@ -1,0 +1,93 @@
+{
+  "observed_at": "2026-12-02T11:14:04.731238+00:00",
+  "classification": "Actual production Canvas browser app and original Swift component worker on pinned bundle fixture",
+  "abi": "swift-input-v1",
+  "module_sha256": "01ad7458c9cf51fffa68a5f7ed4f6f51e8855d9ad6c3a114ef440e51e5533d35",
+  "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+  "initial_scale": 2,
+  "persistent_state": [
+    {
+      "phase": "first click",
+      "value": 1,
+      "revision": 1,
+      "sequence": 2
+    },
+    {
+      "phase": "pause and click",
+      "value": 1,
+      "revision": 1,
+      "sequence": 2
+    },
+    {
+      "phase": "resume and click",
+      "value": 0,
+      "revision": 2,
+      "sequence": 4
+    }
+  ],
+  "failure_controls": [
+    {
+      "input": "valid imported module",
+      "diagnostic": "Component host imports forbidden",
+      "last_good_value": 0,
+      "last_good_revision": 2,
+      "last_good_sequence": 4,
+      "png_all_channels_retained": true,
+      "input_disabled": true
+    },
+    {
+      "input": "valid original module but false initial pixel hash",
+      "diagnostic": "Component initial pixels differ from build",
+      "last_good_value": 1,
+      "last_good_revision": 1,
+      "last_good_sequence": 2,
+      "png_all_channels_retained": true
+    }
+  ],
+  "recovery_click": {
+    "value": 1,
+    "revision": 1,
+    "sequence": 2
+  },
+  "one_x_new_instance": {
+    "width": 48,
+    "height": 40,
+    "value": 0,
+    "revision": 0,
+    "sequence": 0
+  },
+  "one_x_click": {
+    "value": 1,
+    "revision": 1,
+    "sequence": 2
+  },
+  "final_delivered_click": {
+    "width": 96,
+    "height": 80,
+    "value": 1,
+    "revision": 1,
+    "sequence": 2,
+    "pressed": 0,
+    "live_host_id": ""
+  },
+  "pinned_source_watch": false,
+  "source_save_rejected": 403,
+  "fixture_mutation_disabled": 403,
+  "old_stateless_regression": {
+    "width": 46,
+    "height": 30,
+    "module_sha256": "92c1fbc46206f10eec35ff8d6d259f4efd118d660acfd2ae0577b38d82f59b8b",
+    "abi": "",
+    "native_host_id": "",
+    "full_png_equal": true
+  },
+  "dom_pointer_trust_flag_recorded": false,
+  "actual_browser_pointer_actions": true,
+  "console_errors_or_warnings_observed": [],
+  "native_retina": false,
+  "adaptive_swiftui_appearance_tested": false,
+  "source_hot_reload_integrated": false,
+  "private_input_parity": false,
+  "linux_browser_tested": false,
+  "windows_tested": false
+}

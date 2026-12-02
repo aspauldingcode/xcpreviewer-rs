@@ -1,0 +1,43 @@
+{
+  "disposable_component": {
+    "native_controller_calls": 0,
+    "native_host_calls": 0,
+    "native_requests": [],
+    "component_worker_gets": 6
+  },
+  "delivered_component": {
+    "native_controller_calls": 0,
+    "native_host_calls": 0,
+    "native_requests": [
+      "/api/input",
+      "/api/capture-current",
+      "/api/recapture",
+      "/capture-worker.js",
+      "/canvas-frame.wasm"
+    ],
+    "component_worker_gets": 1
+  },
+  "denied_native_requests_are_deliberate_test_inputs": true,
+  "disposable_servers_stopped": [
+    {
+      "pid": 71790,
+      "identity_checked": true,
+      "exit_code": 0,
+      "port": 59158
+    },
+    {
+      "pid": 72939,
+      "identity_checked": true,
+      "exit_code": 0,
+      "port": 59159
+    }
+  ],
+  "disposable_tabs_closed": [
+    11,
+    12
+  ],
+  "previous_delivered_services_changed": false,
+  "user_project_changed": false,
+  "phone_used": false,
+  "simulator_used": false
+}
