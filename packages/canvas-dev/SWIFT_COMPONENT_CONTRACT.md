@@ -27,3 +27,5 @@ Appearance/presentation updates for this ABI stay on the accepted worker and sha
 `--view-library` adds the separately compiled original LibreUI module to both `component.py` and `build.py`. Exact source bytes import it through the real Swift compiler. Supported integer-grid ViewBuilder/ZStack/frame/padding and explicit unsupported APIs are declared in the [composition contract](../../examples/wasm-composition/CONTRACT.md). This does not make Apple SwiftUI imports or arbitrary apps compatible.
 
 The original LibreUI `.opacity` modifier and bounded stored-byte source-over renderer have a separate [opacity contract](../../examples/wasm-opacity/CONTRACT.md). Its integer alpha model is not native SwiftUI color/compositor conformance.
+
+Original `RoundedRectangle(cornerRadius: Int).fill(Color)` uses bounded circular pixel-center binary coverage, with a separate [rounded-shape contract](../../examples/wasm-rounded/CONTRACT.md); this is not native antialias/layout or shape hit-testing parity.

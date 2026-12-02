@@ -5,7 +5,9 @@ assert.equal(WebAssembly.Module.imports(module).length,0);
 const e=(await WebAssembly.instantiate(module,{})).exports,at=e.canvas_pixels()>>>0;
 assert.equal(e.memory.buffer.byteLength,131072);assert.equal(e.canvas_capacity(),16384);
 const allocation=new Uint8Array(e.memory.buffer,at,16384),frames=[],trace=[];
-const opacity=process.argv[3]==='opacity';assert.ok(process.argv[3]===undefined||opacity,'Unknown fixture model');
+const opacity=process.argv[3]==='opacity',rounded=process.argv[3]==='rounded';assert.ok(process.argv[3]===undefined||opacity||rounded,'Unknown fixture model');
+// Frozen row insets from pixel-center circular geometry, not implementation calls.
+const redInsets=[4,2,1,1,0,0,0,0,0,0,0,0,1,1,2,4],greenInsets=[2,1,0,0,0,0,1,2];
 function frame(accent,stride){
  allocation.fill(0xc3);assert.equal(e.canvas_render(stride),stride*40);
  const expected=Buffer.alloc(16384,0xc3);
@@ -13,8 +15,8 @@ function frame(accent,stride){
   for(let x=0;x<48;x++){
    let rgba=[0,0,0,0];
    if(x>=4&&x<44&&y>=4&&y<36)rgba=opacity?[0,0,255,64]:[0,0,255,255];
-   if(x>=12&&x<36&&y>=12&&y<28)rgba=opacity?[170,0,85,96]:[255,0,0,255];
-   if(accent&&x>=18&&x<30&&y>=16&&y<24)rgba=opacity?[73,146,36,112]:[0,255,0,255];
+   if(x>=12&&x<36&&y>=12&&y<28&&(!rounded||!accent||(x>=12+redInsets[y-12]&&x<36-redInsets[y-12])))rgba=opacity?[170,0,85,96]:[255,0,0,255];
+   if(accent&&x>=18&&x<30&&y>=16&&y<24&&(!rounded||(x>=18+greenInsets[y-16]&&x<30-greenInsets[y-16])))rgba=opacity?[73,146,36,112]:[0,255,0,255];
    expected.set(rgba,y*stride+x*4);
   }
   expected.fill(0xa5,y*stride+192,(y+1)*stride);

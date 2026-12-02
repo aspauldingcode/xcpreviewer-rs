@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-02 — original rounded rectangle fill
+
+Original LibreUI `RoundedRectangle(cornerRadius: Int).fill(Color)` samples circular pixel-center binary coverage inside WASM. Mac checks cover runtime radius6→0, radius12 clamped4,8whole allocations/32invalid-render/8event rows and8real watcher stages including invalid radii/non-Color fill, last-good retention, restore/join. Four component tests pass. Linux is pending. This is an explicit integer geometry subset, not native antialias/layout/shape hit-testing or a new browser campaign. [Contract](examples/wasm-rounded/CONTRACT.md).
+
 ## 2026-12-02 — Swift view opacity and source-over
 
 Original LibreUI `.opacity(Double)` and straight-alpha stored-byte source-over run inside WASM, including group alpha after child composition. Mac tests cover0/0.5/1, partial-over-partial colors, transparent sibling,8whole allocations/32invalid-render/8event rows and9actual source-watch stages: layout edit, compiler failure, padding trap,1.1/negative/NaN/infinity opacity traps, last-good retention, restore/join. Earlier optional composition remains exact;4component tests pass. Actual Ubuntu Swift6.4.3 run46923464145 passes all9stages and prior subset regressions;8whole allocation hashes and8event rows agree with Mac. No native SwiftUI color/compositor parity or new browser claim. [Contract](examples/wasm-opacity/CONTRACT.md).

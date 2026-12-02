@@ -42,6 +42,28 @@ extension Never: View {
     @inlinable public var body: Never { fatalError("Primitive body") }
     @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel { .clear }
 }
+@frozen public struct RoundedRectangle {
+    public let cornerRadius:Int
+    @inlinable public init(cornerRadius:Int) {
+        precondition(cornerRadius>=0 && cornerRadius<=20,"Corner radius outside subset")
+        self.cornerRadius=cornerRadius
+    }
+    @inlinable public func fill(_ color:Color)->RoundedFill { RoundedFill(self,color) }
+}
+@frozen public struct RoundedFill: View {
+    public typealias Body = Never
+    public let shape:RoundedRectangle, color:Color
+    @inlinable public init(_ shape:RoundedRectangle,_ color:Color) { self.shape=shape;self.color=color }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        guard rect.contains(x,y) else { return .clear }
+        let radius=min(shape.cornerRadius,min(rect.width,rect.height)/2)
+        let px=(x-rect.x)*2+1, py=(y-rect.y)*2+1, r=radius*2
+        let dx=px-min(max(px,r),rect.width*2-r)
+        let dy=py-min(max(py,r),rect.height*2-r)
+        return dx*dx+dy*dy<=r*r ? color.pixel : .clear
+    }
+}
 @frozen public struct OptionalView<Content:View>: View {
     public typealias Body = Never
     public let content:Content?

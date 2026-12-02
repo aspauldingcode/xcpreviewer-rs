@@ -1,0 +1,7 @@
+{
+  "scope": "Original circular binary pixel-center rounded fill",
+  "review": "Guard proposal containment before doubled local coordinates; clamp admitted radius to half smaller extent; bounded frame coordinates keep squared distance arithmetic within32-bit Int. No host/native geometry, sqrt, antialias or shape hit-test claim.",
+  "coverage": "Actual radius6\u21920 state transition; radius12 clamped4; immutable frozen inset oracle; invalid radius/fill/padding failure controls retain last-good module/frame.",
+  "component_tests": 4,
+  "prior_runtime_regression": "CI pending; prior methods unchanged, shared test oracle retains default/opacity branches"
+}
