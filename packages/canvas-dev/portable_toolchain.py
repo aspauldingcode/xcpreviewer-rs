@@ -46,7 +46,7 @@ def check_portable_toolchain(clang,wasm_ld,node,*,runner=None,pillow_available=N
         result['stage']='versions'
         for name,tool in result['tools'].items():
             result['active_tool']=name
-            text=run([tool['invocation'],'--version'],timeout=3).decode(errors='replace').strip()
+            text=run([tool['invocation'],'--version'],timeout=10).decode(errors='replace').strip()
             if not text:raise ValueError('Tool returned no version identity')
             tool['version']=text.splitlines()[0][:500]
         result.pop('active_tool',None)
