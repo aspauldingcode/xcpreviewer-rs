@@ -1,0 +1,242 @@
+{
+  "host_system": "Linux",
+  "fixture": "composition",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "46a9cdea936872221e7dfabf01baae8312bd97b187e5c5ee8d27552517210240",
+      "pixel_sha256": "285a064347b8267453f295c27254e41d4e193562494fcf9c76711d05f119f516"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "de4e8bc053239c86b8bf77d2a79021f57de88a20fb146ca5f3011a79784f0861",
+      "pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "7516d7383d83aa994bc20600c37f432c3c7e56f6a6371f381841f4e915027d7d",
+      "retained_pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec",
+      "failed_source_sha256": "9e19780968925f4579d86b6f07c8dace91d77416bdb7cce9a1a105e884089bcc",
+      "diagnostic_category": "Swift compiler missing member",
+      "bounded_diagnostic_sha256": "780737554beb448698be11f9386f70f4ef80247ad79cb75acfd8232d26e71f03",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:7:24: error: value of type 'Color' has no member 'font'\n 5 |     var body: some View {\n 6 |         ZStack {\n 7 |             Color.blue.font(1)\n   |                        `- error: value of type 'Color' has no member 'font'\n 8 |             ZStack {\n 9 |                 Color.red.frame(width: 24, height: 16)\n"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "7516d7383d83aa994bc20600c37f432c3c7e56f6a6371f381841f4e915027d7d",
+      "retained_pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec",
+      "failed_source_sha256": "5d1d0710d3156dcd490b250dd071d958508cb96932ed5e9e12f4a630b9f68d74",
+      "diagnostic_category": "WASM unreachable trap before acceptance",
+      "bounded_diagnostic_sha256": "9ec7ccecd479fd0393787d5339ecc239273e390b77ac15e32030649ca9a0d6ea",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-84ee027e:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-84ee027e:wasm-function[13]:0x38b)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-84ee027e:wasm-function[12]:0x366)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v18.19.1\n"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "285a064347b8267453f295c27254e41d4e193562494fcf9c76711d05f119f516",
+      "instance_generation": 3
+    }
+  ],
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-v1",
+    "module_sha256": "2428aeb824ad3d1df23d5ff5f99aef246900e3a3257e1371300a803692046757",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "285a064347b8267453f295c27254e41d4e193562494fcf9c76711d05f119f516",
+    "allocation_sha256": "0c4a3cedfac2de576c08ff70f3bc9f71811e24f509b9ed72cc13968b9dd25754",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+    "tools": {
+      "swiftc": {
+        "invocation": "/usr/bin/swiftc",
+        "resolved_path": "/usr/bin/swift-driver"
+      },
+      "clang": {
+        "invocation": "/usr/lib/llvm-18/bin/clang",
+        "resolved_path": "/usr/lib/llvm-18/bin/clang"
+      },
+      "wasm_ld": {
+        "invocation": "/usr/lib/llvm-18/bin/wasm-ld",
+        "resolved_path": "/usr/lib/llvm-18/bin/lld"
+      },
+      "node": {
+        "invocation": "/usr/bin/node",
+        "resolved_path": "/usr/bin/node"
+      }
+    },
+    "source_sha256": "46a9cdea936872221e7dfabf01baae8312bd97b187e5c5ee8d27552517210240",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "8448ac775ad18bad91cb430bf1044376c633fadbf98118b3fbe69d436d6796f3",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "2428aeb824ad3d1df23d5ff5f99aef246900e3a3257e1371300a803692046757",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "0c4a3cedfac2de576c08ff70f3bc9f71811e24f509b9ed72cc13968b9dd25754"
+      },
+      {
+        "accent": true,
+        "stride": 197,
+        "allocation_sha256": "37f2051aedba58e515b0de61511f6821393719bc2e5f7f25517ab969e4e6b34f"
+      },
+      {
+        "accent": true,
+        "stride": 256,
+        "allocation_sha256": "145a7b9760c8581e10250d60ebf2cc3fa01789cfd0f3a4855a1219e8f8a78580"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "92618c74f7f0ff8d3caf79c8e5933684f464934ffe02857ba8618ea9eaef4a93"
+      },
+      {
+        "accent": false,
+        "stride": 197,
+        "allocation_sha256": "63cb9f833e7066c2c21e17839f79256a6abf7129f12e9476d7e5940fe0e9e447"
+      },
+      {
+        "accent": false,
+        "stride": 256,
+        "allocation_sha256": "33a2be40fa3e13c262a157cea5f3348acf6813bad868135845e4295f95a86388"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "92618c74f7f0ff8d3caf79c8e5933684f464934ffe02857ba8618ea9eaef4a93"
+      },
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "0c4a3cedfac2de576c08ff70f3bc9f71811e24f509b9ed72cc13968b9dd25754"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "x": 20,
+        "y": 20,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      }
+    ],
+    "invalid_render_no_write": 32,
+    "scope": "Actual original LibreUI result-builder generic composition and runtime if/else; not SwiftUI framework/native layout parity"
+  }
+}

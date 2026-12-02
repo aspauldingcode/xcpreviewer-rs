@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "scope": "Actual local Apple Container qualification; failures retained without claiming completion",
+  "image_build": {
+    "state": "failed",
+    "cli": "0.6.0-23-g87b5623",
+    "builder_image": "ghcr.io/apple/container-builder-shim/builder:0.7.0",
+    "diagnostic": "failed to compute cache key: signal: segmentation fault",
+    "first_run_command": "apt-get update/install",
+    "root_cause": "unqualified"
+  },
+  "first_guest": {
+    "state": "failed-kernel-stall",
+    "kernel": "6.12.28",
+    "guest_uid": 10001,
+    "initial_packaging_failure": "ModuleNotFoundError: reloop; source allowlist corrected",
+    "last_observed_reports": [
+      "embedded-input",
+      "source-watch",
+      "counter",
+      "composition",
+      "optional",
+      "opacity",
+      "rounded",
+      "measurement"
+    ],
+    "partial_reports_recovered": false,
+    "boot_excerpt": [
+      "CPU:1 UID:10001 Comm:wasm-ld Not tainted6.12.28",
+      "Internal error: Oops",
+      "__rb_insert_augmented",
+      "reclaim_list_global.part.0",
+      "alloc_vmap_area",
+      "copy_process",
+      "kernel_clone",
+      "rcu_sched self-detected stall on CPU"
+    ],
+    "stop": {
+      "cli_deadline_seconds": 20,
+      "cli_completed": false,
+      "action": "SIGTERM to exact owned container-runtime-linux process after command identity check",
+      "runtime_gone": true,
+      "manager_status": "stopped",
+      "filesystem_retained": true
+    },
+    "no_full_pass_claim": true
+  },
+  "prior_ci": {
+    "run_id": 46969296303,
+    "state": "failed-before-environment-step",
+    "failure": "swift --version identity exceeded30s in embedded-input regression; no environment CI artifact",
+    "timeout_increased": false
+  },
+  "alternate_kernel_download": {
+    "tag": "4.3.1",
+    "asset": "kata-static-4.3.1-arm64.tar.zst",
+    "bytes": 676287269,
+    "sha256": "2c5bf7cde334ad5307d482f45cceda496f91c9b6b96f5278c47f4f4eac1bbae6",
+    "api_digest": "sha256:2c5bf7cde334ad5307d482f45cceda496f91c9b6b96f5278c47f4f4eac1bbae6",
+    "url": "https://github.com/kata-containers/kata-containers/releases/download/4.3.1/kata-static-4.3.1-arm64.tar.zst"
+  },
+  "alternate_kernel_sha256": "98a1005f8cc395e99b85775b9dce2b239190520b102bf549f4225104dcd7f511",
+  "default_kernel_changed": false,
+  "second_guest": {
+    "state": "failed",
+    "kernel": "6.18.56",
+    "cpus": 2,
+    "memory_bytes": 2147483648,
+    "check_exit": 134,
+    "check_diagnostic": "*** stack smashing detected ***: terminated",
+    "kernel_excerpt": [
+      "refcount_t: underflow; use-after-free.",
+      "Workqueue: virtio_vsock virtio_transport_rx_work",
+      "refcount_warn_saturate",
+      "sk_skb_reason_drop",
+      "virtio_transport_rx_work",
+      "BUG: Bad rss-counter state; Comm:vminitd"
+    ],
+    "partial_reports_recovered": false,
+    "root_cause": "Unqualified; no app/WASM semantic assertion failure established",
+    "default_kernel_changed": false,
+    "cleanup": {
+      "cli_stop_deadline_seconds": 15,
+      "cli_completed": false,
+      "action": "SIGTERM only to exact owned runtime after name/command identity check",
+      "runtime_pid_at_cleanup": 64580,
+      "filesystem_retained": true
+    }
+  },
+  "host_identity_observed": {
+    "product": "macOS",
+    "version": "27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "source": "sw_vers and uname; no Apple SDK invoked"
+  },
+  "listener_test_authoring_failure": {
+    "failure": "HTTP module shadowed by server variable in first integration-test draft",
+    "corrected": "Use explicit HTTPConnection import",
+    "rerun": "3 listener tests passed; both binds exercised with Host/Origin/token negative controls"
+  },
+  "third_guest": {
+    "state": "aggregate-driver-failed",
+    "kernel": "6.18.56",
+    "cpus": 1,
+    "memory_bytes": 2147483648,
+    "aggregate_exit": 139,
+    "recovered_passing_campaigns": [
+      "composition",
+      "counter",
+      "embedded-input",
+      "hstack",
+      "measurement",
+      "opacity",
+      "optional",
+      "rounded",
+      "source-watch"
+    ],
+    "remaining_vstack_and_environment": "Separate attempt made; no passing result recovered",
+    "source": "Actual per-campaign JSON recovered from responsive guest after driver exit; later guest commands stalled",
+    "full_pass": false,
+    "root_cause": "unqualified",
+    "host_mounts": [],
+    "published_sockets": [],
+    "ssh": false,
+    "rosetta": false,
+    "kernel_excerpt": [
+      "Internal error: Oops: 0000000086000006"
+    ],
+    "separate_vstack_host_deadline_seconds": 195,
+    "separate_vstack_completed": false,
+    "cleanup": "CLI stop15s failed; exact owned runtime65486 SIGTERM; filesystems retained"
+  }
+}

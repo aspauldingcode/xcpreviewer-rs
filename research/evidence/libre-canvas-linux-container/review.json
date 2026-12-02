@@ -1,0 +1,9 @@
+{
+  "scope": "Original OCI recipe, source allowlist and listener; self review before selective publication",
+  "correctness": "3 listener controls and4 component tests pass on Mac. Local Linux guest failures retained; recovered9 actual campaigns pass. Full OCI CI pending.",
+  "architecture": "App state/layout/render/input remain original WASM. Container supplies compiler/server; no native canvas bridge. Docker recipe and Apple Container bootstrap are separate carriers.",
+  "security": "No host home, SDK, user Test project, Git credentials or assets in context. Context is source allowlisted, symlinks rejected. Listener wildcard is explicit, default stays loopback and Host/Origin/token guards exercised. Linux CI run declares no network, read-only root, non-root uid10001, no mounts, dropped caps. These declarations require actual CI inspection, not a universal sandbox proof.",
+  "performance": "Per-tool budgets unchanged; bounded build/install/campaigns and whole guest timeout. Local VM stalls require host controller cleanup because guest deadlines cannot recover a faulty kernel.",
+  "limitations": ["Known local kernel/transport/process failures remain unresolved", "No new Linux guest browser campaign", "No general SwiftUI/native parity/Retina/Windows/Omarchy claim", "OCI image build not yet verified"],
+  "publication": "Original source and sanitized JSON only; no image, kernel, generated module, Apple binary or raw private dump"
+}

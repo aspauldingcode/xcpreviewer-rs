@@ -537,8 +537,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def make_server(session, port=0, decoder=None):
-    server = http.server.ThreadingHTTPServer(('127.0.0.1', port), Handler)
+def make_server(session, port=0, decoder=None, *, listen='127.0.0.1'):
+    if listen not in ['127.0.0.1','0.0.0.0']:raise ValueError('Choose loopback or explicit container wildcard listener')
+    server = http.server.ThreadingHTTPServer((listen, port), Handler)
     server.daemon_threads = True
     server.session, server.token = session, secrets.token_urlsafe(32)
     server.authority = '127.0.0.1:'+str(server.server_port)

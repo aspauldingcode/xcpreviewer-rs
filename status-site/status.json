@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T20:58:43.184832+00:00",
+  "updated_at": "2026-12-02T21:43:03.633437+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Original LibreUI now composes a bounded VStack containing HStack inside zero-import WASM, with shared measured placement and full proposal reallocation when children disappear at both levels. Mac/Ubuntu pixel/input/failure controls and earlier horizontal-stack regressions pass. This is original stable fitting, not general native SwiftUI layout/overflow; no new browser/native campaign. Full SwiftUI/text/environment/state/Retina, Windows and Omarchy remain open.",
+  "current_focus": "Libre Canvas has an original zero-import WASM route. A source-only Linux OCI recipe is under qualification: Apple Container image build and three local guest cohorts failed; nine single-CPU runtime campaigns were recovered as passing. Linux OCI CI is the changed route, pending. No full SwiftUI or universal sandbox claim.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-02",
+      "title": "Linux OCI isolation recipe and measured local failures",
+      "detail": "Libre Canvas has an original zero-import WASM route. A source-only Linux OCI recipe is under qualification: Apple Container image build and three local guest cohorts failed; nine single-CPU runtime campaigns were recovered as passing. Linux OCI CI is the changed route, pending. No full SwiftUI or universal sandbox claim."
+    },
     {
       "date": "2026-12-02",
       "title": "Nested original Swift stacks execute in WASM",
@@ -733,12 +738,26 @@
   },
   "swift_color_scheme_environment": {
     "updated_at": "2026-12-02T20:58:43.184832+00:00",
-    "state": "Mac-runtime-passed-Linux-pending",
+    "state": "Mac-runtime-and-browser-passed-Linux-environment-pending",
     "scope": "Original @Environment(.colorScheme) typed selector, scoped measurement/render and root Light/Dark; native key-path syntax remains unsupported",
     "evidence": "research/evidence/libre-canvas-swift-environment",
     "checks": "17whole allocations/68invalid-render/10event rows/7real watch stages plus compiler key-path probe",
     "native_oracle_tested": false,
-    "browser_tested": false,
+    "browser_tested": true,
+    "swiftui_qualified": false,
+    "browser_evidence": "research/evidence/libre-canvas-swift-environment/browser.json",
+    "prior_ci_failure": "46969296303: earlier swift --version30s identity timeout; environment step not reached"
+  },
+  "linux_container_isolation": {
+    "updated_at": "2026-12-02T21:43:03.633437+00:00",
+    "state": "Linux-OCI-CI-pending-local-Apple-Container-failed",
+    "scope": "Allowlisted original source snapshot; no user Test project or Apple SDK/framework mounts",
+    "evidence": "research/evidence/libre-canvas-linux-container",
+    "local_passing_campaigns": 9,
+    "local_full_pass": false,
+    "local_browser_tested": false,
+    "linux_oci_ci": "pending",
+    "native_runtime_constructed": false,
     "swiftui_qualified": false
   }
 }
