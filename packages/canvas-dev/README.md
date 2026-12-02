@@ -113,3 +113,5 @@ python3 canvas.py /path/to/Test.xcodeproj --native-factory RootView --platform c
 ```
 
 Source is visibly read-only in the browser and valid source-save requests return403; external edits still trigger native rebuilds and last-good failure recovery. Existing commands remain editable by default. [Contract](SOURCE_ACCESS_CONTRACT.md). New local original-project preview: port57964. The separate editable owned-copy preview57962 remains available.
+
+New server sessions expose the exact watched source and selected project/target in a selectable identity line and filename tooltip. Same-named files remain distinguishable; no original/copy inference. Older running servers omit the additive metadata, so the extra line stays hidden until a future server restart. [Contract](SOURCE_BINDING_CONTRACT.md).

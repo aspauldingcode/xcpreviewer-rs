@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:49:16.008573+00:00",
+  "updated_at": "2026-12-02T05:07:41.892543+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Original RootView project now has a separate read-only watcher at57964: browser source/Save/Auto save are read-only, while external editor changes remain watched. Actual disposable native edit/compile-failure/exact-restoration test passes; original project hashes unchanged and native Browse rendered. Editable copy57962 preserved; original edit cycle was not tested by writing user files.",
+  "current_focus": "New sessions show the exact watched file path and selected project/target, with a matching filename tooltip and no original/copy guessing. Same-basename paths and older-server omission checked in a real browser; project metadata uses a labelled synthetic fixture. Existing live previews were not restarted and keep their current APIs. No new native/iPhone/Linux SwiftUI claim.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-01",
+      "title": "New sessions expose watched source identity",
+      "detail": "New sessions show the exact watched file path and selected project/target, with a matching filename tooltip and no original/copy guessing. Same-basename paths and older-server omission checked in a real browser; project metadata uses a labelled synthetic fixture. Existing live previews were not restarted and keep their current APIs. No new native/iPhone/Linux SwiftUI claim."
+    },
     {
       "date": "2026-12-01",
       "title": "Read-only original-project watch is available",

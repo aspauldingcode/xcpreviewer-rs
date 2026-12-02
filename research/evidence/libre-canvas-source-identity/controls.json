@@ -1,0 +1,19 @@
+{
+  "classification": "source-binding API contracts and actual browser identity display; no native producer claim",
+  "initial_red": "ModuleNotFoundError: source_binding before implementation",
+  "backend_controls": 3,
+  "cases": ["same filename, distinct selected absolute paths", "project/target/manifest-parent metadata without host or factory inference", "HTTP identity retained when selected file disappears"],
+  "browser_file_case": {"producer": "actual bounded original WASM subset", "source_name": "Preview <One>.swift", "path_suffix": "original/Preview <One>.swift", "path_visible": true, "tooltip_matches": true, "literal_angle_text_observed": true, "rendered_portable_frame_observed": true},
+  "browser_project_case": {"producer": "metadata-only HTTP fixture; no project parser/build/render", "source_name": "Preview <One>.swift", "path_suffix": "copy/Preview <One>.swift", "project_name": "Project <Selected>", "target": "App", "project_location_suffix": "Selected", "literal_metadata_observed": true},
+  "browser_legacy_control": {"mechanism": "omit additive field from same metadata-only HTTP fixture", "extra_line_hidden": true, "identity_text_cleared": true, "tooltip_cleared": true, "existing_filename_retained": true},
+  "browser_element_child_count_not_measured": true,
+  "development_tests": 84,
+  "stable_master_tests_pending": true,
+  "pages_tests": 4,
+  "temporary_servers_57965_57966_stopped": true,
+  "temporary_tabs_closed": true,
+  "delivered_services_restarted": false,
+  "user_source_written": false,
+  "phone_used": false,
+  "simulator_used": false
+}
