@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-02 — optional and empty Swift view branches
+
+Original LibreUI now compiles `if condition { view }` without else through real Swift buildOptional, plus empty ZStack and three-child composition. Mac runtime checks cover8whole allocations/32invalid-render controls/8event rows and6real watcher stages, adding non-View optional-branch compiler rejection to layout edit/runtime-trap/last-good/restore/cleanup. The earlier if/else composition regression remains exact;4component tests pass. Linux is pending. This is transparent integer-grid optional sampling, not SwiftUI framework/layout/lifecycle parity or a new browser campaign. [Contract](examples/wasm-optional/CONTRACT.md).
+
 ## 2026-12-02 — genuine Swift result-builder WASM composition
 
 A separately compiled original `LibreUI` module now supports generic View/body, ZStack, fixed integer frames/padding and runtime result-builder if/else through real Swift compilation into zero-import WASM. The Mac runtime passes8complete allocation frames/32invalid-render controls and8event packets; a real watcher changes layout, rejects unsupported API compilation and invalid-padding WASM admission, retains the last-good frame, restores original pixels and joins. Four existing component admission/tool tests pass. This is an original integer-grid API subset, not Apple SwiftUI, native layout parity, @State/Button or general app support. A fresh Mac browser delivery59167 toggles the runtime branch on pointer click; its actual96×80 PNG matches the independent rectangle oracle completely. Actual Ubuntu Swift6.4.3 run46919887975 passes the same module/runtime/watch controls and existing subset regressions; all8allocation hashes and8event trace rows agree with Mac. Linux browser remains unqualified. [Contract](examples/wasm-composition/CONTRACT.md).

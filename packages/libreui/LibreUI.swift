@@ -35,6 +35,21 @@ extension Never: View {
     @inlinable public static var blue: Color { Color(Pixel(0,0,255)) }
     @inlinable public static var clear: Color { Color(.clear) }
 }
+@frozen public struct EmptyView: View {
+    public typealias Body = Never
+    @inlinable public init() {}
+    @inlinable public var body: Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel { .clear }
+}
+@frozen public struct OptionalView<Content:View>: View {
+    public typealias Body = Never
+    public let content:Content?
+    @inlinable public init(_ content:Content?) { self.content=content }
+    @inlinable public var body:Never { fatalError("Primitive body") }
+    @inlinable public func _pixel(_ x:Int,_ y:Int,in rect:Rect)->Pixel {
+        switch content { case .some(let view):return view._pixel(x,y,in:rect);case .none:return .clear }
+    }
+}
 @frozen public struct Overlay<A:View,B:View>: View {
     public typealias Body = Never
     public let bottom:A, top:B
@@ -54,6 +69,8 @@ extension Never: View {
     }
 }
 @resultBuilder public enum ViewBuilder {
+    @inlinable public static func buildBlock()->EmptyView { EmptyView() }
+    @inlinable public static func buildOptional<V:View>(_ view:V?)->OptionalView<V> { OptionalView(view) }
     @inlinable public static func buildExpression<V:View>(_ view:V)->V { view }
     @inlinable public static func buildBlock<V:View>(_ view:V)->V { view }
     @inlinable public static func buildBlock<A:View,B:View>(_ a:A,_ b:B)->Overlay<A,B> { Overlay(a,b) }
