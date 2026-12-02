@@ -1,0 +1,269 @@
+{
+  "host_system": "Linux",
+  "fixture": "measurement",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "02b88a96182eedeac948a8b8c760ccf8ea5fd3e468f64792a6d6129a7d37be51",
+      "pixel_sha256": "eac28f14e44fa3eaec9f786855de0b226e7674d2de47bf1fe1d0f3d613a3116d"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "0064c22e31608ebddb140118cb077c820a088181ae201cce86f97d364d1ee451",
+      "pixel_sha256": "deba755ee0d2b876f9f2497ee897138524b3ff19b11c060dcbe2521ee9ac403c"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "953a774e4d11aebf1107190fac5d87c4f8a521da7929655f87c9f6255b2819c7",
+      "retained_pixel_sha256": "deba755ee0d2b876f9f2497ee897138524b3ff19b11c060dcbe2521ee9ac403c",
+      "failed_source_sha256": "6ce212dc13ce0fa5ee6488bdb8dcfed1cff93f3e2f90ede25bd90668ffcfb1da",
+      "diagnostic_category": "Swift compiler missing member",
+      "bounded_diagnostic_sha256": "c5e0f8fc01be4887524762fca8f9770eba78f181c97c70a77f401210d6199a26",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:7:24: error: value of type 'Color' has no member 'font'\n 5 |     var body: some View {\n 6 |         ZStack {\n 7 |             Color.blue.font(1).opacity(1).background(.blue)\n   |                        `- error: value of type 'Color' has no member 'font'\n 8 |             Color.clear.frame(width: showAccent ? 24 : 20, height: 16)\n 9 |                 .padding(2).background(.red)\n"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "953a774e4d11aebf1107190fac5d87c4f8a521da7929655f87c9f6255b2819c7",
+      "retained_pixel_sha256": "deba755ee0d2b876f9f2497ee897138524b3ff19b11c060dcbe2521ee9ac403c",
+      "failed_source_sha256": "6f200672ba8c41ddc86e4eb12399a56012b6ed9bfbfc3fcb6398a4cd2887496b",
+      "diagnostic_category": "WASM unreachable trap before acceptance",
+      "bounded_diagnostic_sha256": "9ec7ccecd479fd0393787d5339ecc239273e390b77ac15e32030649ca9a0d6ea",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-84ee027e:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-84ee027e:wasm-function[13]:0x38b)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-84ee027e:wasm-function[12]:0x366)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v18.19.1\n"
+    },
+    {
+      "name": "measured padding overflow runtime trap",
+      "retained_module_sha256": "953a774e4d11aebf1107190fac5d87c4f8a521da7929655f87c9f6255b2819c7",
+      "retained_pixel_sha256": "deba755ee0d2b876f9f2497ee897138524b3ff19b11c060dcbe2521ee9ac403c",
+      "failed_source_sha256": "2fa8f57165c4221ebe588bc31fb49ca547ca42f79c03c72de28f96fab93b0958",
+      "diagnostic_category": "WASM measured Size bound trap",
+      "bounded_diagnostic_sha256": "e4cbc21cb5f92f2e768c0b49503f799cc468a7b7c05bc126b860fa3d8792941b",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-9ea44a16:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e7LibreUI7PaddingV12sizeThatFitsyAA4SizeVAFFAA10FixedFrameVyAA5ColorVG_Tg5 (wasm://wasm/input.wasm-9ea44a16:wasm-function[17]:0xaa2)\n    at input.wasm.$e7LibreUI7OverlayV12sizeThatFitsyAA4SizeVAFFAA10BackgroundVyAA7OpacityVyAA5ColorVGG_AHyAA7PaddingVyAA10FixedFrameVyALGGGTg5 (wasm://wasm/input.wasm-9ea44a16:wasm-function[31]:0x1d65)\n    at input.wasm.$e7LibreUI7OverlayV12sizeThatFitsyAA4SizeVAFFACyAA10BackgroundVyAA7OpacityVyAA5ColorVGGAHyAA7PaddingVyAA10FixedFrameVyALGGGG_AHyAA6ZStackVyACyAA12OptionalViewVyASGAA6EitherOyAsA05EmptyP0VGGGGTg5 (wasm://wasm/input.wasm-9ea44a16:wasm-function[18]:0xb0e)\n    at input.wasm.$e7LibreUI7PaddingV12sizeThatFitsyAA4SizeVAFFAA6ZStackVyAA7OverlayVyAJyAA10BackgroundVyAA7OpacityVyAA5ColorVGGALyACyAA10FixedFrameVyAPGGGGALyAHyAJyAA12OptionalViewVyAUGAA6EitherOyAuA05EmptyP0VGGGGGG_Tg5 (wasm://wasm/input.wasm-9ea44a16:wasm-function[14]:0x7af)\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-9ea44a16:wasm-function[13]:0x4c6)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-9ea44a16:wasm-function[12]:0x3b3)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v18.19.1\n"
+    },
+    {
+      "name": "negative Size proposal runtime trap",
+      "retained_module_sha256": "953a774e4d11aebf1107190fac5d87c4f8a521da7929655f87c9f6255b2819c7",
+      "retained_pixel_sha256": "deba755ee0d2b876f9f2497ee897138524b3ff19b11c060dcbe2521ee9ac403c",
+      "failed_source_sha256": "776313d7b5559372ffc040e6510a96d302a1966c444e8e90e160d9f77b3b4999",
+      "diagnostic_category": "WASM Size bound trap",
+      "bounded_diagnostic_sha256": "9ec7ccecd479fd0393787d5339ecc239273e390b77ac15e32030649ca9a0d6ea",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-84ee027e:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-84ee027e:wasm-function[13]:0x38b)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-84ee027e:wasm-function[12]:0x366)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v18.19.1\n"
+    },
+    {
+      "name": "unsupported background type compiler rejection",
+      "retained_module_sha256": "953a774e4d11aebf1107190fac5d87c4f8a521da7929655f87c9f6255b2819c7",
+      "retained_pixel_sha256": "deba755ee0d2b876f9f2497ee897138524b3ff19b11c060dcbe2521ee9ac403c",
+      "failed_source_sha256": "0935eecc75ca38f3b4a321cfdc0ae563ae7ef15c114bae3e9a96e1b7697049fc",
+      "diagnostic_category": "Swift compiler background type rejection",
+      "bounded_diagnostic_sha256": "b786132c52e4b1e71d81a4230051c1845a6acc06bcf414ff7b587ae442c3ca88",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:9:40: error: cannot convert value of type 'Int' to expected argument type 'Color'\n 7 |             Color.blue.opacity(1).background(.blue)\n 8 |             Color.clear.frame(width: showAccent ? 24 : 20, height: 16)\n 9 |                 .padding(2).background(1)\n   |                                        `- error: cannot convert value of type 'Int' to expected argument type 'Color'\n10 |             ZStack {\n11 |                 if showAccent {\n"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "eac28f14e44fa3eaec9f786855de0b226e7674d2de47bf1fe1d0f3d613a3116d",
+      "instance_generation": 3
+    }
+  ],
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-v1",
+    "module_sha256": "5c30938eaf1cc2fabcd0a3227250b81ddcaa3851178d6281e96ce930c53d6fd5",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "eac28f14e44fa3eaec9f786855de0b226e7674d2de47bf1fe1d0f3d613a3116d",
+    "allocation_sha256": "7c71b4504f520b36f1eef3ef38ccb8e62acfa84e2240bf7e77e7b17b0bd7dde1",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+    "tools": {
+      "swiftc": {
+        "invocation": "/usr/bin/swiftc",
+        "resolved_path": "/usr/bin/swift-driver"
+      },
+      "clang": {
+        "invocation": "/usr/lib/llvm-18/bin/clang",
+        "resolved_path": "/usr/lib/llvm-18/bin/clang"
+      },
+      "wasm_ld": {
+        "invocation": "/usr/lib/llvm-18/bin/wasm-ld",
+        "resolved_path": "/usr/lib/llvm-18/bin/lld"
+      },
+      "node": {
+        "invocation": "/usr/bin/node",
+        "resolved_path": "/usr/bin/node"
+      }
+    },
+    "source_sha256": "02b88a96182eedeac948a8b8c760ccf8ea5fd3e468f64792a6d6129a7d37be51",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "8448ac775ad18bad91cb430bf1044376c633fadbf98118b3fbe69d436d6796f3",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "5c30938eaf1cc2fabcd0a3227250b81ddcaa3851178d6281e96ce930c53d6fd5",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "7c71b4504f520b36f1eef3ef38ccb8e62acfa84e2240bf7e77e7b17b0bd7dde1"
+      },
+      {
+        "accent": true,
+        "stride": 197,
+        "allocation_sha256": "ac6d5c87aa5c86b90e4998b44d93be6431c7b655d7993ed30b29a85610893c8d"
+      },
+      {
+        "accent": true,
+        "stride": 256,
+        "allocation_sha256": "d7c18b65490e732459193929ea6a5fefcc4288a73ce9e7091cb86dd80bad8fde"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "a14691cdeb9ec75191b98e1219a4418a881c99beb39ddc2cd80179b109338528"
+      },
+      {
+        "accent": false,
+        "stride": 197,
+        "allocation_sha256": "34f80abe395039606488980bd69ff0047c310980dd1bcec235d0dec890cf659f"
+      },
+      {
+        "accent": false,
+        "stride": 256,
+        "allocation_sha256": "1fba379188ecf1f78d1f9a595a6fb511f3e59c3a8fb6f144aa1cdc789e0bd005"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "a14691cdeb9ec75191b98e1219a4418a881c99beb39ddc2cd80179b109338528"
+      },
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "7c71b4504f520b36f1eef3ef38ccb8e62acfa84e2240bf7e77e7b17b0bd7dde1"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "x": 20,
+        "y": 20,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      }
+    ],
+    "invalid_render_no_write": 32,
+    "scope": "Actual original LibreUI sizeThatFits fixed/padding/stack/optional proposals driving background geometry; not general SwiftUI layout negotiation parity"
+  }
+}

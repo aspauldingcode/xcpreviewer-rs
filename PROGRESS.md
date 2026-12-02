@@ -1,8 +1,12 @@
 # Progress
 
+## 2026-12-02 — Linux container isolation qualification
+
+Added a digest-pinned Swift/Ubuntu OCI recipe, allowlisted source snapshot, non-root guest entrypoint, and explicit container listener with unchanged Host/Origin/token guards (3 real/mocked listener tests and4 component controls pass). Local Apple Container build failed;6.12.28/2CPU,6.18.56/2CPU and6.18.56/1CPU guest cohorts failed with retained kernel/process/transport evidence. Nine per-campaign passing JSON reports were recovered from the last guest; neither a full local pass nor local browser delivery is claimed. Failed guests were stopped by exact owned runtime identity after CLI stop deadlines, preserving their filesystems. Linux OCI CI is the changed route and remains pending. The real Test project and prior live previews were preserved.
+
 ## 2026-12-02 — original typed color-scheme environment
 
-The selected Mac Embedded compiler rejects native key paths; the bounded failure is retained. An explicitly different original `@Environment(.colorScheme)` selector and scoped environment modifier now affect real WASM body/measurement/pixels. Mac passes17whole allocations/68invalid-render/10event rows/7real watcher stages, root-state preservation at nonzero/armed values, nested override restoration and compiler/runtime last-good/restore/join controls. Four component tests pass. Linux/browser are pending. No native key-path rewriting, generic SwiftUI Environment/Color/Text/lifecycle or trap-unwind restoration claim. [Contract](examples/wasm-environment/CONTRACT.md).
+The selected Mac Embedded compiler rejects native key paths; the bounded failure is retained. An explicitly different original `@Environment(.colorScheme)` selector and scoped environment modifier now affect real WASM body/measurement/pixels. Mac passes17whole allocations/68invalid-render/10event rows/7real watcher stages, root-state preservation at nonzero/armed values, nested override restoration and compiler/runtime last-good/restore/join controls. Four component tests pass. Mac browser controls/three whole-PNG comparisons now pass; actual browser preference-change events remain untested. Linux environment remains pending after earlier CI identity timeout and local container failures. No native key-path rewriting, generic SwiftUI Environment/Color/Text/lifecycle or trap-unwind restoration claim. [Contract](examples/wasm-environment/CONTRACT.md).
 
 ## 2026-12-02 — shared-axis nested VStack/HStack
 

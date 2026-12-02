@@ -1,0 +1,118 @@
+{
+  "state": "passed",
+  "scope": "Actual Mac in-app browser; original typed environment module, not native SwiftUI",
+  "live_delivery": {
+    "url": "http://127.0.0.1:59168/",
+    "tab": 20,
+    "pid_at_launch": 54273,
+    "source": "~/.cache/libre-canvas/environment-browser-20261202/Environment.swift",
+    "last_observed_state": {
+      "value": 0,
+      "revision": 8,
+      "sequence": 18,
+      "scheme": 1
+    },
+    "preserved": true
+  },
+  "isolated": {
+    "url": "http://127.0.0.1:59169/",
+    "tab": 21,
+    "tab_closed": true,
+    "initial": {
+      "value": 0,
+      "revision": 0,
+      "sequence": 0,
+      "scheme": 0
+    },
+    "dark_before_input": {
+      "value": 0,
+      "revision": 0,
+      "sequence": 0,
+      "scheme": 1
+    },
+    "after_canvas_locator_click": {
+      "value": 1,
+      "revision": 1,
+      "sequence": 2,
+      "scheme": 1
+    },
+    "after_light_UI_dark": {
+      "value": 1,
+      "revision": 1,
+      "sequence": 2,
+      "scheme": 0
+    },
+    "final_auto_browser_light": {
+      "value": 1,
+      "revision": 1,
+      "sequence": 2,
+      "scheme": 0,
+      "chrome": true,
+      "scale": 1
+    },
+    "cleanup": {
+      "exact_command_and_uid_checked": true,
+      "no_longer_live": true,
+      "watcher_alive": false,
+      "exit_status_observed": false
+    }
+  },
+  "pngs": [
+    {
+      "label": "live-light-initial",
+      "width": 96,
+      "height": 80,
+      "rgba_sha256": "2eb11353ce109dfb7ac7852081294198fd88739e3babd09d71f3fe9c2588d2dd",
+      "whole_bitmap_match": true
+    },
+    {
+      "label": "isolated-dark-initial",
+      "width": 96,
+      "height": 80,
+      "rgba_sha256": "3fc2c28260432af6638dce6893c6551d9a6461d98494d500c996957876c88017",
+      "whole_bitmap_match": true
+    },
+    {
+      "label": "isolated-light-after-input",
+      "width": 96,
+      "height": 80,
+      "rgba_sha256": "051cc5086edbc396307a9d7b776b21fadb00b826595af206bb8374d7b43fe6a3",
+      "whole_bitmap_match": true
+    },
+    {
+      "label": "Auto-light-canvas-UI-dark-chrome-1x",
+      "width": 48,
+      "height": 72,
+      "header_sample": [
+        246,
+        246,
+        246,
+        255
+      ],
+      "body_sample": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "scope": "header/body samples only; not full native chrome parity",
+      "header_point": [
+        3,
+        16
+      ],
+      "body_point": [
+        5,
+        37
+      ]
+    }
+  ],
+  "failures": [
+    "Live Screenshot locator CDP dispatch deadline; observed state before retry.",
+    "Live Dark export wait timed out; unexpected revision/sequence changes0/0/0\u21920/4/8\u21920/8/18 were not attributable. Live state preserved; isolated fresh server/tab used.",
+    "AX image role did not match DOM canvas; selector corrected to observed #canvas."
+  ],
+  "browser_preference_change_event_tested": false,
+  "is_trusted_instrumented": false,
+  "source_reload_browser_campaign": false,
+  "native_runtime_constructed": false
+}

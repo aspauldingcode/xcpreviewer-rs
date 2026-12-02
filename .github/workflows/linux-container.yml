@@ -1,0 +1,46 @@
+name: Libre Canvas OCI Linux isolation
+on:
+  push:
+    branches: [development]
+    paths: ['containers/linux/*.py', 'containers/linux/Dockerfile', '.github/workflows/linux-container.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Snapshot allowlisted original sources
+        run: python3 containers/linux/prepare-context.py /tmp/libre-canvas-context
+      - name: Build digest-pinned OCI recipe on Linux
+        run: |
+          timeout 600 docker build --tag libre-canvas:qualification /tmp/libre-canvas-context
+          docker image inspect libre-canvas:qualification > /tmp/libre-canvas-image.json
+      - name: Non-root, no-network, no-host-mount runtime qualification
+        run: |
+          mkdir /tmp/libre-canvas-results
+          set +e
+          timeout --kill-after=5 800 docker run --entrypoint /usr/bin/timeout --name libre-canvas-qualification --network none --read-only \
+            --cpus 1 --memory 2g --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=512m,mode=1777 \
+            --tmpfs /work:rw,nosuid,size=64m,uid=10001,gid=10001 \
+            --tmpfs /home/canvas:rw,nosuid,size=64m,uid=10001,gid=10001 \
+            libre-canvas:qualification --kill-after=5 780 python3 /opt/libre-canvas/containers/linux/entrypoint.py check > /tmp/libre-canvas-results/guest.log 2>&1
+          result=$?
+          docker inspect libre-canvas-qualification > /tmp/libre-canvas-results/container.json
+          if [ "$(docker inspect --format '{{.State.Running}}' libre-canvas-qualification)" = true ]; then
+            timeout 15 docker kill libre-canvas-qualification
+          fi
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: libre-canvas-linux-container-evidence
+          path: |
+            /tmp/libre-canvas-results/
+            /tmp/libre-canvas-image.json
+          if-no-files-found: error
