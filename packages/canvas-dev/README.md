@@ -3,10 +3,10 @@
 The browser/server boundary is separate from its producer. **Native producers require macOS27+ and an Apple SDK27+**; older native deployment/SDK floors are rejected. Native bitmap decoding uses Python3/Pillow, Node.js, Cargo and `wasm32-wasip1`. The bounded portable subset uses Python3/Pillow, LLVM (`clang`/`wasm-ld`) and Node.js, with no Apple SDK calls. Actual Ubuntu24.04 CLI/build/watch/Node subset execution is qualified. Linux browser, full SwiftUI and Omarchy integration remain unqualified. See the [backend contract](BACKENDS.md).
 
 ```sh
-python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview
+python3 canvas.py examples/canvas-counter.swift --backend native --native-factory makeMyPreview
 ```
 
-If another project changes your Rust default, qualify `rustup target list --installed --toolchain stable` and install `wasm32-wasip1` for that toolchain if needed. Run with `PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview` to scope toolchain selection to Canvas without changing the global default.
+If another project changes your Rust default, qualify `rustup target list --installed --toolchain stable` and install `wasm32-wasip1` for that toolchain if needed. Run with `PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py examples/canvas-counter.swift --backend native --native-factory makeMyPreview` to scope toolchain selection to Canvas without changing the global default.
 
 Explicit backend selection:
 
@@ -16,7 +16,7 @@ python3 canvas.py examples/canvas-primary.swift --backend portable
 # Existing native commands also accept --backend native explicitly.
 ```
 
-`--platform` chooses a native Apple producer/target, independently of host OS. Portable mode rejects native factory/device flags rather than silently using a Mac fallback. The session API reports host, execution backend, Apple target and dependency flags separately. `auto` preserves existing native-factory selection.
+`--platform` chooses a native Apple producer/target, independently of host OS. Portable mode rejects native factory/device flags rather than silently using a Mac fallback. The session API reports host, execution backend, Apple target and dependency flags separately. `auto` selects only the portable subset; a native factory requires explicit `--backend native`.
 
 Open the printed loopback URL. Native mode defaults to an owned persistent AppKit/SwiftUI host. Browser clicks become native left mouse-down/up events in that process; SwiftUI owns the counter state. Use `--snapshot` to select the public ImageRenderer reference producer instead. No Simulator or Xcode session is launched.
 
@@ -28,9 +28,9 @@ Open the printed loopback URL. Native mode defaults to an owned persistent AppKi
 Xcode27 project binding:
 
 ```sh
-python3 canvas.py /path/to/Test.xcodeproj --native-factory makeMyPreview
+python3 canvas.py /path/to/Test.xcodeproj --backend native --native-factory makeMyPreview
 # An explicitly selected zero-argument View constructor also works:
-python3 canvas.py /path/to/Test.xcodeproj --native-factory RootView
+python3 canvas.py /path/to/Test.xcodeproj --backend native --native-factory RootView
 ```
 
 The new `project.xcproj` JSON format is supported, including target membership, Swift language/default isolation settings, source additions/removals and selected settings refresh. Choose ambiguous targets with `--target`. Legacy `project.pbxproj`, assets, packages, scripts, entitlements and complete destination semantics remain pending. An iOS-only source API does not become available on the Mac just by selecting an iPhone frame.
@@ -67,16 +67,16 @@ The iOS producer compiles against the **iPhoneOS27+ SDK** and runs an owned app 
 ```sh
 # Desktop Liquid Glass music workspace (Play/Pause and Save state).
 PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
-  examples/canvas-demos/MacGlass.swift --native-factory makePreview --port 57950
+  examples/canvas-demos/MacGlass.swift --backend native --native-factory makePreview --port 57950
 
 # iOS navigation/list/segmented-control demo on YOUR paired device.
 PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
-  examples/canvas-demos/IOSTasks.swift --native-factory makePreview \
+  examples/canvas-demos/IOSTasks.swift --backend native --native-factory makePreview \
   --platform ios --ios-device YOUR_DEVICE_IDENTIFIER --port 57951
 
 # iOS form, toggles and slider demo.
 PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
-  examples/canvas-demos/IOSSettings.swift --native-factory makePreview \
+  examples/canvas-demos/IOSSettings.swift --backend native --native-factory makePreview \
   --platform ios --ios-device YOUR_DEVICE_IDENTIFIER --port 57952
 ```
 
@@ -92,7 +92,7 @@ Real-phone operations are paused at the user's request. For local UIKit navigati
 
 ```sh
 PATH="$HOME/.cargo/bin:$PATH" RUSTUP_TOOLCHAIN=stable python3 canvas.py \
-  examples/canvas-demos/UIKitCompatibility.swift --native-factory makePreview \
+  examples/canvas-demos/UIKitCompatibility.swift --backend native --native-factory makePreview \
   --platform catalyst --width 390 --height 640 --port 57956
 ```
 
@@ -109,7 +109,7 @@ Persistent Catalyst source/config replacement and real compiler-failure last-goo
 Watch the original project while editing only in your external editor:
 
 ```sh
-python3 canvas.py /path/to/Test.xcodeproj --native-factory RootView --platform catalyst --read-only
+python3 canvas.py /path/to/Test.xcodeproj --backend native --native-factory RootView --platform catalyst --read-only
 ```
 
 Source is visibly read-only in the browser and valid source-save requests return403; external edits still trigger native rebuilds and last-good failure recovery. Existing commands remain editable by default. [Contract](SOURCE_ACCESS_CONTRACT.md). New local original-project preview: port57964. The separate editable owned-copy preview57962 remains available.

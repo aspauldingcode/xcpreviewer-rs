@@ -4,7 +4,9 @@ import platform
 
 def select_backend(requested,factory):
     if requested not in ['auto','portable','native']:raise ValueError('Choose auto, portable or native backend')
-    selected=('native' if factory else 'portable') if requested=='auto' else requested
+    if requested=='auto' and factory:
+        raise ValueError('Native factories are reference-only; explicitly select --backend native. Auto never launches a native preview app.')
+    selected='portable' if requested=='auto' else requested
     if selected=='portable' and factory:raise ValueError('Portable subset does not execute a native SwiftUI factory; remove --native-factory')
     if selected=='native' and not factory:raise ValueError('Native producer requires --native-factory')
     return selected
