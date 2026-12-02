@@ -20110,5 +20110,27 @@
     "linux_source_binding_controls": 3,
     "pages_run": 46815253632,
     "public_status_verified": true
+  },
+  "portable_toolchain_preflight_checkpoint": {
+    "updated_at": "2026-12-02T05:36:43.947599+00:00",
+    "evidence": "research/evidence/libre-canvas-portable-preflight",
+    "cli": "--check-toolchain",
+    "scope": "bounded original C/wasm32 link and Node ABI execution",
+    "source_optional": true,
+    "source_and_work_untouched": true,
+    "xcrun_attempted": false,
+    "mac_actual_probe": true,
+    "mac_missing_tool_control": true,
+    "mac_owned_timeout_seconds": 3.111,
+    "mac_interrupt_exit": -2,
+    "owned_tool_root_absent": true,
+    "focused_controls": 10,
+    "development_tests": 94,
+    "swiftui_qualified": false,
+    "browser_qualified": false,
+    "omarchy_qualified": false,
+    "user_services_restarted": false,
+    "phone_used": false,
+    "next": "Qualify real Linux preflight and controls, then portable project/toolchain provider boundary; do not call tiny probe general SwiftUI. Preserve all delivered services."
   }
 }

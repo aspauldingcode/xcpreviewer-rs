@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start Libre Canvas for the explicitly selected Swift source file."""
+"""Start Libre Canvas or check the portable LLVM/Node toolchain."""
 from pathlib import Path
 import runpy
 if __name__ == '__main__':
