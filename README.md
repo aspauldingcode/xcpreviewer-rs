@@ -7,7 +7,7 @@ The required product is **WASM-isolated and Xcode-less on every host, including 
 The **macOS27+/SDK27+ local Libre Canvas prototype** supports native SwiftUI counter/button input without Simulator, rebuild-and-refresh, separate Web UI/Canvas Light/Dark/Auto controls, true native @2x backing, view-only desktop chrome and PNG export. Installed device profiles provide explicitly scoped geometry previews. [Launch instructions and tested limits](packages/canvas-dev/README.md).
 
 ```sh
-python3 canvas.py examples/canvas-counter.swift --native-factory makeMyPreview
+python3 canvas.py examples/canvas-counter.swift --backend native --native-factory makeMyPreview
 ```
 
 New platform demos include [Mac Glass Studio](examples/canvas-demos/MacGlass.swift), [iOS Focus](examples/canvas-demos/IOSTasks.swift) and [iOS Settings](examples/canvas-demos/IOSSettings.swift). `--platform ios --ios-device YOUR_DEVICE` uses actual UIKit/SwiftUI snapshots on a paired physical iOS27+ device, with existing authorized signing; browser touch forwarding is pending. All three demos have recorded browser Light/Dark and PNG checks. See the [physical iOS setup and limits](packages/canvas-dev/README.md#physical-ios27-previews-and-demo-gallery).

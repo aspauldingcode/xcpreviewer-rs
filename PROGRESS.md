@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-02 — explicit native reference boundary
+
+Default/auto CLI selection now stays portable on every host. Supplying a native factory without explicit `--backend native` fails before source resolution, decoder build or app launch. Eleven backend/source-admission/tool controls pass locally, including simulated host boundaries; these controls do not establish general SwiftUI portability or actual Windows execution. Existing native reference services were preserved. WASM bitmap decoding of a native frame remains a reference bridge, not isolated app execution.
+
 ## 2026-11-14 — OS/SDK27, independent themes and native counter
 
 Final native preview deployment is macOS27.0 with SDK27.2; older floors are rejected. Browser tests exercise independent UI/Canvas Light/Dark/Auto with actual adaptive SwiftUI text/background and synchronized painted titlebar. Native backing, PNG dimensions and1x/2x toggling pass. Browser +/- clicks reach ordered native AppKit mouse-down/up events; SwiftUI count changes0→1→0 and the original glyph pixels return exactly. Titlebar clicks do not forward input; invalid coordinates and transparent mask corners reject. Selected iPhone17Pro geometry/mask and Fit-scaled native counter click pass.123 catalog profiles are discovered, not all runtime-qualified. [Evidence](research/evidence/libre-canvas-27-2026-11-14/README.md).

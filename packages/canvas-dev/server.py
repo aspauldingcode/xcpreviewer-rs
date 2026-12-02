@@ -606,7 +606,7 @@ def main():
     p.add_argument('--work-dir', type=Path); default_clang, default_ld = find_llvm()
     p.add_argument('--clang', default=default_clang)
     p.add_argument('--wasm-ld', default=default_ld); p.add_argument('--node', default=shutil.which('node'))
-    p.add_argument('--backend',choices=['auto','portable','native'],default='auto',help='Execution backend; portable is currently the bounded WASM subset')
+    p.add_argument('--backend',choices=['auto','portable','native'],default='auto',help='Auto selects bounded WASM only; native must be explicit and is a reference tool')
     p.add_argument('--read-only',action='store_true',help='Watch selected source/project while rejecting browser saves')
     checks=p.add_mutually_exclusive_group()
     checks.add_argument('--check-source',action='store_true',help='Check portable source grammar without compiling or starting a server')

@@ -20632,5 +20632,14 @@
     "published_status_verified_at": "2026-12-02T15:35:47.961709+00:00",
     "published_status_updated_at": "2026-12-02T15:26:20.545794+00:00",
     "issue_comment": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7350538313"
+  },
+  "all_host_isolation_launch_boundary": {
+    "updated_at": "2026-12-02T15:47:12.576950+00:00",
+    "scope": "CLI selection boundary; no native rendering or browser runtime claim",
+    "result": "11 local backend, source-admission and tool controls passed",
+    "policy": "Auto/default is portable only. Native factories require explicit --backend native; rejected before source/native work otherwise.",
+    "existing_services": "Preserved; previously launched reference bridges are not converted to WASM by this change.",
+    "general_swiftui": "unfinished",
+    "windows_execution": "unverified"
   }
 }
