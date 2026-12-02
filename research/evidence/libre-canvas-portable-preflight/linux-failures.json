@@ -1,0 +1,26 @@
+{
+  "classification": "retained Linux preflight failures and isolation measurement",
+  "first_run": 46818623303,
+  "first_failure": {
+    "stage": "positive",
+    "diagnostic_lost_by_supervisor": true
+  },
+  "diagnostic_run": 46818965618,
+  "diagnostic_failure": {
+    "stage": "versions",
+    "error": "Tool command exceeded 3 seconds",
+    "cleanup": {
+      "root_reaped": true,
+      "returncode": -9
+    },
+    "active_tool_not_reported": true
+  },
+  "isolation_run": 46819343760,
+  "direct_first_clang_version_seconds": 3.107,
+  "direct_wasm_ld_version_seconds": 0.249,
+  "direct_node_version_seconds": 1.074,
+  "after_identity_warmup_preflight_passed": true,
+  "after_identity_warmup_controls_passed": true,
+  "fix": "Version deadline 10 seconds; active tool retained on failure; final CI removes identity warmup",
+  "scope": "First observed LLVM version launch exceeds old budget; no exact latency cause or generalized CI performance claim"
+}
