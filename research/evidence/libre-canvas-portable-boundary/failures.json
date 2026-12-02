@@ -10,6 +10,11 @@
       "route": "source-edit positive control",
       "error": "Changed layer order outside declared subset; compiler rejected supported layer-order contract",
       "correction": "Change supported green-layer opacity from 0.25 to 0.5"
+    },
+    {
+      "route": "actual Ubuntu24.04 CI 46805216934",
+      "error": "ModuleNotFoundError: PIL from historical validation module import chain",
+      "correction": "Declare/install python3-pil in disposable Linux runner and use its /usr/bin/python3; no host package installation"
     }
   ],
   "no_general_swiftui_claim": true
