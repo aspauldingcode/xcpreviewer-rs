@@ -1,0 +1,5 @@
+# Original Swift view opacity evidence
+
+See the [declared integer-alpha contract](../../../examples/wasm-opacity/CONTRACT.md). Actual MacSwift6.3 and UbuntuSwift6.4.3 separate module/client compilation executes zero-import WASM with eight whole16384-byte allocation frames,32invalid-render no-write controls,8event rows and nine real source-watch stages. Opacity0/0.5/1, nested group alpha and partial-over-partial pixels match fixed independent expected values. Unsupported member compiler rejection, invalid padding/opacity1.1/negative/NaN/infinity traps retain the last-good frame/module; restore and watcher join pass. All8allocation hashes/8event rows agree across hosts; module bytes unqualified. Linux run46923464145 at537561e5 succeeded, including prior subset/runtime/watch regressions.
+
+`review.json` records implementation bounds and actual optional regression. This is original stored-byte straight-alpha composition, not native SwiftUI compositor/color-space/layout parity. No new browser/native oracle was run. Existing user project, services and browser deliveries were preserved; generated binaries stay private. Windows, Linux browser and Omarchy remain open.
