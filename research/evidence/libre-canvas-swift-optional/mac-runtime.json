@@ -1,0 +1,227 @@
+{
+  "host_system": "Darwin",
+  "fixture": "optional",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "b4d145c51a635281525833c572e1d71c2de16c0c37bf17fa24ee5025ffa93fa0",
+      "pixel_sha256": "285a064347b8267453f295c27254e41d4e193562494fcf9c76711d05f119f516"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "b76250999a871f06b40fdc367d757a5352edfee78f2e789f9e3507fe5c848951",
+      "pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "f26fcb35651d6888782fa8dbede6c5de282e10ae8dcad84fd11da1ae6c4e1332",
+      "retained_pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec",
+      "failed_source_sha256": "6309ed53ee8b59aba68d9688f517e76eb6a1521e411d0106d9b00ede11dd31b7",
+      "diagnostic_category": "Swift compiler missing member"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "f26fcb35651d6888782fa8dbede6c5de282e10ae8dcad84fd11da1ae6c4e1332",
+      "retained_pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec",
+      "failed_source_sha256": "517943da70697f9dc07b2a05898938abb400833ce1dfccdec8386a27782aba5b",
+      "diagnostic_category": "WASM unreachable trap before acceptance"
+    },
+    {
+      "name": "non-View optional branch compile rejection",
+      "retained_module_sha256": "f26fcb35651d6888782fa8dbede6c5de282e10ae8dcad84fd11da1ae6c4e1332",
+      "retained_pixel_sha256": "6d64c9cedc73d3a114492cc33c56104afaf42b83034c7bc961d4d269c428fbec",
+      "failed_source_sha256": "7ca833b5a7bdd410e6abd3650848669a8ffed2114fada4bf79967d53d5d3afd5",
+      "diagnostic_category": "Swift compiler View constraint rejection"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "285a064347b8267453f295c27254e41d4e193562494fcf9c76711d05f119f516",
+      "instance_generation": 3
+    }
+  ],
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-v1",
+    "module_sha256": "1d1fb09856c50e2f4db278c27235dbf32b494c88972e115fee9183efaf2fe339",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "285a064347b8267453f295c27254e41d4e193562494fcf9c76711d05f119f516",
+    "allocation_sha256": "0c4a3cedfac2de576c08ff70f3bc9f71811e24f509b9ed72cc13968b9dd25754",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+    "source_sha256": "b4d145c51a635281525833c572e1d71c2de16c0c37bf17fa24ee5025ffa93fa0",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "c7d927fbbad2a9ef8617e0bfe8da141eab1455ddbe2461d18ff7b2381ed1d820",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "1d1fb09856c50e2f4db278c27235dbf32b494c88972e115fee9183efaf2fe339",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "0c4a3cedfac2de576c08ff70f3bc9f71811e24f509b9ed72cc13968b9dd25754"
+      },
+      {
+        "accent": true,
+        "stride": 197,
+        "allocation_sha256": "37f2051aedba58e515b0de61511f6821393719bc2e5f7f25517ab969e4e6b34f"
+      },
+      {
+        "accent": true,
+        "stride": 256,
+        "allocation_sha256": "145a7b9760c8581e10250d60ebf2cc3fa01789cfd0f3a4855a1219e8f8a78580"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "92618c74f7f0ff8d3caf79c8e5933684f464934ffe02857ba8618ea9eaef4a93"
+      },
+      {
+        "accent": false,
+        "stride": 197,
+        "allocation_sha256": "63cb9f833e7066c2c21e17839f79256a6abf7129f12e9476d7e5940fe0e9e447"
+      },
+      {
+        "accent": false,
+        "stride": 256,
+        "allocation_sha256": "33a2be40fa3e13c262a157cea5f3348acf6813bad868135845e4295f95a86388"
+      },
+      {
+        "accent": false,
+        "stride": 192,
+        "allocation_sha256": "92618c74f7f0ff8d3caf79c8e5933684f464934ffe02857ba8618ea9eaef4a93"
+      },
+      {
+        "accent": true,
+        "stride": 192,
+        "allocation_sha256": "0c4a3cedfac2de576c08ff70f3bc9f71811e24f509b9ed72cc13968b9dd25754"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "x": 20,
+        "y": 20,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "x": 20,
+        "y": 20,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      }
+    ],
+    "invalid_render_no_write": 32,
+    "scope": "Actual original LibreUI buildOptional some/nil, empty ZStack and three-child builder; not SwiftUI framework/native layout parity"
+  }
+}

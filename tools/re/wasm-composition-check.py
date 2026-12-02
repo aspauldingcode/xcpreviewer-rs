@@ -7,18 +7,19 @@ from component_session import ComponentSession,compiler
 from portable_toolchain import run_tool
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true')
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional'],default='composition')
  for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
  a=p.parse_args()
  if a.require_linux and platform.system()!='Linux':raise ValueError('Actual Linux host required')
- report=dict(host_system=platform.system(),swiftui_qualified=False,browser_tested=False,native_oracle_tested=False,controls=[])
+ report=dict(host_system=platform.system(),fixture=a.fixture,swiftui_qualified=False,browser_tested=False,native_oracle_tested=False,controls=[])
  try:
-  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);source=(ROOT/'examples/wasm-composition/Composition.swift').read_bytes()
+  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);source=(ROOT/('examples/wasm-optional/Optional.swift' if a.fixture=='optional' else 'examples/wasm-composition/Composition.swift')).read_bytes()
   data,receipt=compiler.build(source,selected,view_library=True)
   with tempfile.TemporaryDirectory(prefix='wasm-composition-check-') as name:
    root=Path(name);module=root/'input.wasm';module.write_bytes(data)
    env=dict(os.environ,PATH='/nonexistent');env.pop('SDKROOT',None);env.pop('DEVELOPER_DIR',None)
    execution=json.loads(run_tool([selected['node'],str(ROOT/'examples/wasm-composition/check.mjs'),str(module)],timeout=10,limit=1024*1024,env=env))
+   if a.fixture=='optional':execution['scope']='Actual original LibreUI buildOptional some/nil, empty ZStack and three-child builder; not SwiftUI framework/native layout parity'
    assert execution['module_sha256']==receipt['module_sha256']
    bound=root/'Composition.swift';bound.write_bytes(source);session=ComponentSession(bound,root/'work',selected,view_library=True)
    def wait(state,content):
@@ -33,11 +34,13 @@ def main():
     session.start();first=wait('ready',source);good=first['frame'];report['controls'].append(dict(name='initial',source_sha256=good['source_sha256'],pixel_sha256=good['pixel_sha256']))
     edit=source.replace(b'}.padding(4)',b'}.padding(5)');assert edit!=source;bound.write_bytes(edit);changed=wait('ready',edit);good=changed['frame'];assert good['pixel_sha256']!=first['frame']['pixel_sha256']
     report['controls'].append(dict(name='actual Swift layout source edit',source_sha256=good['source_sha256'],pixel_sha256=good['pixel_sha256']))
-    for label,bad in [('unsupported API compile rejection',source.replace(b'Color.blue',b'Color.blue.font(1)')),('invalid padding runtime admission trap',source.replace(b'}.padding(4)',b'}.padding(17)'))]:
+    failures=[('unsupported API compile rejection',source.replace(b'Color.blue',b'Color.blue.font(1)'),['font'],'Swift compiler missing member'),('invalid padding runtime admission trap',source.replace(b'}.padding(4)',b'}.padding(17)'),['unreachable','RuntimeError'],'WASM unreachable trap before acceptance')]
+    if a.fixture=='optional':failures.append(('non-View optional branch compile rejection',source.replace(b'Color.green.frame(width: 12, height: 8)',b'1'),['View','buildExpression'],'Swift compiler View constraint rejection'))
+    for label,bad,expected_diagnostics,category in failures:
      assert bad!=source;bound.write_bytes(bad);failed=wait('error',bad);assert failed['frame']==good
      diagnostic=failed['attempts'][-1]['error']
-     assert ('font' in diagnostic) if label.startswith('unsupported') else ('unreachable' in diagnostic or 'RuntimeError' in diagnostic)
-     report['controls'].append(dict(name=label,retained_module_sha256=good['sha256'],retained_pixel_sha256=good['pixel_sha256'],failed_source_sha256=hashlib.sha256(bad).hexdigest(),diagnostic_category='Swift compiler missing member' if label.startswith('unsupported') else 'WASM unreachable trap before acceptance'))
+     assert any(part in diagnostic for part in expected_diagnostics)
+     report['controls'].append(dict(name=label,retained_module_sha256=good['sha256'],retained_pixel_sha256=good['pixel_sha256'],failed_source_sha256=hashlib.sha256(bad).hexdigest(),diagnostic_category=category))
     bound.write_bytes(source);restored=wait('ready',source);assert restored['frame']['pixel_sha256']==first['frame']['pixel_sha256'];assert restored['frame']['instance_generation']==3
     report['controls'].append(dict(name='restore',pixel_sha256=restored['frame']['pixel_sha256'],instance_generation=3))
    finally:session.close()
