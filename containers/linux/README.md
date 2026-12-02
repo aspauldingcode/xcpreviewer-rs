@@ -1,7 +1,8 @@
 # Libre Canvas Linux qualification guest
 
-**Status:** experimental. The local image build and all three Apple Container
-cohorts failed; see the retained evidence. The Linux OCI CI route is pending.
+**Status:** the OCI recipe and11 runtime campaigns passed on Linux CI
+(run46977390644). The local image build and all three Apple Container cohorts
+failed; see the retained evidence. Apple Container remains experimental.
 Do not treat this as a working local container delivery.
 
 This harness tests the **original bounded LibreUI/WASM subset**, not Apple SwiftUI.
@@ -38,10 +39,13 @@ is Kata Containers4.3.1 arm64 `vmlinux-6.18.56-208-debug`; the repository eviden
 records the release archive and extracted kernel SHA256. No default-kernel or
 system-service upgrade is required.
 
-The script retains its guest and logs on success or failure; it never stops other
-containers or the global service. It runs eleven real runtime/check campaigns,
+The script does not deliberately delete its guest or logs on failure, and never
+stops other containers or the global service. A failed container runtime/manager
+may remove guest directories during cleanup; export evidence before teardown. It attempts eleven runtime/check campaigns,
 including source edits, compiler failures, traps, last-good retention and watcher
-cleanup. Read `check.log` and the per-check JSON under guest `/work/check`.
+cleanup. Read `check.log` and per-check JSON under guest `/work/check` while available.
+Linux CI retains the complete result marker and container configuration as an
+artifact; it does not publish the image or generated module.
 
 To serve the guest's own editable Environment.swift copy after passing checks:
 

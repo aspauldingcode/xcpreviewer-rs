@@ -41,7 +41,8 @@
       "action": "SIGTERM to exact owned container-runtime-linux process after command identity check",
       "runtime_gone": true,
       "manager_status": "stopped",
-      "filesystem_retained": true
+      "filesystem_retained": false,
+      "filesystem_note": "Guest directories absent after runtime/manager cleanup; logs and recovered reports retained"
     },
     "no_full_pass_claim": true
   },
@@ -84,7 +85,7 @@
       "cli_completed": false,
       "action": "SIGTERM only to exact owned runtime after name/command identity check",
       "runtime_pid_at_cleanup": 64580,
-      "filesystem_retained": true
+      "filesystem_retained": false
     }
   },
   "host_identity_observed": {
@@ -129,6 +130,7 @@
     ],
     "separate_vstack_host_deadline_seconds": 195,
     "separate_vstack_completed": false,
-    "cleanup": "CLI stop15s failed; exact owned runtime65486 SIGTERM; filesystems retained"
-  }
+    "cleanup": "CLI stop15s failed; exact owned runtime65486 SIGTERM; guest directories later absent. Logs and9 reports retained."
+  },
+  "cleanup_observation": "All3 task guest directories absent after manager cleanup; no retention claim for their unrecovered filesystems"
 }

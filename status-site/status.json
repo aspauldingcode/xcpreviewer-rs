@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T21:43:03.633437+00:00",
+  "updated_at": "2026-12-02T21:49:36.895134+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Libre Canvas has an original zero-import WASM route. A source-only Linux OCI recipe is under qualification: Apple Container image build and three local guest cohorts failed; nine single-CPU runtime campaigns were recovered as passing. Linux OCI CI is the changed route, pending. No full SwiftUI or universal sandbox claim.",
+  "current_focus": "A source-only Linux OCI image now passes11 original WASM runtime campaigns as uid10001 with no network, no host mounts, read-only root and dropped capabilities. Environment source/library hashes,17 whole allocations and10 event rows match Mac. Local Apple Container build/guest failures remain unresolved and retained; full SwiftUI, native Retina, Windows, Omarchy and Linux-browser coverage remain open.",
   "milestones": [
     {
       "number": 1,
@@ -123,8 +123,8 @@
   "recent": [
     {
       "date": "2026-12-02",
-      "title": "Linux OCI isolation recipe and measured local failures",
-      "detail": "Libre Canvas has an original zero-import WASM route. A source-only Linux OCI recipe is under qualification: Apple Container image build and three local guest cohorts failed; nine single-CPU runtime campaigns were recovered as passing. Linux OCI CI is the changed route, pending. No full SwiftUI or universal sandbox claim."
+      "title": "Source-only Linux OCI runtime passes11 campaigns",
+      "detail": "A source-only Linux OCI image now passes11 original WASM runtime campaigns as uid10001 with no network, no host mounts, read-only root and dropped capabilities. Environment source/library hashes,17 whole allocations and10 event rows match Mac. Local Apple Container build/guest failures remain unresolved and retained; full SwiftUI, native Retina, Windows, Omarchy and Linux-browser coverage remain open."
     },
     {
       "date": "2026-12-02",
@@ -738,7 +738,7 @@
   },
   "swift_color_scheme_environment": {
     "updated_at": "2026-12-02T20:58:43.184832+00:00",
-    "state": "Mac-runtime-and-browser-passed-Linux-environment-pending",
+    "state": "Mac-Linux-OCI-runtime-and-Mac-browser-passed",
     "scope": "Original @Environment(.colorScheme) typed selector, scoped measurement/render and root Light/Dark; native key-path syntax remains unsupported",
     "evidence": "research/evidence/libre-canvas-swift-environment",
     "checks": "17whole allocations/68invalid-render/10event rows/7real watch stages plus compiler key-path probe",
@@ -746,18 +746,41 @@
     "browser_tested": true,
     "swiftui_qualified": false,
     "browser_evidence": "research/evidence/libre-canvas-swift-environment/browser.json",
-    "prior_ci_failure": "46969296303: earlier swift --version30s identity timeout; environment step not reached"
+    "prior_ci_failure": "46969296303: earlier swift --version30s identity timeout; environment step not reached",
+    "linux_runtime": {
+      "run_id": 46977390644,
+      "frames_equal": 17,
+      "event_rows_equal": 10,
+      "invalid_render_no_write": 68,
+      "watcher_joined": true
+    },
+    "linux_browser_tested": false
   },
   "linux_container_isolation": {
-    "updated_at": "2026-12-02T21:43:03.633437+00:00",
-    "state": "Linux-OCI-CI-pending-local-Apple-Container-failed",
+    "updated_at": "2026-12-02T21:49:36.895134+00:00",
+    "state": "Linux-OCI-runtime-passed-local-Apple-Container-failed",
     "scope": "Allowlisted original source snapshot; no user Test project or Apple SDK/framework mounts",
     "evidence": "research/evidence/libre-canvas-linux-container",
     "local_passing_campaigns": 9,
     "local_full_pass": false,
     "local_browser_tested": false,
-    "linux_oci_ci": "pending",
+    "linux_oci_ci": {
+      "run_id": 46977390644,
+      "source_commit": "bea961b4",
+      "state": "passed",
+      "campaigns": 11,
+      "artifact_id": 15658440056
+    },
     "native_runtime_constructed": false,
-    "swiftui_qualified": false
+    "swiftui_qualified": false,
+    "isolated_runtime_uid": 10001,
+    "network": "none",
+    "read_only_root": true,
+    "host_binds": [],
+    "cap_drop": [
+      "ALL"
+    ],
+    "local_guest_filesystems_retained": false,
+    "local_evidence_retained": true
   }
 }
