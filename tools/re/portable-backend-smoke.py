@@ -80,6 +80,17 @@ def main():
             manifest.write_text(json.dumps(dict(project_value,backend='native')))
             invalid=wait_for(state,lambda v:v['state']=='error' and 'backend must' in (v.get('error') or ''))
             assert invalid['frame']==renamed['frame'] and invalid['revision']==renamed['revision'] and invalid['generation']==renamed['generation']
+            result['stage']='manifest-nonregular'
+            manifest.unlink();os.mkfifo(manifest)
+            nonregular=wait_for(state,lambda v:v['state']=='error' and 'regular file' in (v.get('error') or ''))
+            assert nonregular['frame']==renamed['frame'] and nonregular['revision']==renamed['revision'] and nonregular['generation']==renamed['generation']
+            manifest.unlink()
+            result['stage']='source-nonregular'
+            manifest.write_text(json.dumps(project_value));source.unlink();os.mkfifo(source)
+            nonregular_source=wait_for(state,lambda v:v['state']=='error' and 'regular-file' in (v.get('error') or ''))
+            assert nonregular_source['source'] is None and nonregular_source['frame']==renamed['frame']
+            assert nonregular_source['generation']==renamed['generation'] and nonregular_source['revision']==renamed['revision']
+            source.unlink();source.write_text(original)
             result['stage']='manifest-retarget'
             (private/'Other.swift').write_text(original)
             manifest.write_text(json.dumps(dict(project_value,source='Other.swift')))
@@ -91,7 +102,7 @@ def main():
             first=ready_after(retarget['generation'],initial['source_sha256'])
             assert first['project']['name']==project_value['name']
             assert execute(first,'manifest-restored')['allocation_sha256']==initial['allocation_sha256']
-            result['project_provider']=dict(format='libre-canvas.json',manifest_change_rebuilt=True,invalid_manifest_retained_frame=True,retarget_rejected=True,selected_source_pinned=True,manifest_restoration_exact_pixels=True,admission_failures_started_no_build=True,trace=[dict(step=label,generation=value['generation'],revision=value['revision'],state=value['state']) for label,value in [('initial',before),('manifest-name',renamed),('invalid-backend',invalid),('retarget',retarget),('manifest-restore',first)]])
+            result['project_provider']=dict(format='libre-canvas.json',manifest_change_rebuilt=True,invalid_manifest_retained_frame=True,retarget_rejected=True,selected_source_pinned=True,manifest_restoration_exact_pixels=True,admission_failures_started_no_build=True,nonregular_manifest_rejected=True,nonregular_source_rejected=True,trace=[dict(step=label,generation=value['generation'],revision=value['revision'],state=value['state']) for label,value in [('initial',before),('manifest-name',renamed),('invalid-backend',invalid),('nonregular-manifest',nonregular),('nonregular-source',nonregular_source),('retarget',retarget),('manifest-restore',first)]])
 
         result['stage']='source-change'
         edited=original.replace('opacity: 0.25','opacity: 0.5');assert edited!=original;source.write_text(edited);edited_sha=hashlib.sha256(edited.encode()).hexdigest()
