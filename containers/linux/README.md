@@ -86,3 +86,8 @@ Operation-level controls now pass in Linux OCI run47012188067: actual EROFS and
 ENETUNREACH, positive work/loopback roundtrips, and a writable-root strict rejection.
 See [the contract](ISOLATION-CONTRACT.md). These probe the outer Python guest;
 zero-import WASM behavior is qualified by the separate11-campaign regression.
+
+Linux OCI HTTP lifecycle passes in run47013746758: served WASM executes in
+Node, with real source changes, last-good retention, authorization controls and
+idle shutdown. See [the contract](HTTP-CONTRACT.md); no Linux browser or host
+port-publication claim follows from the guest loopback test.

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T01:35:34.782220+00:00",
+  "updated_at": "2026-12-03T01:50:07.360217+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Linux OCI isolation now has actual EROFS write denial and ENETUNREACH outbound-connect denial, plus writable-work/TCP-loopback positives and a writable-root strict-rejection counterpart. All11 original WASM campaigns still pass;17allocation hashes/10event rows are unchanged. These are outer Python guest controls, not WASM resource imports or full SwiftUI portability. Local Apple Container failures remain unresolved.",
+  "current_focus": "The original preview server passes actual Linux OCI HTTP/source-watch tests: served zero-import WASM executes in Node; real file edit, compile failure/last-good, restore and refresh work. Eight HTTP denial controls pass; idle SIGINT exits0 with watcher stopped/root reaped. Served17allocation hashes/10event rows match Mac; all11 regressions pass. This is headless HTTP/Node, not Linux browser or general SwiftUI coverage; local Apple Container remains unresolved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-03",
+      "title": "Linux preview HTTP, real reload and cleanup pass",
+      "detail": "The original preview server passes actual Linux OCI HTTP/source-watch tests: served zero-import WASM executes in Node; real file edit, compile failure/last-good, restore and refresh work. Eight HTTP denial controls pass; idle SIGINT exits0 with watcher stopped/root reaped. Served17allocation hashes/10event rows match Mac; all11 regressions pass. This is headless HTTP/Node, not Linux browser or general SwiftUI coverage; local Apple Container remains unresolved."
+    },
     {
       "date": "2026-12-03",
       "title": "Linux container operations exercise real denial and failure controls",
@@ -798,6 +803,21 @@
       "writable_root_strict_rejection_exit": 1,
       "scope": "Outer Linux container Python probes; WASM remains separately zero-import",
       "linux_browser_tested": false
+    },
+    "http_runtime": {
+      "updated_at": "2026-12-03T01:50:07.360217+00:00",
+      "state": "Linux-OCI-HTTP-and-idle-shutdown-passed",
+      "run_id": 47013746758,
+      "evidence": "research/evidence/libre-canvas-linux-http",
+      "phases": 5,
+      "http_denial_controls": 8,
+      "served_wasm_allocation_hashes_equal_mac": 17,
+      "served_wasm_event_rows_equal_mac": 10,
+      "watcher_alive_after_shutdown": false,
+      "root_reaped": true,
+      "exit": 0,
+      "linux_browser_tested": false,
+      "active_build_shutdown_tested": false
     }
   }
 }

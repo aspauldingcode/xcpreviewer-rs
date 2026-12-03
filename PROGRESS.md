@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-03 — actual Linux preview HTTP lifecycle
+
+OCI run47013746758 starts an owned CLI on an ephemeral loopback port, verifies served artifact SHA and executes those exact zero-import WASM bytes in Node (17allocation hashes/10event rows match Mac). Eight HTTP denial controls cover Host/Origin/token, readonly source API, native routes and missing artifacts. Presentation metadata accepts valid changes/rejects invalid scale without replacing the module. Five phases cover initial, real source edit, compiler failure/exact last-good, restore and refresh; idle SIGINT exits0/root reaped/watcher false. All11 prior WASM campaigns pass. This is HTTP/Node, not Linux browser/host-port mapping, active-build cancellation, private Canvas parity or full SwiftUI. [Contract](containers/linux/HTTP-CONTRACT.md).
+
 ## 2026-12-03 — Linux container operation controls
 
 Actual OCI run47012188067 exercises image-root write denial (`EROFS`) and outbound TEST-NET connect denial (`ENETUNREACH`), with5-byte writable-work and TCP-loopback positives. A paired container changes only root writability: the same strict probe removes its owned temporary file and rejects with exact `root-write-allowed`/exit1. Mac admission rejects before any probes. Docker config and operation JSON agree; both stderr streams are empty. All11 existing WASM campaigns pass;17environment allocation hashes/10event rows are unchanged. These are outer-container Python controls, not WASM filesystem/socket imports, Linux-browser coverage, or a cure for local Apple Container failures. [Contract](containers/linux/ISOLATION-CONTRACT.md).

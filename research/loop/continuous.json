@@ -14299,7 +14299,7 @@
     "retained_failure": "Expected over-limit rejections retained; all-FF text expansion contradicts universal raw-byte inference. No unexpected acquisition failure.",
     "verified_at": "2026-10-12T11:17:25.246192+00:00"
   },
-  "updated_at": "2026-12-03T01:35:34.782220+00:00",
+  "updated_at": "2026-12-03T01:50:07.360217+00:00",
   "user_opened_xcode_checkpoint": {
     "checked_at": "2026-10-19T21:16:12.989622+00:00",
     "commit": "2605d8d2cd605a6b3c20fddc400a9d1f5fe6aad8",
@@ -20809,6 +20809,21 @@
       "writable_root_strict_rejection_exit": 1,
       "scope": "Outer Linux container Python probes; WASM remains separately zero-import",
       "linux_browser_tested": false
+    },
+    "http_runtime": {
+      "updated_at": "2026-12-03T01:50:07.360217+00:00",
+      "state": "Linux-OCI-HTTP-and-idle-shutdown-passed",
+      "run_id": 47013746758,
+      "evidence": "research/evidence/libre-canvas-linux-http",
+      "phases": 5,
+      "http_denial_controls": 8,
+      "served_wasm_allocation_hashes_equal_mac": 17,
+      "served_wasm_event_rows_equal_mac": 10,
+      "watcher_alive_after_shutdown": false,
+      "root_reaped": true,
+      "exit": 0,
+      "linux_browser_tested": false,
+      "active_build_shutdown_tested": false
     }
   },
   "linux_container_next_actions": [
