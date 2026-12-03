@@ -14299,7 +14299,7 @@
     "retained_failure": "Expected over-limit rejections retained; all-FF text expansion contradicts universal raw-byte inference. No unexpected acquisition failure.",
     "verified_at": "2026-10-12T11:17:25.246192+00:00"
   },
-  "updated_at": "2026-12-02T21:49:36.895134+00:00",
+  "updated_at": "2026-12-03T01:35:34.782220+00:00",
   "user_opened_xcode_checkpoint": {
     "checked_at": "2026-10-19T21:16:12.989622+00:00",
     "commit": "2605d8d2cd605a6b3c20fddc400a9d1f5fe6aad8",
@@ -20797,6 +20797,18 @@
       "standard_linux": "success",
       "issue20_comment": 7359916104,
       "evidence": "research/evidence/libre-canvas-linux-container/publication.json"
+    },
+    "operation_controls": {
+      "updated_at": "2026-12-03T01:35:34.782220+00:00",
+      "state": "operation-controls-and11-regressions-passed",
+      "run_id": 47012188067,
+      "evidence": "research/evidence/libre-canvas-linux-boundary-controls",
+      "root_write_errno": 30,
+      "outbound_connect_errno": 101,
+      "work_and_loopback_bytes": 5,
+      "writable_root_strict_rejection_exit": 1,
+      "scope": "Outer Linux container Python probes; WASM remains separately zero-import",
+      "linux_browser_tested": false
     }
   },
   "linux_container_next_actions": [

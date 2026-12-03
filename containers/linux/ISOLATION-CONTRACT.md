@@ -2,6 +2,8 @@
 
 This supplements Docker inspection with actual operations. It does not establish
 universal sandbox security, full SwiftUI portability, or Linux-browser coverage.
+These probes exercise a Python process in the outer container, not WASM socket
+or filesystem imports. The original zero-import WASM boundary is tested separately.
 Only Linux/non-root guests may execute these probes. The Mac host must reject
 before any filesystem or socket probe. No Apple deployment target/SDK is used.
 

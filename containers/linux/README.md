@@ -81,3 +81,8 @@ installed builder/service/kernel combination.
 macOS browser against Linux guest is distinct from a Linux browser campaign.
 General SwiftUI, native key-path Environment, Text/font rendering, full iOS/macOS
 widgets, true native Retina, Windows and Omarchy remain open.
+
+Operation-level controls now pass in Linux OCI run47012188067: actual EROFS and
+ENETUNREACH, positive work/loopback roundtrips, and a writable-root strict rejection.
+See [the contract](ISOLATION-CONTRACT.md). These probe the outer Python guest;
+zero-import WASM behavior is qualified by the separate11-campaign regression.

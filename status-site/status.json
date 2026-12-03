@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T21:49:36.895134+00:00",
+  "updated_at": "2026-12-03T01:35:34.782220+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "A source-only Linux OCI image now passes11 original WASM runtime campaigns as uid10001 with no network, no host mounts, read-only root and dropped capabilities. Environment source/library hashes,17 whole allocations and10 event rows match Mac. Local Apple Container build/guest failures remain unresolved and retained; full SwiftUI, native Retina, Windows, Omarchy and Linux-browser coverage remain open.",
+  "current_focus": "Linux OCI isolation now has actual EROFS write denial and ENETUNREACH outbound-connect denial, plus writable-work/TCP-loopback positives and a writable-root strict-rejection counterpart. All11 original WASM campaigns still pass;17allocation hashes/10event rows are unchanged. These are outer Python guest controls, not WASM resource imports or full SwiftUI portability. Local Apple Container failures remain unresolved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-03",
+      "title": "Linux container operations exercise real denial and failure controls",
+      "detail": "Linux OCI isolation now has actual EROFS write denial and ENETUNREACH outbound-connect denial, plus writable-work/TCP-loopback positives and a writable-root strict-rejection counterpart. All11 original WASM campaigns still pass;17allocation hashes/10event rows are unchanged. These are outer Python guest controls, not WASM resource imports or full SwiftUI portability. Local Apple Container failures remain unresolved."
+    },
     {
       "date": "2026-12-02",
       "title": "Source-only Linux OCI runtime passes11 campaigns",
@@ -781,6 +786,18 @@
       "ALL"
     ],
     "local_guest_filesystems_retained": false,
-    "local_evidence_retained": true
+    "local_evidence_retained": true,
+    "operation_controls": {
+      "updated_at": "2026-12-03T01:35:34.782220+00:00",
+      "state": "operation-controls-and11-regressions-passed",
+      "run_id": 47012188067,
+      "evidence": "research/evidence/libre-canvas-linux-boundary-controls",
+      "root_write_errno": 30,
+      "outbound_connect_errno": 101,
+      "work_and_loopback_bytes": 5,
+      "writable_root_strict_rejection_exit": 1,
+      "scope": "Outer Linux container Python probes; WASM remains separately zero-import",
+      "linux_browser_tested": false
+    }
   }
 }

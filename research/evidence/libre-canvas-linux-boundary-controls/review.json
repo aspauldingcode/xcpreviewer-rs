@@ -1,0 +1,21 @@
+{
+  "scope": "Original Linux container operation probes; outer Python process, not WASM host imports",
+  "correctness": "Strict cohort requires EROFS and ENETUNREACH; unrelated errors/timeouts fail. Work-file and TCP-loopback five-byte roundtrips are positive controls. Writable-root counterpart must fail with exact root-write-allowed reason, not arbitrary failure.",
+  "readability": "One standalone probe with explicit Linux/non-root admission and one paired CI cohort differing only in root mount writability.",
+  "architecture": "No app layout/state/input behavior added to Python or JS. Existing WASM campaigns remain separate.",
+  "security": "Only owned temporary files and loopback/TEST-NET address are used. Never probes on Mac; guard was actually exercised. OCI cohorts have no host mounts/network and run non-root. Writable-root counterpart is an isolated test container, not a host protection change.",
+  "resources": "One-second socket timeouts, five-second guest watchdog, twenty-second Docker client watchdog. Temporary file descriptors and sockets use context managers. Exact task containers are killed if still running after timeout.",
+  "limitations": [
+    "No universal sandbox proof",
+    "No Linux browser campaign",
+    "No new WASM filesystem/network import implementation",
+    "No recovery claim for local Apple Container failures"
+  ],
+  "execution": {
+    "run_id": 47012188067,
+    "paired_controls": "passed",
+    "wasm_regression_campaigns": 11,
+    "environment_allocations_unchanged": 17,
+    "environment_events_unchanged": 10
+  }
+}
