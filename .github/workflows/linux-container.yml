@@ -2,7 +2,7 @@ name: Libre Canvas OCI Linux isolation
 on:
   push:
     branches: [development]
-    paths: ['containers/linux/*.py', 'containers/linux/Dockerfile', '.github/workflows/linux-container.yml']
+    paths: ['containers/linux/*.py', 'containers/linux/Dockerfile', 'packages/canvas-dev/**', 'packages/wasm-input-core/**', 'packages/libreui/**', 'examples/wasm-*/**', 'tools/re/wasm-composition-check.py', 'tools/re/wasm-counter-check.py', 'tools/re/swift-component-source-check.py', 'component.py', '.github/workflows/linux-container.yml']
   workflow_dispatch:
 permissions:
   contents: read

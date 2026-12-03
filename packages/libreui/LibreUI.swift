@@ -65,8 +65,14 @@ extension Never: View {
 }
 @frozen public struct Color: View {
     public typealias Body = Never
-    public let pixel: Pixel
-    @inlinable public init(_ pixel: Pixel) { self.pixel=pixel }
+    @usableFromInline let storedPixel:Pixel
+    @usableFromInline let usesPrimary:Bool
+    @inlinable public var pixel:Pixel {
+        if usesPrimary { return _renderColorScheme == .dark ? Pixel(255,255,255) : Pixel(0,0,0) }
+        return storedPixel
+    }
+    @inlinable public init(_ pixel: Pixel) { self.storedPixel=pixel;self.usesPrimary=false }
+    @usableFromInline init(primary:Bool) { self.storedPixel = .clear;self.usesPrimary=primary }
     @inlinable public var body: Never { fatalError("Primitive body") }
     @inlinable public func _pixel(_ x: Int,_ y: Int,in rect: Rect) -> Pixel { rect.contains(x,y) ? pixel : .clear }
     @inlinable public func sizeThatFits(_ proposal:Size)->Size { proposal }
@@ -74,6 +80,9 @@ extension Never: View {
     @inlinable public static var green: Color { Color(Pixel(0,255,0)) }
     @inlinable public static var blue: Color { Color(Pixel(0,0,255)) }
     @inlinable public static var clear: Color { Color(.clear) }
+    @inlinable public static var black:Color { Color(Pixel(0,0,0)) }
+    @inlinable public static var white:Color { Color(Pixel(255,255,255)) }
+    @inlinable public static var primary:Color { Color(primary:true) }
 }
 @frozen public struct EmptyView: View {
     public typealias Body = Never
