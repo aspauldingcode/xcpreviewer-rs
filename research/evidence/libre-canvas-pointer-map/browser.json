@@ -1,0 +1,186 @@
+{
+  "state": "passed",
+  "scope": "Actual Mac in-app browser coordinate clicks/drags; original WASM, not private native input parity",
+  "url": "http://127.0.0.1:53544/",
+  "tab": 23,
+  "pid_at_launch": 94598,
+  "source": "~/.cache/libre-canvas/pointer-browser-20261203/Pointer.swift",
+  "source_sha256": "00a365392d2ebdabca90b6b48977921457dd8717f956172970b23aa2958289ac",
+  "module_sha256": "0a71dd15f4ad5959f5548311a3f85488911b1fb14c90f1eeafaabbdf6c5c188e",
+  "initial": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "state_format": [
+    "value",
+    "revision",
+    "sequence",
+    "pressed"
+  ],
+  "trace": [
+    {
+      "action": "enable chrome",
+      "scale": 2,
+      "zoom": 4,
+      "state": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "intrinsic": [
+        96,
+        144
+      ],
+      "css_rect": {
+        "left": 812.796875,
+        "top": 235,
+        "width": 192,
+        "height": 288
+      }
+    },
+    {
+      "action": "body click logical20,20",
+      "scale": 2,
+      "zoom": 4,
+      "state": [
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "action": "header click logical20,16",
+      "scale": 2,
+      "zoom": 4,
+      "state": [
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "action": "toggle1x",
+      "scale": 1,
+      "zoom": 4,
+      "state": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "intrinsic": [
+        48,
+        72
+      ]
+    },
+    {
+      "action": "body click logical20,20",
+      "scale": 1,
+      "zoom": 4,
+      "state": [
+        0,
+        2,
+        4,
+        0
+      ]
+    },
+    {
+      "action": "zoom50%",
+      "scale": 1,
+      "zoom": 0.5,
+      "state": [
+        0,
+        2,
+        4,
+        0
+      ],
+      "css_rect": {
+        "left": 896.796875,
+        "top": 361,
+        "width": 24,
+        "height": 36
+      }
+    },
+    {
+      "action": "body click logical20,20",
+      "scale": 1,
+      "zoom": 0.5,
+      "state": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    {
+      "action": "header click logical20,16",
+      "scale": 1,
+      "zoom": 0.5,
+      "state": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    {
+      "action": "restore2x/400%",
+      "scale": 2,
+      "zoom": 4,
+      "state": [
+        1,
+        3,
+        6,
+        0
+      ]
+    },
+    {
+      "action": "drag body20,20 to header20,16",
+      "scale": 2,
+      "zoom": 4,
+      "state": [
+        1,
+        3,
+        8,
+        0
+      ]
+    },
+    {
+      "action": "drag body20,20 to outside49,20",
+      "scale": 2,
+      "zoom": 4,
+      "state": [
+        1,
+        3,
+        10,
+        0
+      ]
+    }
+  ],
+  "final": {
+    "value": 1,
+    "revision": 3,
+    "sequence": 10,
+    "pressed": 0,
+    "scale": 2,
+    "zoom": 4,
+    "chrome": true
+  },
+  "native_live_host_id": "",
+  "console_errors_or_warnings": [],
+  "is_trusted_instrumented": false,
+  "dom_invalid_geometry_injection_tested": false,
+  "linux_browser_tested": false,
+  "existing_tabs_reloaded": false,
+  "notes": [
+    "CUA reset reported first call not executed; one documented retry created new tab.",
+    "Coordinate body positive controls precede header no-op controls. Module identity remains unchanged across all actions.",
+    "Drags verify captured release in header/outside without activation; broader touch/keyboard/mask/rotation remain unqualified."
+  ],
+  "coordinate_convention": "Body labels use content logical points. Header labels use full-canvas logical points. Body20,20 is canvas20,52 when chrome is enabled."
+}

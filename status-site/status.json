@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:08:32.745321+00:00",
+  "updated_at": "2026-12-03T02:39:37.003286+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Original WASM Color.primary now resolves Light/Dark while drawing, even when stored before subtree overrides. Rounded fills, backgrounds and opacity inherit the active trait; fixed black/white stay fixed. Mac/Linux17allocation hashes/10event rows match,6watch controls and12OCI campaigns pass. Mac browser input/theme independence and3whole PNGs pass. This is an original palette, not Text/native color fidelity; Linux browser, full SwiftUI and local Apple Container remain open.",
+  "current_focus": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-03",
+      "title": "Pointer transport respects view-only chrome and scale",
+      "detail": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity."
+    },
     {
       "date": "2026-12-03",
       "title": "WASM semantic foreground resolves inherited appearance",
@@ -840,5 +845,17 @@
     "linux_browser_tested": false,
     "native_oracle_tested": false,
     "live_url": "http://127.0.0.1:50958/"
+  },
+  "portable_pointer_mapping": {
+    "updated_at": "2026-12-03T02:39:37.003286+00:00",
+    "state": "Mac-Linux-Node-WASM-and-Mac-browser-passed",
+    "run_id": 47020431357,
+    "evidence": "research/evidence/libre-canvas-pointer-map",
+    "matrix_configurations": 28,
+    "event_pixel_rows": 242,
+    "browser": "Mac in-app",
+    "linux_browser_tested": false,
+    "native_input_parity": false,
+    "live_url": "http://127.0.0.1:53544/"
   }
 }
