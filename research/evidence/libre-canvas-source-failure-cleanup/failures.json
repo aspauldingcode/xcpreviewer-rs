@@ -1,0 +1,29 @@
+{
+  "initial_unit_test": {
+    "command": "python3 -m unittest discover -s packages/canvas-dev -p test_component_source_admission.py",
+    "outcome": "KeyError: tool_cleanup",
+    "scope": "Simulated compiler failure; real watcher/file; missing production receipt field"
+  },
+  "empty_loop_control": {
+    "outcome": "Bounded watcher phase timed out: error",
+    "completed_phases": [
+      "original",
+      "real-source-color-change",
+      "swift-compile-failure",
+      "runtime-abi-failure",
+      "runtime-render-trap"
+    ],
+    "control": "while stride == 192 {}",
+    "node_timeout_exercised": false,
+    "cause": "Unqualified; final admitted/rejected state was not captured"
+  },
+  "changed_route": {
+    "control": "while stride == 192 { _ = canvas_capacity() }",
+    "outcome": "Actual five-second Node timeout, owned root waited with returncode -9; frame and artifact retained; restore passed"
+  },
+  "unit_tests_after_fix": {
+    "count": 5,
+    "state": "passed",
+    "scope": "Component controller/tools tests; not native Canvas"
+  }
+}

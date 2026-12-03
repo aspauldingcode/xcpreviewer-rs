@@ -1,0 +1,138 @@
+{
+  "host_system": "Linux",
+  "apple_sdk_used": false,
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "stages": [
+    {
+      "phase": "original",
+      "frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "dark_pixel_sha256": null,
+        "sha256": "dc5d7ea80ef2bf9337b9fb5865c32ac9685a72ad94a66336cd304d6183d195c2",
+        "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 1,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      }
+    },
+    {
+      "phase": "real-source-color-change",
+      "frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "dark_pixel_sha256": null,
+        "sha256": "082a6582002947cd0e325b4c0aed9d5318cc3571ee2a2558e1d0efad8082fca1",
+        "source_sha256": "1942d5cbc2dd3cff477abbb1ada444ed41b1b0e561ef33aeb9d52a20c617d36d",
+        "pixel_sha256": "6da7b049dc7ee010a4bd8bbbca4142d2d764755d7532d6b482de275ffa39ff21",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 2,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      }
+    },
+    {
+      "phase": "swift-compile-failure",
+      "frame_retained": true,
+      "retained_module_sha256": "082a6582002947cd0e325b4c0aed9d5318cc3571ee2a2558e1d0efad8082fca1",
+      "source_sha256": "12f89029268cf6027f40f139606efd5ee8a7e7551354edbbf6cd5d18fe990105",
+      "tool_cleanup": {
+        "root_reaped": true,
+        "returncode": 1
+      },
+      "elapsed_ms": 523,
+      "error": "t be separated by ';'\n48 | \n\n/tmp/canvas-swift-source-v36wlcl5/Input.swift:47:17: error: expressions are not allowed at the top level\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- error: expressions are not allowed at the top level\n48 | \n\n/tmp/canvas-swift-source-v36wlcl5/Input.swift:47:1: error: cannot find 'this' in scope\n45 | }\n46 | \n47 | this is invalid Swift\n   | `- error: cannot find 'this' in scope\n48 | \n\n/tmp/canvas-swift-source-v36wlcl5/Input.swift:47:9: error: cannot find type 'invalid' in scope\n45 | }\n46 | \n47 | this is invalid Swift\n   |         `- error: cannot find type 'invalid' in scope\n48 | \n\n/tmp/canvas-swift-source-v36wlcl5/Input.swift:47:17: error: expected module member name after module name\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- error: expected module member name after module name\n48 | \n\n/tmp/canvas-swift-source-v36wlcl5/Input.swift:47:17: warning: expression of type 'module<Swift>' is unused [#NoUsage]\n45 | }\n46 | \n47 | this is invalid Swift\n   |                 `- warning: expression of type 'module<Swift>' is unused [#NoUsage]\n48 | \n\n[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>\n"
+    },
+    {
+      "phase": "runtime-abi-failure",
+      "frame_retained": true,
+      "retained_module_sha256": "082a6582002947cd0e325b4c0aed9d5318cc3571ee2a2558e1d0efad8082fca1",
+      "source_sha256": "b4a6a594abfaa2a5319487ed6dc0fbe1fb68210a43292811aeaba49a7b6b2f11",
+      "tool_cleanup": {
+        "root_reaped": true,
+        "returncode": 1
+      },
+      "elapsed_ms": 885,
+      "error": "Tool failed: file:///opt/libre-canvas/packages/wasm-input-core/admit.mjs:4\nconst assert=(v,m)=>{if(!v)throw Error(m);},sha=b=>crypto.createHash('sha256').update(b).digest('hex');\n                                 ^\n\nError: Component geometry/memory mismatch\n    at assert (file:///opt/libre-canvas/packages/wasm-input-core/admit.mjs:4:34)\n    at file:///opt/libre-canvas/packages/wasm-input-core/admit.mjs:11:1\n\nNode.js v18.19.1\n"
+    },
+    {
+      "phase": "runtime-render-trap",
+      "frame_retained": true,
+      "retained_module_sha256": "082a6582002947cd0e325b4c0aed9d5318cc3571ee2a2558e1d0efad8082fca1",
+      "source_sha256": "2c390764f25011f76b801ed366701d545f70a5270d9ae41cc1f4220c73fb3c40",
+      "tool_cleanup": {
+        "root_reaped": true,
+        "returncode": 1
+      },
+      "elapsed_ms": 926,
+      "error": "Tool failed: wasm://wasm/input.wasm-2e464496:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-2e464496:wasm-function[13]:0x4b4)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-2e464496:wasm-function[12]:0x366)\n    at file:///opt/libre-canvas/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v18.19.1\n"
+    },
+    {
+      "phase": "runtime-render-deadline",
+      "frame_retained": true,
+      "retained_module_sha256": "082a6582002947cd0e325b4c0aed9d5318cc3571ee2a2558e1d0efad8082fca1",
+      "source_sha256": "d51fe898c80907047dfca47a20d7f8d92348ce45e1b99b1a4cfeda65ed87cf4a",
+      "tool_cleanup": {
+        "root_reaped": true,
+        "returncode": -9
+      },
+      "elapsed_ms": 5828,
+      "error": "Tool command exceeded 5 seconds"
+    },
+    {
+      "phase": "restore",
+      "frame": {
+        "kind": "portable",
+        "abi": "swift-input-v1",
+        "dark_pixel_sha256": null,
+        "sha256": "dc5d7ea80ef2bf9337b9fb5865c32ac9685a72ad94a66336cd304d6183d195c2",
+        "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+        "width": 48,
+        "height": 40,
+        "stride": 192,
+        "instance_generation": 3,
+        "title": "Preview",
+        "scale": 2,
+        "chrome": false,
+        "color_scheme": "light"
+      }
+    }
+  ],
+  "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+  "tools": {
+    "swiftc": {
+      "invocation": "/usr/bin/swiftc",
+      "resolved_path": "/usr/bin/swift-driver"
+    },
+    "clang": {
+      "invocation": "/usr/lib/llvm-18/bin/clang",
+      "resolved_path": "/usr/lib/llvm-18/bin/clang"
+    },
+    "wasm_ld": {
+      "invocation": "/usr/lib/llvm-18/bin/wasm-ld",
+      "resolved_path": "/usr/lib/llvm-18/bin/lld"
+    },
+    "node": {
+      "invocation": "/usr/bin/node",
+      "resolved_path": "/usr/bin/node"
+    }
+  },
+  "close_while_building_seconds": 0.002,
+  "state": "passed",
+  "watcher_joined": true,
+  "source_symlink_rejected": true,
+  "source_fifo_rejected": true,
+  "original_user_project_changed": false
+}

@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-03 — WASM source trap/deadline and cleanup receipts
+
+Source reload now retains failed tool cleanup receipts. Actual owned Swift source controls exercise compile failure, ABI mismatch, a WASM render trap and a5s Node render deadline while preserving the exact last-good frame and module bytes. Mac/Linux OCI47027048166 pass7watch phases, restore original pixels, wait all4failed tool roots and join the watcher; all13OCI campaigns pass. This is source admission/runtime qualification, not browser Worker or private Canvas lifecycle parity. The failed empty-loop control is retained; the successful changed loop calls the original linked C helper without host imports. [Contract](packages/canvas-dev/SOURCE-FAILURE-CONTRACT.md).
+
 ## 2026-12-03 — portable pointer mapping and view-only chrome
 
 The original browser transport maps CSS/intrinsic/logical coordinates, ignores header/outside downs before capture, forwards finite captured release outside/header, and turns invalid-geometry ups into cancel. WASM still owns app hit testing/state. The same product helper runs headlessly without a DOM model: Mac/Linux OCI47020431357 agree on28scale/zoom/chrome configurations and242actual WASM event/pixel rows; all13OCI campaigns plus HTTP/denial controls pass. Actual Mac browser taps at2x/1x,400%/50% zoom activate correctly; header taps leave app sequence unchanged; body→header/outside drags release without activation. Final owned demo http://127.0.0.1:53544/ is1/rev3/seq10,2x/400%/chrome on. A single self-contained app.js keeps older server asset routes compatible; existing delivered tabs were preserved. This is not private native input, broad touch/keyboard/mask/rotation or Linux-browser parity. [Contract](packages/canvas-dev/POINTER-CONTRACT.md).

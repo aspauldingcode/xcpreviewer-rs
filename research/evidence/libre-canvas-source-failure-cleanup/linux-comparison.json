@@ -1,0 +1,32 @@
+{
+  "run_id": 47027048166,
+  "source_commit": "28af3c53e9d9b34ab3335f771faf96edb26b45ce",
+  "artifact_id": 15682575475,
+  "artifact_sha256": "a267fda923f8b6c739e2c91eca7ad26697fbc9b5c2d0273be99e15b48ed83aa2",
+  "conclusion": "success",
+  "state": "passed",
+  "campaigns": [
+    "embedded-input",
+    "source-watch",
+    "counter",
+    "pointer-map",
+    "composition",
+    "optional",
+    "opacity",
+    "rounded",
+    "measurement",
+    "hstack",
+    "vstack",
+    "environment",
+    "semantic"
+  ],
+  "source_watch_phases": 7,
+  "failure_controls": 4,
+  "mac_linux_positive_pixel_hashes_equal": true,
+  "all_four_failure_module_digests_retained": true,
+  "all_four_failed_tool_roots_waited": true,
+  "node_deadline_returncode": -9,
+  "node_deadline_seconds": 5,
+  "watchers_joined": true,
+  "scope": "Actual original source/compiler/linker/Node admission on Mac and non-root isolated Linux OCI; no browser Worker or native Canvas lifecycle verification"
+}

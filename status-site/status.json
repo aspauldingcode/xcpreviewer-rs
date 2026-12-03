@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T03:08:18.130390+00:00",
+  "updated_at": "2026-12-03T03:26:06.433207+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity. Read-only follow-up observes both Auto controls resolving Dark with browser Dark and unchanged app state; controlled preference-change delivery remains untested.",
+  "current_focus": "Source reload now retains failed tool cleanup receipts. Actual owned Swift source controls exercise compile failure, ABI mismatch, a WASM render trap and a5s Node render deadline while preserving the exact last-good frame and module bytes. Mac/Linux OCI47027048166 pass7watch phases, restore original pixels, wait all4failed tool roots and join the watcher; all13OCI campaigns pass. This is source admission/runtime qualification, not browser Worker or private Canvas lifecycle parity. The failed empty-loop control is retained; the successful changed loop calls the original linked C helper without host imports.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-03",
+      "title": "WASM source failures retain last-good frame and cleanup evidence",
+      "detail": "Source reload now retains failed tool cleanup receipts. Actual owned Swift source controls exercise compile failure, ABI mismatch, a WASM render trap and a5s Node render deadline while preserving the exact last-good frame and module bytes. Mac/Linux OCI47027048166 pass7watch phases, restore original pixels, wait all4failed tool roots and join the watcher; all13OCI campaigns pass. This is source admission/runtime qualification, not browser Worker or private Canvas lifecycle parity. The failed empty-loop control is retained; the successful changed loop calls the original linked C helper without host imports."
+    },
     {
       "date": "2026-12-03",
       "title": "Pointer transport respects view-only chrome and scale",
@@ -863,5 +868,17 @@
       "controlled_preference_change_tested": false,
       "scope": "Read-only Mac browser endpoint; no transition instrumentation or new pixel readback"
     }
+  },
+  "wasm_source_failure_cleanup": {
+    "updated_at": "2026-12-03T03:26:06.433207+00:00",
+    "state": "Mac-and-Linux-OCI-source-failure-cleanup-passed",
+    "evidence": "research/evidence/libre-canvas-source-failure-cleanup",
+    "run_id": 47027048166,
+    "source_watch_phases": 7,
+    "failure_controls": 4,
+    "node_deadline_seconds": 5,
+    "owned_roots_waited": true,
+    "browser_worker_deadline_tested": false,
+    "native_canvas_lifecycle_tested": false
   }
 }
