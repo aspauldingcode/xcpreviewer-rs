@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-03 — original WASM semantic foreground
+
+Color.primary stores semantic identity and resolves opaque black/white from the active WASM colorScheme during sampling. Fixed black/white stay fixed. A value captured before overrides is exercised through rounded fill, root background, half opacity and optional HStack placement. Mac/Linux OCI run47016487514 match17whole allocations/10event rows,68no-write controls and6watch stages; all12OCI campaigns plus prior HTTP/denial controls pass. Ten prior frame/event tables are unchanged. Actual Mac browser tests preserve1/1/2 input state across Dark→Light while Web UI stays Dark;3whole PNG exports match the independent literal-mask oracle. Live original demo: http://127.0.0.1:50958/. This is an original binary palette, not native Color/Text/font fidelity, Retina or Linux-browser coverage. [Contract](examples/wasm-semantic/CONTRACT.md).
+
 ## 2026-12-03 — actual Linux preview HTTP lifecycle
 
 OCI run47013746758 starts an owned CLI on an ephemeral loopback port, verifies served artifact SHA and executes those exact zero-import WASM bytes in Node (17allocation hashes/10event rows match Mac). Eight HTTP denial controls cover Host/Origin/token, readonly source API, native routes and missing artifacts. Presentation metadata accepts valid changes/rejects invalid scale without replacing the module. Five phases cover initial, real source edit, compiler failure/exact last-good, restore and refresh; idle SIGINT exits0/root reaped/watcher false. All11 prior WASM campaigns pass. This is HTTP/Node, not Linux browser/host-port mapping, active-build cancellation, private Canvas parity or full SwiftUI. [Contract](containers/linux/HTTP-CONTRACT.md).

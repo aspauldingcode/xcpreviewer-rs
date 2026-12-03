@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T01:50:07.360217+00:00",
+  "updated_at": "2026-12-03T02:08:32.745321+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "The original preview server passes actual Linux OCI HTTP/source-watch tests: served zero-import WASM executes in Node; real file edit, compile failure/last-good, restore and refresh work. Eight HTTP denial controls pass; idle SIGINT exits0 with watcher stopped/root reaped. Served17allocation hashes/10event rows match Mac; all11 regressions pass. This is headless HTTP/Node, not Linux browser or general SwiftUI coverage; local Apple Container remains unresolved.",
+  "current_focus": "Original WASM Color.primary now resolves Light/Dark while drawing, even when stored before subtree overrides. Rounded fills, backgrounds and opacity inherit the active trait; fixed black/white stay fixed. Mac/Linux17allocation hashes/10event rows match,6watch controls and12OCI campaigns pass. Mac browser input/theme independence and3whole PNGs pass. This is an original palette, not Text/native color fidelity; Linux browser, full SwiftUI and local Apple Container remain open.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-03",
+      "title": "WASM semantic foreground resolves inherited appearance",
+      "detail": "Original WASM Color.primary now resolves Light/Dark while drawing, even when stored before subtree overrides. Rounded fills, backgrounds and opacity inherit the active trait; fixed black/white stay fixed. Mac/Linux17allocation hashes/10event rows match,6watch controls and12OCI campaigns pass. Mac browser input/theme independence and3whole PNGs pass. This is an original palette, not Text/native color fidelity; Linux browser, full SwiftUI and local Apple Container remain open."
+    },
     {
       "date": "2026-12-03",
       "title": "Linux preview HTTP, real reload and cleanup pass",
@@ -819,5 +824,21 @@
       "linux_browser_tested": false,
       "active_build_shutdown_tested": false
     }
+  },
+  "swift_semantic_color": {
+    "updated_at": "2026-12-03T02:08:32.745321+00:00",
+    "state": "Mac-Linux-OCI-runtime-and-Mac-browser-passed",
+    "scope": "Original lazy Color.primary black/white palette; not native Color/Text parity",
+    "run_id": 47016487514,
+    "evidence": "research/evidence/libre-canvas-swift-semantic",
+    "allocations": 17,
+    "event_rows": 10,
+    "invalid_render_no_write": 68,
+    "watch_controls": 6,
+    "browser_pngs": 3,
+    "browser": "Mac in-app",
+    "linux_browser_tested": false,
+    "native_oracle_tested": false,
+    "live_url": "http://127.0.0.1:50958/"
   }
 }

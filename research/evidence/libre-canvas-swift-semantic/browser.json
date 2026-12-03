@@ -1,0 +1,83 @@
+{
+  "state": "passed",
+  "scope": "Actual Mac in-app browser; original WASM semantic palette, not native SwiftUI",
+  "url": "http://127.0.0.1:50958/",
+  "tab": 22,
+  "pid_at_launch": 70621,
+  "source": "~/.cache/libre-canvas/semantic-browser-20261203/Semantic.swift",
+  "source_sha256": "00a365392d2ebdabca90b6b48977921457dd8717f956172970b23aa2958289ac",
+  "module_sha256": "5a4923c8527ab829b270df5e3d4408bf2bce5a2b8d7eb4e809b45549e1edf586",
+  "initial": {
+    "scheme": 0,
+    "value": 0,
+    "revision": 0,
+    "sequence": 0
+  },
+  "dark_before_input": {
+    "scheme": 1,
+    "value": 0,
+    "revision": 0,
+    "sequence": 0
+  },
+  "after_real_canvas_locator_click": {
+    "scheme": 1,
+    "value": 1,
+    "revision": 1,
+    "sequence": 2
+  },
+  "final": {
+    "scheme": 0,
+    "value": 1,
+    "revision": 1,
+    "sequence": 2,
+    "ui": "dark",
+    "browser": "light"
+  },
+  "pngs": [
+    {
+      "file": "~/Downloads/canvas-light@2x (16).png",
+      "scheme": "light",
+      "accent": true,
+      "size": [
+        96,
+        80
+      ],
+      "rgba_sha256": "a4a6221d739f675ba1c2d93198a0416204e82ef10514c1944e0414483470e404",
+      "png_sha256": "9f3bb2c186f620ea201e248de40ce7f9fde7da7d2100f1dfb6b3aa27ded7a449",
+      "whole_png_matches": true
+    },
+    {
+      "file": "~/Downloads/canvas-dark@2x (4).png",
+      "scheme": "dark",
+      "accent": true,
+      "size": [
+        96,
+        80
+      ],
+      "rgba_sha256": "e950dca7c1465b6afc051acc260808e17f4de82810682ac432ab5ea53e2f4c5a",
+      "png_sha256": "9a6cab470732085fc409b37bb9b514b036b2bd9182e07030a3eabbcf17747494",
+      "whole_png_matches": true
+    },
+    {
+      "file": "~/Downloads/canvas-light@2x (17).png",
+      "scheme": "light",
+      "accent": false,
+      "size": [
+        96,
+        80
+      ],
+      "rgba_sha256": "8046def3a8574c4b2d6d4cbe144f9ef250b92ffeb90dd04099c1f17cec2798ce",
+      "png_sha256": "4a257bf804942ab7a4446895b2269de5d6fe1705d57b3726674e05de56417850",
+      "whole_png_matches": true
+    }
+  ],
+  "console_errors_or_warnings": [],
+  "auto_preference_change_event_tested": false,
+  "is_trusted_instrumented": false,
+  "native_runtime_constructed": false,
+  "scaling": "2x pixel scaling, not native Retina",
+  "notes": [
+    "An immediate post-Light-selection read still showed the prior Dark frame; final read and full PNG comparison confirm accepted Light.",
+    "CUA first invocation reported reset/not executed; one documented retry created the new tab. Existing tabs/services were preserved."
+  ]
+}
