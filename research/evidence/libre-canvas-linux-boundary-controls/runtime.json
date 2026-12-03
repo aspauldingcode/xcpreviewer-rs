@@ -1,0 +1,123 @@
+{
+  "state": "passed",
+  "run_id": 47012188067,
+  "run_url": "https://github.com/aspauldingcode/xcpreviewer-rs/actions/runs/47012188067",
+  "source_commit": "adf65773",
+  "artifact_id": 15675936043,
+  "artifact_sha256": "b9378c9eba1b00511ac8f982093ac85b18cd7fc479e08140aaee7a31251549e4",
+  "contract": "containers/linux/ISOLATION-CONTRACT.md",
+  "scope": "Actual outer-container Python operations; not new WASM resource imports or universal sandbox proof",
+  "cohorts": [
+    {
+      "name": "libre-canvas-restricted",
+      "result": {
+        "state": "passed",
+        "scope": "Specific guest write/socket operations; not universal sandbox proof",
+        "identity": {
+          "system": "Linux",
+          "uid": 10001
+        },
+        "root_write": {
+          "denied": true,
+          "errno": 30
+        },
+        "work_roundtrip": {
+          "bytes": 5,
+          "passed": true,
+          "owned_probe_removed": true
+        },
+        "loopback_roundtrip": {
+          "bytes": 5,
+          "passed": true,
+          "sockets_closed": true
+        },
+        "outbound": {
+          "denied": true,
+          "errno": 101,
+          "elapsed_ms": 0
+        }
+      },
+      "exit": 0,
+      "expected_rejection": false,
+      "stderr_bytes": 0,
+      "user": "10001:10001",
+      "readonly_root": true,
+      "network": "none",
+      "host_mounts": [],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges"
+      ],
+      "memory": 134217728,
+      "cpu": 1000000000,
+      "tmpfs": {
+        "/work": "rw,nosuid,size=8m,uid=10001,gid=10001"
+      }
+    },
+    {
+      "name": "libre-canvas-writable-control",
+      "result": {
+        "state": "failed",
+        "scope": "Specific guest write/socket operations; not universal sandbox proof",
+        "identity": {
+          "system": "Linux",
+          "uid": 10001
+        },
+        "root_write": {
+          "denied": false,
+          "owned_probe_removed": true
+        },
+        "error_type": "BoundaryFailure",
+        "error": "root-write-allowed"
+      },
+      "exit": 1,
+      "expected_rejection": true,
+      "stderr_bytes": 0,
+      "user": "10001:10001",
+      "readonly_root": false,
+      "network": "none",
+      "host_mounts": [],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_options": [
+        "no-new-privileges"
+      ],
+      "memory": 134217728,
+      "cpu": 1000000000,
+      "tmpfs": {
+        "/work": "rw,nosuid,size=8m,uid=10001,gid=10001"
+      }
+    }
+  ],
+  "mac_admission_control": {
+    "exit": 1,
+    "error": "non-root-linux-required",
+    "filesystem_and_socket_probes_started": false
+  },
+  "regression": {
+    "state": "passed",
+    "campaigns": [
+      "embedded-input",
+      "source-watch",
+      "counter",
+      "composition",
+      "optional",
+      "opacity",
+      "rounded",
+      "measurement",
+      "hstack",
+      "vstack",
+      "environment"
+    ],
+    "source_manifest_verified": true,
+    "uid": 10001,
+    "kernel": "7.0.0-1020-azure",
+    "source_commit_at_snapshot": "adf65773b003820c5db19b2dfaab669942d21987",
+    "environment_allocation_hashes_unchanged": 17,
+    "environment_event_rows_unchanged": 10,
+    "linux_browser_tested": false
+  }
+}
