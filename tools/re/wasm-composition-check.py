@@ -11,13 +11,13 @@ def redact(diagnostic,root,selected):
  return re.sub(r'/[^\s:]*canvas-swift-source-[^/\s:]+','<build>',text).replace(str(Path.home()),'<home>')
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional','opacity','rounded','measurement','hstack','vstack','environment'],default='composition')
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',required=True,type=Path);p.add_argument('--require-linux',action='store_true');p.add_argument('--fixture',choices=['composition','optional','opacity','rounded','measurement','hstack','vstack','environment','semantic'],default='composition')
  for key in ['swiftc','clang','wasm-ld','node']:p.add_argument('--'+key)
  a=p.parse_args()
  if a.require_linux and platform.system()!='Linux':raise ValueError('Actual Linux host required')
  report=dict(host_system=platform.system(),fixture=a.fixture,swiftui_qualified=False,browser_tested=False,native_oracle_tested=False,controls=[])
  try:
-  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);paths=dict(composition='examples/wasm-composition/Composition.swift',optional='examples/wasm-optional/Optional.swift',opacity='examples/wasm-opacity/Opacity.swift',rounded='examples/wasm-rounded/Rounded.swift',measurement='examples/wasm-measurement/Measurement.swift',hstack='examples/wasm-hstack/HStack.swift',vstack='examples/wasm-vstack/VStack.swift',environment='examples/wasm-environment/Environment.swift');source=(ROOT/paths[a.fixture]).read_bytes()
+  selected=compiler.tools(a.swiftc,a.clang,a.wasm_ld,a.node);paths=dict(composition='examples/wasm-composition/Composition.swift',optional='examples/wasm-optional/Optional.swift',opacity='examples/wasm-opacity/Opacity.swift',rounded='examples/wasm-rounded/Rounded.swift',measurement='examples/wasm-measurement/Measurement.swift',hstack='examples/wasm-hstack/HStack.swift',vstack='examples/wasm-vstack/VStack.swift',environment='examples/wasm-environment/Environment.swift',semantic='examples/wasm-semantic/Semantic.swift');source=(ROOT/paths[a.fixture]).read_bytes()
   if a.fixture=='environment':
    probe=b'private struct TraitProbe { var dark: Bool }\nprivate func readTrait(_ dark: Bool) -> Bool { let values=TraitProbe(dark:dark); let path=\\TraitProbe.dark; return values[keyPath:path] }\n'+(ROOT/'packages/wasm-input-core/Input.swift').read_bytes().replace(b'inside && value == 1',b'inside && readTrait(value == 1)')
    try:
@@ -30,7 +30,7 @@ def main():
   with tempfile.TemporaryDirectory(prefix='wasm-composition-check-') as name:
    root=Path(name);module=root/'input.wasm';module.write_bytes(data)
    env=dict(os.environ,PATH='/nonexistent');env.pop('SDKROOT',None);env.pop('DEVELOPER_DIR',None)
-   runner=ROOT/('examples/wasm-environment/check.mjs' if a.fixture=='environment' else 'examples/wasm-composition/check.mjs')
+   runner=ROOT/('examples/wasm-environment/check.mjs' if a.fixture=='environment' else 'examples/wasm-semantic/check.mjs' if a.fixture=='semantic' else 'examples/wasm-composition/check.mjs')
    execution=json.loads(run_tool([selected['node'],str(runner),str(module),*([a.fixture] if a.fixture in ['opacity','rounded','measurement','hstack','vstack'] else [])],timeout=10,limit=1024*1024,env=env))
    if a.fixture=='optional':execution['scope']='Actual original LibreUI buildOptional some/nil, empty ZStack and three-child builder; not SwiftUI framework/native layout parity'
    if a.fixture=='opacity':execution['scope']='Actual original LibreUI opacity0/0.5/1, nested group alpha and partial-over-partial source-over; not native SwiftUI compositor parity'
@@ -53,6 +53,9 @@ def main():
     edit=source.replace(b'}.padding(4)',b'}.padding(5)');assert edit!=source;bound.write_bytes(edit);changed=wait('ready',edit);good=changed['frame'];assert good['pixel_sha256']!=first['frame']['pixel_sha256']
     report['controls'].append(dict(name='actual Swift layout source edit',source_sha256=good['source_sha256'],pixel_sha256=good['pixel_sha256']))
     failures=[('unsupported API compile rejection',source.replace(b'Color.blue',b'Color.blue.font(1)'),['font'],'Swift compiler missing member'),('invalid padding runtime admission trap',source.replace(b'}.padding(4)',b'}.padding(17)'),['unreachable','RuntimeError'],'WASM unreachable trap before acceptance')]
+    if a.fixture=='semantic':
+     failures[0]=('unsupported API compile rejection',source.replace(b'Color.primary',b'Color.primary.font(1)',1),['font'],'Swift compiler missing member')
+     failures.append(('unsupported semantic style compiler rejection',source.replace(b'Color.primary',b'Color.tertiary',1),['tertiary'],'Swift compiler unsupported semantic style'))
     if a.fixture=='optional':failures.append(('non-View optional branch compile rejection',source.replace(b'Color.green.frame(width: 12, height: 8)',b'1'),['View','buildExpression'],'Swift compiler View constraint rejection'))
     if a.fixture=='rounded':
      for label,value in [('negative',b'-1'),('above subset',b'21')]:
