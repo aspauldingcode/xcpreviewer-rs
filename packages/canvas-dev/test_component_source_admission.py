@@ -2,8 +2,22 @@ import os,sys,tempfile,subprocess,unittest,time,hashlib
 from unittest.mock import patch
 from component_session import ComponentSession,compiler
 from pathlib import Path
+from portable_toolchain import ToolFailure
 ROOT=Path(__file__).resolve().parents[2]
 class SourceAdmission(unittest.TestCase):
+ def test_failed_tool_cleanup_receipt_is_retained(self):
+  # Simulated tool failure; real controller/file/watcher. Runtime campaign is separate.
+  with tempfile.TemporaryDirectory() as name:
+   root=Path(name);source=root/'Input.swift';source.write_bytes(b'owned source')
+   session=ComponentSession(source,root/'work',{})
+   receipt=dict(root_reaped=True,returncode=-9)
+   try:
+    with patch.object(compiler,'build',side_effect=ToolFailure('Tool command exceeded 5 seconds',receipt)):
+     session.start();deadline=time.monotonic()+1.5
+     while session.snapshot()['state']!='error' and time.monotonic()<deadline:time.sleep(.02)
+     self.assertEqual(session.snapshot()['state'],'error')
+     self.assertEqual(session.snapshot()['attempts'][-1]['tool_cleanup'],receipt)
+   finally:session.close()
  def test_cli_rejects_fifo_before_build(self):
   with tempfile.TemporaryDirectory() as name:
    root=Path(name);fifo=root/'Input.swift';os.mkfifo(fifo)
