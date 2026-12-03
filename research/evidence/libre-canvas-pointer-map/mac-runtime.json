@@ -1,0 +1,4493 @@
+{
+  "state": "passed",
+  "host_system": "Darwin",
+  "browser_tested": false,
+  "native_input_parity": false,
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-v1",
+    "module_sha256": "fe621645eb49969fc7244cb38c05def76e44f5e7b901562aa4cef6cc9a70041c",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8",
+    "allocation_sha256": "be1cd0363e48dc86b1fc54014ab18db54ea7146dcefa414892b61b1deccbc949",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Apple Swift version 6.3 (swift-6.3-RELEASE)",
+    "tools": {
+      "swiftc": {
+        "invocation": "<home>/Library/Developer/Toolchains/swift-latest.xctoolchain/usr/bin/swiftc",
+        "resolved_path": "<home>/Library/Developer/Toolchains/swift-6.3-RELEASE.xctoolchain/usr/bin/swift-driver"
+      },
+      "clang": {
+        "invocation": "<home>/Library/Developer/Toolchains/swift-latest.xctoolchain/usr/bin/clang",
+        "resolved_path": "<home>/Library/Developer/Toolchains/swift-6.3-RELEASE.xctoolchain/usr/bin/clang-21"
+      },
+      "wasm_ld": {
+        "invocation": "<home>/Library/Developer/Toolchains/swift-latest.xctoolchain/usr/bin/wasm-ld",
+        "resolved_path": "<home>/Library/Developer/Toolchains/swift-6.3-RELEASE.xctoolchain/usr/bin/lld"
+      },
+      "node": {
+        "invocation": "/etc/profiles/per-user/8amps/bin/node",
+        "resolved_path": "/nix/store/5yg5s9l9c46f7y8zwy3bbr4pxg97qqka-nodejs-slim-24.22.1/bin/node"
+      }
+    },
+    "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "fe621645eb49969fc7244cb38c05def76e44f5e7b901562aa4cef6cc9a70041c",
+    "imports": 0,
+    "matrix": [
+      {
+        "scale": 1,
+        "zoom": 0.375,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 0.375,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 0.5,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 0.5,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 0.73,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 0.73,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 1,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 1,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 2,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 2,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 4,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 4,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 8,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 1,
+        "zoom": 8,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 0.375,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 0.375,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 0.5,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 0.5,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 0.73,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 0.73,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 1,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 1,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 2,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 2,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 4,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 4,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 8,
+        "chrome": false,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "scale": 2,
+        "zoom": 8,
+        "chrome": true,
+        "final": [
+          1,
+          1,
+          8,
+          0
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "label": "1/0.375/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/0.375/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/0.375/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.375/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/0.5/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/0.5/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.5/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/0.73/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/0.73/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/0.73/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/1/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/1/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/1/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/2/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/2/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/2/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/4/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/4/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/4/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/8/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "1/8/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "1/8/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/0.375/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/0.375/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.375/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/0.5/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/0.5/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.5/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/0.73/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/0.73/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20.000000000000004,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20.000000000000004,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/0.73/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/1/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/1/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/1/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/2/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/2/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/2/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/4/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/4/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/4/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/8/false/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/false/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "2/8/true/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/down-outside-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          3,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/outside-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 49,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          4,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/down-above-release",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          5,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/header-or-above-up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": -16
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          6,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/down-before-geometry-loss",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "2/8/true/invalid-up-cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          1,
+          1,
+          8,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      },
+      {
+        "label": "zero-width/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "zero-width/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "zero-height/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "zero-height/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "zero-scale/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "zero-scale/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "unsupported-scale/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "unsupported-scale/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "nonfinite-width/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "nonfinite-width/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "nonfinite-height/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "nonfinite-height/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "header-only/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "header-only/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "untyped-chrome/armed",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "untyped-chrome/cancel",
+        "packet": {
+          "type": "pointer",
+          "kind": 3,
+          "x": 0,
+          "y": 0
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "presentation-change/down",
+        "packet": {
+          "type": "pointer",
+          "kind": 1,
+          "x": 20,
+          "y": 20
+        },
+        "result": 0,
+        "state": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pixel_sha256": "b965839df481ac3cf8b5d3850fc13a86fd33d199939c6509ef26ffec72f2d2e8"
+      },
+      {
+        "label": "presentation-change/up",
+        "packet": {
+          "type": "pointer",
+          "kind": 2,
+          "x": 20,
+          "y": 20
+        },
+        "result": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "pixel_sha256": "a437e99aa77106f017c03c61b37e9a0e6a348e7f64819a6eab2553645ae2f7c0"
+      }
+    ],
+    "invalid_geometry_controls": [
+      "zero-width",
+      "zero-height",
+      "zero-scale",
+      "unsupported-scale",
+      "nonfinite-width",
+      "nonfinite-height",
+      "header-only",
+      "untyped-chrome"
+    ],
+    "scope": "Actual pure product packet mapping and WASM state/pixels; no trusted DOM capture, device masks or private input parity claim"
+  }
+}

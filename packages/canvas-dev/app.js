@@ -1,3 +1,19 @@
+// Single-asset bundle keeps already-running preview servers compatible.
+// This pure export is transport geometry, never an application state/hit-test model.
+export function componentPointerPacket(kind,client,geometry){
+ if(![1,2,3].includes(kind))throw TypeError('Unsupported pointer kind');
+ const cancel={type:'pointer',kind:3,x:0,y:0};if(kind===3)return cancel;
+ const g=geometry,r=g?.rect,scale=g?.scale;
+ if(!r||![client?.clientX,client?.clientY,r.left,r.top,r.width,r.height,g.width,g.height,scale].every(Number.isFinite)||r.width<=0||r.height<=0||g.width<=0||g.height<=0||![1,2].includes(scale)||typeof g.chrome!=='boolean')return kind===2?cancel:null;
+ const width=g.width/scale,height=g.height/scale-(g.chrome?32:0);
+ if(height<=0)return kind===2?cancel:null;
+ const x=(client.clientX-r.left)/r.width*width,y=(client.clientY-r.top)/r.height*g.height/scale-(g.chrome?32:0);
+ if(!Number.isFinite(x)||!Number.isFinite(y))return kind===2?cancel:null;
+ if(kind===1&&(x<0||x>=width||y<0||y>=height))return null;
+ return {type:'pointer',kind,x,y};
+}
+
+function startCanvasUI(){
 const $=id=>document.getElementById(id);
 let token,baseHash=null,dirty=false,saving=false,latest=null,displayed=null,pending=null,worker=null,deadline=null,saveTimer=null,closed=false,failedFrame=null,displayError=null,recapturing=false,capturingCurrent=false;
 function diagnostic(message){$('diagnostic').textContent=message||'';$('diagnostic').style.display=message?'block':'none';}
@@ -86,12 +102,15 @@ $('canvas').addEventListener('click',event=>{const c=$('canvas'),id=c.dataset.li
 function enqueueComponent(owned,body,beforeSend=()=>{}){
  const operation=inputQueue.then(()=>new Promise((resolve,reject)=>{if(componentWorker!==owned||worker!==owned){reject(Error('WASM instance changed before request'));return;}const timer=setTimeout(()=>{if(worker===owned){componentWaiter=null;retireComponent();owned.terminate();worker=null;pending=null;}reject(Error('WASM request deadline; last frame retained'));},5000);componentWaiter={resolve:()=>{clearTimeout(timer);resolve();},reject:error=>{clearTimeout(timer);reject(error);}};beforeSend();owned.postMessage(body);}));inputQueue=operation.catch(()=>{});return operation;
 }
-function componentEvent(kind,event){
- const c=$('canvas'),owned=componentWorker;if(!owned||(!$('follow').checked&&kind!==3)||!['swift-input-v1','swift-input-theme-v1'].includes(c.dataset.wasmAbi))return;
- const rect=c.getBoundingClientRect(),scale=Number(c.dataset.renderScale),x=(event.clientX-rect.left)/rect.width*c.width/scale,y=(event.clientY-rect.top)/rect.height*c.height/scale-(c.dataset.chrome==='1'?32:0);
- enqueueComponent(owned,{type:'pointer',kind,x,y}).catch(error=>diagnostic(error.message));
+function componentPacket(kind,event){
+ if(kind===3)return componentPointerPacket(kind,event,null);
+ const c=$('canvas');return componentPointerPacket(kind,event,c?{rect:c.getBoundingClientRect(),width:c.width,height:c.height,scale:Number(c.dataset.renderScale),chrome:c.dataset.chrome==='1'}:null);
 }
-$('canvas').addEventListener('pointerdown',event=>{if(!componentWorker||!$('follow').checked||event.button!==0||!event.isPrimary||componentPointer!==null)return;componentPointer=event.pointerId;$('canvas').setPointerCapture(event.pointerId);componentEvent(1,event);event.preventDefault();});
+function componentEvent(kind,event,packet=componentPacket(kind,event)){
+ const c=$('canvas'),owned=componentWorker;if(!owned||(!$('follow').checked&&kind!==3)||!['swift-input-v1','swift-input-theme-v1'].includes(c.dataset.wasmAbi)||!packet)return;
+ enqueueComponent(owned,packet).catch(error=>diagnostic(error.message));
+}
+$('canvas').addEventListener('pointerdown',event=>{if(!componentWorker||!$('follow').checked||event.button!==0||!event.isPrimary||componentPointer!==null)return;const packet=componentPacket(1,event);if(!packet)return;componentPointer=event.pointerId;$('canvas').setPointerCapture(event.pointerId);componentEvent(1,event,packet);event.preventDefault();});
 $('canvas').addEventListener('pointerup',event=>{if(event.pointerId!==componentPointer)return;componentPointer=null;componentEvent(2,event);});
 for(const type of ['pointercancel','lostpointercapture'])$('canvas').addEventListener(type,event=>{if(event.pointerId!==componentPointer)return;componentPointer=null;componentEvent(3,event);});
 $('screenshot').onclick=()=>{const c=$('canvas');c.toBlob(blob=>{if(!blob){diagnostic('PNG export failed');return;}const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`canvas-${c.dataset.colorScheme||'light'}@${c.dataset.renderScale}x.png`;link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);},'image/png');};
@@ -108,3 +127,6 @@ window.addEventListener('blur',()=>{if(componentPointer!==null){componentPointer
 window.addEventListener('resize',size);$('zoom').onchange=size;$('follow').onchange=()=>{if($('follow').checked&&latest?.frame)paint(latest.frame);else if(componentWorker){if(componentPointer!==null){componentPointer=null;componentEvent(3,{clientX:0,clientY:0});}}else{worker?.terminate();worker=null;pending=null;clearTimeout(deadline);}};
 window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save();}});
 window.addEventListener('pagehide',()=>{closed=true;worker?.terminate();clearTimeout(deadline);clearTimeout(saveTimer);});poll();
+
+}
+if(typeof document!=='undefined')startCanvasUI();
