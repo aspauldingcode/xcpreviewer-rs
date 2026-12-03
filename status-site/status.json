@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:39:37.003286+00:00",
+  "updated_at": "2026-12-03T03:08:18.130390+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity.",
+  "current_focus": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity. Read-only follow-up observes both Auto controls resolving Dark with browser Dark and unchanged app state; controlled preference-change delivery remains untested.",
   "milestones": [
     {
       "number": 1,
@@ -124,7 +124,7 @@
     {
       "date": "2026-12-03",
       "title": "Pointer transport respects view-only chrome and scale",
-      "detail": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity."
+      "detail": "Portable pointer transport now excludes view-only header downs and cancels invalid-geometry ups; finite captured releases outside/header still reach WASM. Mac/Linux actual helper+WASM match28scale/zoom/chrome cases and242event/pixel rows; all13OCI campaigns pass. Mac browser body taps work at1x/2x and50%/400% zoom, header taps preserve sequence and captured drags outside/header do not activate. This is original transport policy, not private Canvas input/device-mask parity. Read-only follow-up observes both Auto controls resolving Dark with browser Dark and unchanged app state; controlled preference-change delivery remains untested."
     },
     {
       "date": "2026-12-03",
@@ -856,6 +856,12 @@
     "browser": "Mac in-app",
     "linux_browser_tested": false,
     "native_input_parity": false,
-    "live_url": "http://127.0.0.1:53544/"
+    "live_url": "http://127.0.0.1:53544/",
+    "auto_endpoint_observation": {
+      "resolved": "dark",
+      "state_preserved": true,
+      "controlled_preference_change_tested": false,
+      "scope": "Read-only Mac browser endpoint; no transition instrumentation or new pixel readback"
+    }
   }
 }
