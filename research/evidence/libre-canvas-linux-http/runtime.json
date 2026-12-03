@@ -1,0 +1,472 @@
+{
+  "state": "passed",
+  "run_id": 47013746758,
+  "run_url": "https://github.com/aspauldingcode/xcpreviewer-rs/actions/runs/47013746758",
+  "source_commit": "460eb803",
+  "artifact_id": 15675758520,
+  "artifact_sha256": "e1b07da65aea5f68ec197392da8f8b92dd72478f286d325fb1db6c5ed565c7ca",
+  "http": {
+    "state": "passed",
+    "scope": "Linux HTTP server, real file watch and Node WASM; not browser DOM/input",
+    "http": [
+      {
+        "control": "wrong-host",
+        "status": 403
+      },
+      {
+        "control": "wrong-origin",
+        "status": 403
+      },
+      {
+        "control": "wrong-token",
+        "status": 403
+      },
+      {
+        "control": "readonly-source",
+        "status": 403
+      },
+      {
+        "control": "native-input",
+        "status": 403
+      },
+      {
+        "control": "native-capture",
+        "status": 403
+      },
+      {
+        "control": "native-recapture",
+        "status": 403
+      },
+      {
+        "control": "missing-artifact",
+        "status": 404
+      }
+    ],
+    "phases": [
+      {
+        "name": "initial",
+        "frame": {
+          "kind": "portable",
+          "abi": "swift-input-theme-v1",
+          "dark_pixel_sha256": "6492a58432bcdf20d3889c474e25d7fb741b07af68bbd73d13885d3a845e791a",
+          "sha256": "8572552deb36293f0e8ca2b4f9f5bbbd08e0694a5453dfcb7ae376abd385205d",
+          "source_sha256": "8c57af88621db92b6b4aacf60c5e5e6033bef8b2b987f622b6dfa2576994ba1b",
+          "pixel_sha256": "a846549cc320e81b23d1e7ee0e6cf1b14b1ace19bc6ebd6b23a159bb4539a3f5",
+          "width": 48,
+          "height": 40,
+          "stride": 192,
+          "instance_generation": 1,
+          "title": "Preview",
+          "scale": 2,
+          "chrome": false,
+          "color_scheme": "light"
+        }
+      },
+      {
+        "name": "real-file-change",
+        "frame": {
+          "kind": "portable",
+          "abi": "swift-input-theme-v1",
+          "dark_pixel_sha256": "4e37070479c2b0811e6c062997928214791587c286a284d07a5c7cf681f8271e",
+          "sha256": "2dd40bd0131fabb5bff4e974df16627c623cba5bce9e72cc909683fe4330eb08",
+          "source_sha256": "5f741c9fa092e0b275ec9c51be76bca086e198f76034060aaf353307755d0cb0",
+          "pixel_sha256": "9c3b6b9af4e4a83581e3893910b6ef6940d23f79eb6fb8a9791d750e4ae8eedf",
+          "width": 48,
+          "height": 40,
+          "stride": 192,
+          "instance_generation": 2,
+          "title": "Preview",
+          "scale": 1,
+          "chrome": true,
+          "color_scheme": "dark"
+        }
+      },
+      {
+        "name": "compile-failure-last-good",
+        "frame": {
+          "kind": "portable",
+          "abi": "swift-input-theme-v1",
+          "dark_pixel_sha256": "4e37070479c2b0811e6c062997928214791587c286a284d07a5c7cf681f8271e",
+          "sha256": "2dd40bd0131fabb5bff4e974df16627c623cba5bce9e72cc909683fe4330eb08",
+          "source_sha256": "5f741c9fa092e0b275ec9c51be76bca086e198f76034060aaf353307755d0cb0",
+          "pixel_sha256": "9c3b6b9af4e4a83581e3893910b6ef6940d23f79eb6fb8a9791d750e4ae8eedf",
+          "width": 48,
+          "height": 40,
+          "stride": 192,
+          "instance_generation": 2,
+          "title": "Preview",
+          "scale": 1,
+          "chrome": true,
+          "color_scheme": "dark"
+        },
+        "diagnostic": "Tool failed: /tmp/canvas-swift-source-tpgix9wb/Input.swift:96:1: error: expressions are not allowed at the top level\n94 | }\n95 | \n96 | this is invalid Swift\n   | `- error: expressions are not allowed at the top level\n97 | \n\n/tmp/canvas-swift-source-tpgix9wb/Input.swift:96:16: error: consecutive statements on a line must be separated by ';'\n94 | }\n95 | \n96 | this is invalid Swift\n   |                `- error: consecutive statements on a line must be separated by ';'\n97 | \n\n/tmp/canvas-swift-source-tpgix9wb/Input.swift:96:17: error: expressions are not allowed at the top level\n94 | }\n95 | \n96 | this is invalid Swift\n   |                 `- error: expressions are not allowed at the top level\n97 | \n\n/tmp/canvas-swift-source-tpgix9wb/Input.swift:96:1: error: cannot find 'this' in scope\n94 | }\n95 | \n96 | this is invalid Swift\n   | `- error: cannot find 'this' in scope\n97 | \n\n/tmp/canvas-swift-source-tpgix9wb/Input.swift:96:9: error: cannot find type 'invalid' in scope\n94 | }\n95 | \n96 | this is invalid Swift\n   |         `- error: cannot find type 'invalid' in scope\n97 | \n\n/tmp/canvas-swift-source-tpgix9wb/Input.swift:96:17: error: expected module member name after module name\n94 | }\n95 | \n96 | this is invalid Swift\n   |                 `- error: expected module member name after module name\n97 | \n\n/tmp/canvas-swift-source-tpgix9wb/Input.swift:96:17: warning: expression of type 'module<Swift>' is unused [#NoUsage]\n94 | }\n95 | \n96 | this is invalid Swift\n   |                 `- warning: expression of type 'module<Swift>' is unused [#NoUsage]\n97 | \n\n[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>\n"
+      },
+      {
+        "name": "source-restored",
+        "frame": {
+          "kind": "portable",
+          "abi": "swift-input-theme-v1",
+          "dark_pixel_sha256": "6492a58432bcdf20d3889c474e25d7fb741b07af68bbd73d13885d3a845e791a",
+          "sha256": "8572552deb36293f0e8ca2b4f9f5bbbd08e0694a5453dfcb7ae376abd385205d",
+          "source_sha256": "8c57af88621db92b6b4aacf60c5e5e6033bef8b2b987f622b6dfa2576994ba1b",
+          "pixel_sha256": "a846549cc320e81b23d1e7ee0e6cf1b14b1ace19bc6ebd6b23a159bb4539a3f5",
+          "width": 48,
+          "height": 40,
+          "stride": 192,
+          "instance_generation": 3,
+          "title": "Preview",
+          "scale": 1,
+          "chrome": true,
+          "color_scheme": "dark"
+        }
+      },
+      {
+        "name": "authorized-refresh",
+        "frame": {
+          "kind": "portable",
+          "abi": "swift-input-theme-v1",
+          "dark_pixel_sha256": "6492a58432bcdf20d3889c474e25d7fb741b07af68bbd73d13885d3a845e791a",
+          "sha256": "8572552deb36293f0e8ca2b4f9f5bbbd08e0694a5453dfcb7ae376abd385205d",
+          "source_sha256": "8c57af88621db92b6b4aacf60c5e5e6033bef8b2b987f622b6dfa2576994ba1b",
+          "pixel_sha256": "a846549cc320e81b23d1e7ee0e6cf1b14b1ace19bc6ebd6b23a159bb4539a3f5",
+          "width": 48,
+          "height": 40,
+          "stride": 192,
+          "instance_generation": 4,
+          "title": "Preview",
+          "scale": 1,
+          "chrome": true,
+          "color_scheme": "dark"
+        }
+      }
+    ],
+    "owned_server_pid": 8,
+    "served_execution": {
+      "state": "passed",
+      "module_sha256": "8572552deb36293f0e8ca2b4f9f5bbbd08e0694a5453dfcb7ae376abd385205d",
+      "imports": 0,
+      "memory_bytes": 131072,
+      "frames": [
+        {
+          "accent": true,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+        },
+        {
+          "accent": true,
+          "scheme": 0,
+          "stride": 197,
+          "allocation_sha256": "197a8030c92ad49824b665a63d3d2e687d3df8f9fec499a2b33ecdd5e467983c"
+        },
+        {
+          "accent": true,
+          "scheme": 0,
+          "stride": 256,
+          "allocation_sha256": "f666dfa2b944ca6e66131c809cd00d51ed6aae92cad29fc0021bc6f200cff2a9"
+        },
+        {
+          "accent": false,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "537baf1d49b3798a351197eb7b896ab3c1a706a696defcdea5302a66ab79fd78"
+        },
+        {
+          "accent": false,
+          "scheme": 0,
+          "stride": 197,
+          "allocation_sha256": "e6eff0e46bb782400d0b400d089f6658273a3a600eb291b4175dd5eb88a641f6"
+        },
+        {
+          "accent": false,
+          "scheme": 0,
+          "stride": 256,
+          "allocation_sha256": "d17382689e8fe027992a36d6070bef71c48bd1dcdb95a25fec06e9ad732a4cc7"
+        },
+        {
+          "accent": false,
+          "scheme": 1,
+          "stride": 192,
+          "allocation_sha256": "6bbaefd0ea86e2e195f07e023919a07bcf16f13884d17660b7b35572b59fcc0d"
+        },
+        {
+          "accent": false,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "537baf1d49b3798a351197eb7b896ab3c1a706a696defcdea5302a66ab79fd78"
+        },
+        {
+          "accent": false,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "537baf1d49b3798a351197eb7b896ab3c1a706a696defcdea5302a66ab79fd78"
+        },
+        {
+          "accent": true,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+        },
+        {
+          "accent": true,
+          "scheme": 1,
+          "stride": 192,
+          "allocation_sha256": "9f9b3580f24e240711362b7f443a8e685e424aa8983c38255efd90a43b135b1d"
+        },
+        {
+          "accent": true,
+          "scheme": 1,
+          "stride": 197,
+          "allocation_sha256": "afc0c971c97a7535ecaa04a2c728704cda7a72654e344d9e4ffa9467f87e9864"
+        },
+        {
+          "accent": true,
+          "scheme": 1,
+          "stride": 256,
+          "allocation_sha256": "700d0802af3f853db3c7848e8b8f0782204e89b260f2663b6c129f80494860c4"
+        },
+        {
+          "accent": true,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+        },
+        {
+          "accent": true,
+          "scheme": 1,
+          "stride": 192,
+          "allocation_sha256": "9f9b3580f24e240711362b7f443a8e685e424aa8983c38255efd90a43b135b1d"
+        },
+        {
+          "accent": true,
+          "scheme": 1,
+          "stride": 192,
+          "allocation_sha256": "9f9b3580f24e240711362b7f443a8e685e424aa8983c38255efd90a43b135b1d"
+        },
+        {
+          "accent": true,
+          "scheme": 0,
+          "stride": 192,
+          "allocation_sha256": "2233e1887227f8fb67cfc7ac63625a4fe416cf0ed230c3192ec545e8827f786f"
+        }
+      ],
+      "trace": [
+        {
+          "kind": 1,
+          "serial": 1,
+          "expected_revision": 0,
+          "result": 0,
+          "value": 0,
+          "revision": 0,
+          "sequence": 1,
+          "pressed": 1
+        },
+        {
+          "kind": 2,
+          "serial": 2,
+          "expected_revision": 0,
+          "result": 1,
+          "value": 1,
+          "revision": 1,
+          "sequence": 2,
+          "pressed": 0
+        },
+        {
+          "kind": 1,
+          "serial": 3,
+          "expected_revision": 1,
+          "result": 0,
+          "value": 1,
+          "revision": 1,
+          "sequence": 3,
+          "pressed": 1
+        },
+        {
+          "kind": 3,
+          "serial": 4,
+          "expected_revision": 1,
+          "result": 0,
+          "value": 1,
+          "revision": 1,
+          "sequence": 4,
+          "pressed": 0
+        },
+        {
+          "kind": 2,
+          "serial": 5,
+          "expected_revision": 1,
+          "result": 0,
+          "value": 1,
+          "revision": 1,
+          "sequence": 5,
+          "pressed": 0
+        },
+        {
+          "kind": 1,
+          "serial": 6,
+          "expected_revision": 1,
+          "result": 0,
+          "value": 1,
+          "revision": 1,
+          "sequence": 6,
+          "pressed": 1
+        },
+        {
+          "kind": 2,
+          "serial": 7,
+          "expected_revision": 1,
+          "result": 1,
+          "value": 0,
+          "revision": 2,
+          "sequence": 7,
+          "pressed": 0
+        },
+        {
+          "kind": 0,
+          "serial": 8,
+          "expected_revision": 2,
+          "result": -1,
+          "value": 0,
+          "revision": 2,
+          "sequence": 7,
+          "pressed": 0
+        },
+        {
+          "kind": 1,
+          "serial": 8,
+          "expected_revision": 2,
+          "result": 0,
+          "value": 0,
+          "revision": 2,
+          "sequence": 8,
+          "pressed": 1
+        },
+        {
+          "kind": 3,
+          "serial": 9,
+          "expected_revision": 2,
+          "result": 0,
+          "value": 0,
+          "revision": 2,
+          "sequence": 9,
+          "pressed": 0
+        }
+      ],
+      "schemes": [
+        {
+          "scheme": 1,
+          "state": [
+            1,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "scheme": 0,
+          "state": [
+            1,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "scheme": 1,
+          "state": [
+            0,
+            2,
+            7,
+            0
+          ]
+        },
+        {
+          "scheme": 0,
+          "state": [
+            0,
+            2,
+            8,
+            1
+          ]
+        },
+        {
+          "scheme": 1,
+          "state": [
+            0,
+            2,
+            8,
+            1
+          ]
+        },
+        {
+          "scheme": 0,
+          "state": [
+            0,
+            2,
+            9,
+            0
+          ]
+        }
+      ],
+      "invalid_render_no_write": 68,
+      "invalid_scheme_no_mutation": true,
+      "scope": "Original typed-selector Environment property wrapper, scoped colorScheme measurement/render restoration and state-preserving root traits; not SwiftUI key-path/environment/native color parity"
+    },
+    "presentation": {
+      "accepted": 200,
+      "invalid": 400,
+      "module_unchanged": true,
+      "scope": "HTTP frame metadata only; no browser appearance claim"
+    },
+    "cleanup": {
+      "root_reaped": true,
+      "returncode": 0,
+      "forced": false,
+      "watcher_alive": false
+    }
+  },
+  "container": {
+    "user": "10001:10001",
+    "exit": 0,
+    "host_mounts": [],
+    "settings": {
+      "NetworkMode": "none",
+      "ReadonlyRootfs": true,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "NanoCpus": 1000000000,
+      "Memory": 2147483648,
+      "Tmpfs": {
+        "/home/canvas": "rw,nosuid,size=64m,uid=10001,gid=10001",
+        "/tmp": "rw,nosuid,size=512m,mode=1777",
+        "/work": "rw,nosuid,size=64m,uid=10001,gid=10001"
+      }
+    }
+  },
+  "http_stderr_bytes": 0,
+  "regressions": {
+    "state": "passed",
+    "campaigns": [
+      "embedded-input",
+      "source-watch",
+      "counter",
+      "composition",
+      "optional",
+      "opacity",
+      "rounded",
+      "measurement",
+      "hstack",
+      "vstack",
+      "environment"
+    ]
+  },
+  "served_environment_allocation_hashes_equal_mac": 17,
+  "served_environment_event_rows_equal_mac": 10,
+  "linux_browser_tested": false,
+  "host_port_publication_tested": false,
+  "active_build_shutdown_tested": false
+}
