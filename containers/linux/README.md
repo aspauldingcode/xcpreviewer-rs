@@ -41,7 +41,7 @@ system-service upgrade is required.
 
 The script does not deliberately delete its guest or logs on failure, and never
 stops other containers or the global service. A failed container runtime/manager
-may remove guest directories during cleanup; export evidence before teardown. It attempts eleven runtime/check campaigns,
+may remove guest directories during cleanup; export evidence before teardown. It attempts the declared runtime/check campaigns,
 including source edits, compiler failures, traps, last-good retention and watcher
 cleanup. Read `check.log` and per-check JSON under guest `/work/check` while available.
 Linux CI retains the complete result marker and container configuration as an
@@ -91,3 +91,8 @@ Linux OCI HTTP lifecycle passes in run47013746758: served WASM executes in
 Node, with real source changes, last-good retention, authorization controls and
 idle shutdown. See [the contract](HTTP-CONTRACT.md); no Linux browser or host
 port-publication claim follows from the guest loopback test.
+
+Current check mode also includes the original semantic-color fixture: run47016487514
+passes12campaigns, retaining previous operation/HTTP checks. The original palette
+contract is in examples/wasm-semantic; it does not establish native Color/Text or
+Linux-browser parity.

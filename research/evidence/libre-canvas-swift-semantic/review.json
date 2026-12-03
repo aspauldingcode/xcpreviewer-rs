@@ -1,9 +1,14 @@
 {
   "scope": "Original Color.primary sampling, fixed black/white and semantic fixture",
-  "correctness": "Mac runtime passes17allocations/68invalid-render/10event rows and6watch stages. Independent rounded row-inset mask replaces shape implementation algebra. Linux and browser qualification are pending.",
+  "correctness": "Mac/Linux OCI47016487514 pass17allocations/68invalid-render/10event rows and6watch controls with exact source/library/frame/event agreement. All12OCI campaigns pass;10prior frame/event tables unchanged. Actual Mac browser3whole PNG/input/theme controls pass. Literal rounded row-inset mask is independent of shape algorithm.",
   "architecture": "Semantic identity is stored in Color; its pixel getter resolves WASM context while sampled. All existing primitive consumers already use this getter. No host/DOM palette model, native framework or source rewriting.",
   "compatibility": "Color.pixel remains read-only source access. Stored struct layout changes; static modules are rebuilt together. No old precompiled Swift binary ABI compatibility claim. Existing live WASM instances remain untouched.",
   "security": "No new host imports, pointers, assets or OS dependency. Original opaque black/white palette is explicit, not native Color/Text parity.",
   "performance": "One boolean branch in sampling; no allocation or external lookup added. Performance beyond fixture bounds is unqualified.",
-  "limits": ["No Text or foregroundStyle API", "No native palette/contrast/color-space parity", "No concurrent/reentrant/trap-unwind scope claim", "No new browser/input-shape parity campaign"]
+  "limits": [
+    "No Text or foregroundStyle API",
+    "No native palette/contrast/color-space parity",
+    "No concurrent/reentrant/trap-unwind scope claim",
+    "No new browser/input-shape parity campaign"
+  ]
 }

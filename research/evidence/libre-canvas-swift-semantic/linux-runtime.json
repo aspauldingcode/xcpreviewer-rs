@@ -1,0 +1,375 @@
+{
+  "host_system": "Linux",
+  "fixture": "semantic",
+  "swiftui_qualified": false,
+  "browser_tested": false,
+  "native_oracle_tested": false,
+  "controls": [
+    {
+      "name": "initial",
+      "source_sha256": "00a365392d2ebdabca90b6b48977921457dd8717f956172970b23aa2958289ac",
+      "pixel_sha256": "0fa3c17d31fac233fb558485d8251754af535b20583908f6873b1cb40618bf6b"
+    },
+    {
+      "name": "actual Swift layout source edit",
+      "source_sha256": "81d04835c3905171e981f9e8dce1c62d178e3ad09b1cb66e5b50f60ce76202bb",
+      "pixel_sha256": "795be4e033f54c340d3b8c1b588c9318535763c13dbf48f1e5a66eb2d5d3d9c2"
+    },
+    {
+      "name": "unsupported API compile rejection",
+      "retained_module_sha256": "1cb2874146c6201aff550b59eba8799850492dfeee555ff492d391a96888ae3b",
+      "retained_pixel_sha256": "795be4e033f54c340d3b8c1b588c9318535763c13dbf48f1e5a66eb2d5d3d9c2",
+      "failed_source_sha256": "4904ecd341b87a316fc8f6b7cb75d0c2a549b396f461f03c9bb7f4701b469314",
+      "diagnostic_category": "Swift compiler missing member",
+      "bounded_diagnostic_sha256": "0633b04f15d7b0402ca574c058cedc6f7cd57f21f45785c15ab5718b311c23b0",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:4:45: error: value of type 'Color' has no member 'font'\n 2 | \n 3 | // Constructed before any subtree override; resolution must occur while sampling.\n 4 | private let capturedPrimary = Color.primary.font(1)\n   |                                             `- error: value of type 'Color' has no member 'font'\n 5 | \n 6 | private struct Demo: View {\n"
+    },
+    {
+      "name": "invalid padding runtime admission trap",
+      "retained_module_sha256": "1cb2874146c6201aff550b59eba8799850492dfeee555ff492d391a96888ae3b",
+      "retained_pixel_sha256": "795be4e033f54c340d3b8c1b588c9318535763c13dbf48f1e5a66eb2d5d3d9c2",
+      "failed_source_sha256": "d6ee9997bd52e8a0463cbdbfc68c20f5cb350cde42d2d5cd6a6c3f1c7e1ce5b7",
+      "diagnostic_category": "WASM unreachable trap before acceptance",
+      "bounded_diagnostic_sha256": "e50e05f61676d5fb2d0fb16aee2fead2f6e6b5d230a5819a934dbac5452f018c",
+      "bounded_diagnostic_redacted": "Tool failed: wasm://wasm/input.wasm-e9058092:1\n\n\nRuntimeError: unreachable\n    at input.wasm.$e5input12canvasRenderys6UInt32VADF (wasm://wasm/input.wasm-e9058092:wasm-function[17]:0x416)\n    at input.wasm.canvas_render (wasm://wasm/input.wasm-e9058092:wasm-function[16]:0x3f1)\n    at file://<repository>/packages/wasm-input-core/admit.mjs:14:10\n\nNode.js v18.19.1\n"
+    },
+    {
+      "name": "unsupported semantic style compiler rejection",
+      "retained_module_sha256": "1cb2874146c6201aff550b59eba8799850492dfeee555ff492d391a96888ae3b",
+      "retained_pixel_sha256": "795be4e033f54c340d3b8c1b588c9318535763c13dbf48f1e5a66eb2d5d3d9c2",
+      "failed_source_sha256": "bba6ede2a0de7db0f3d31709d955a46001b1d57bdd9bd3b9aab25b96552e16f4",
+      "diagnostic_category": "Swift compiler unsupported semantic style",
+      "bounded_diagnostic_sha256": "427e08f34173c79361e749b63c5856d4ae689e645895d1e00dbe54570e783415",
+      "bounded_diagnostic_redacted": "Tool failed: <build>/Input.swift:4:37: error: type 'Color' has no member 'tertiary'\n 2 | \n 3 | // Constructed before any subtree override; resolution must occur while sampling.\n 4 | private let capturedPrimary = Color.tertiary\n   |                                     `- error: type 'Color' has no member 'tertiary'\n 5 | \n 6 | private struct Demo: View {\n"
+    },
+    {
+      "name": "restore",
+      "pixel_sha256": "0fa3c17d31fac233fb558485d8251754af535b20583908f6873b1cb40618bf6b",
+      "instance_generation": 3
+    }
+  ],
+  "watcher_joined": true,
+  "state": "passed",
+  "build": {
+    "state": "passed",
+    "abi": "swift-input-theme-v1",
+    "dark_pixel_sha256": "6fa633e01dd5bd4023a1ad50c1b66428422a2d3a9016cb1e4579ffdb6b008fd3",
+    "module_sha256": "747d9a384f85b9e3243ba2d5978bf67e5191675f4fb448fba3939efe2ff9a978",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "width": 48,
+    "height": 40,
+    "stride": 192,
+    "pixel_sha256": "0fa3c17d31fac233fb558485d8251754af535b20583908f6873b1cb40618bf6b",
+    "allocation_sha256": "8c5061d621371f0e5c4b3e336d6859535f980483d22f07822517f041fe8e31eb",
+    "initial_state": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_render_no_write": 4,
+    "invalid_event_no_mutation": true,
+    "scope": "ABI admission only; no fixed source color/action model or SwiftUI qualification",
+    "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)",
+    "tools": {
+      "swiftc": {
+        "invocation": "/usr/bin/swiftc",
+        "resolved_path": "/usr/bin/swift-driver"
+      },
+      "clang": {
+        "invocation": "/usr/lib/llvm-18/bin/clang",
+        "resolved_path": "/usr/lib/llvm-18/bin/clang"
+      },
+      "wasm_ld": {
+        "invocation": "/usr/lib/llvm-18/bin/wasm-ld",
+        "resolved_path": "/usr/lib/llvm-18/bin/lld"
+      },
+      "node": {
+        "invocation": "/usr/bin/node",
+        "resolved_path": "/usr/bin/node"
+      }
+    },
+    "source_sha256": "00a365392d2ebdabca90b6b48977921457dd8717f956172970b23aa2958289ac",
+    "apple_sdk_used": false,
+    "native_command_attempted": false,
+    "target": "wasm32-unknown-none-wasm",
+    "swiftui_qualified": false,
+    "view_library": {
+      "name": "LibreUI",
+      "source_sha256": "efd77cce042fee5532d95f3e5784f140ab960d4f512b7d7ce3a11f525b828b53",
+      "scope": "original integer-grid result-builder subset; not Apple SwiftUI"
+    }
+  },
+  "execution": {
+    "state": "passed",
+    "module_sha256": "747d9a384f85b9e3243ba2d5978bf67e5191675f4fb448fba3939efe2ff9a978",
+    "imports": 0,
+    "memory_bytes": 131072,
+    "frames": [
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "8c5061d621371f0e5c4b3e336d6859535f980483d22f07822517f041fe8e31eb"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 197,
+        "allocation_sha256": "87265d0de349980dc4452ddb09cef3b4bb1a6f094b3e376aa02deb7ad704845b"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 256,
+        "allocation_sha256": "cb9e2f21e48b16e03a43ce5592aab40d4a0df1b6d36fd5ebe71c1366c7ad8b75"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "60c41ed7459bc3ebfd5dc8ff7dc2d6b143a3bb81d4331914d00c61dc4438d725"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 197,
+        "allocation_sha256": "202af39c6e173eac61a4d5451e0598f34437c21ad35a23e4c78018fa9e700741"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 256,
+        "allocation_sha256": "ca9a8469818ecde275f1ee16d635c88d6322240b0b91556732283251d8335f0d"
+      },
+      {
+        "accent": false,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "5e8b2803291484b2318018a880a61881604890ab2c2ae95dd77a00b8f2755e37"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "60c41ed7459bc3ebfd5dc8ff7dc2d6b143a3bb81d4331914d00c61dc4438d725"
+      },
+      {
+        "accent": false,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "60c41ed7459bc3ebfd5dc8ff7dc2d6b143a3bb81d4331914d00c61dc4438d725"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "8c5061d621371f0e5c4b3e336d6859535f980483d22f07822517f041fe8e31eb"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "95522cbfd0579d1afc42b04d034788b503f4f51cd7a39416acfb2ac1a8318840"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 197,
+        "allocation_sha256": "fc75b27ff87509cc1ecdf8b53bb449eeb844f7de32cc26f77cccb2521e7ccb6d"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 256,
+        "allocation_sha256": "34cbebb1096f787ffbcbde2d273796c456667c36eb2711f7c04f2c4d955c151c"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "8c5061d621371f0e5c4b3e336d6859535f980483d22f07822517f041fe8e31eb"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "95522cbfd0579d1afc42b04d034788b503f4f51cd7a39416acfb2ac1a8318840"
+      },
+      {
+        "accent": true,
+        "scheme": 1,
+        "stride": 192,
+        "allocation_sha256": "95522cbfd0579d1afc42b04d034788b503f4f51cd7a39416acfb2ac1a8318840"
+      },
+      {
+        "accent": true,
+        "scheme": 0,
+        "stride": 192,
+        "allocation_sha256": "8c5061d621371f0e5c4b3e336d6859535f980483d22f07822517f041fe8e31eb"
+      }
+    ],
+    "trace": [
+      {
+        "kind": 1,
+        "serial": 1,
+        "expected_revision": 0,
+        "result": 0,
+        "value": 0,
+        "revision": 0,
+        "sequence": 1,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 2,
+        "expected_revision": 0,
+        "result": 1,
+        "value": 1,
+        "revision": 1,
+        "sequence": 2,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 3,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 3,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 4,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 4,
+        "pressed": 0
+      },
+      {
+        "kind": 2,
+        "serial": 5,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 5,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 6,
+        "expected_revision": 1,
+        "result": 0,
+        "value": 1,
+        "revision": 1,
+        "sequence": 6,
+        "pressed": 1
+      },
+      {
+        "kind": 2,
+        "serial": 7,
+        "expected_revision": 1,
+        "result": 1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 0,
+        "serial": 8,
+        "expected_revision": 2,
+        "result": -1,
+        "value": 0,
+        "revision": 2,
+        "sequence": 7,
+        "pressed": 0
+      },
+      {
+        "kind": 1,
+        "serial": 8,
+        "expected_revision": 2,
+        "result": 0,
+        "value": 0,
+        "revision": 2,
+        "sequence": 8,
+        "pressed": 1
+      },
+      {
+        "kind": 3,
+        "serial": 9,
+        "expected_revision": 2,
+        "result": 0,
+        "value": 0,
+        "revision": 2,
+        "sequence": 9,
+        "pressed": 0
+      }
+    ],
+    "schemes": [
+      {
+        "scheme": 1,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "scheme": 0,
+        "state": [
+          1,
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "scheme": 1,
+        "state": [
+          0,
+          2,
+          7,
+          0
+        ]
+      },
+      {
+        "scheme": 0,
+        "state": [
+          0,
+          2,
+          8,
+          1
+        ]
+      },
+      {
+        "scheme": 1,
+        "state": [
+          0,
+          2,
+          8,
+          1
+        ]
+      },
+      {
+        "scheme": 0,
+        "state": [
+          0,
+          2,
+          9,
+          0
+        ]
+      }
+    ],
+    "invalid_render_no_write": 68,
+    "invalid_scheme_no_mutation": true,
+    "scope": "Original lazily resolved Color.primary, stored value across overrides, rounded fill/background/opacity and absent-child layout; not native semantic color or Text parity"
+  }
+}
