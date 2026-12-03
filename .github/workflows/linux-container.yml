@@ -65,6 +65,24 @@ jobs:
               assert container['HostConfig']['NetworkMode']=='none' and not container['Mounts']
           print('Actual EROFS/ENETUNREACH, work/loopback positives and writable-root strict rejection passed')
           PYCODE
+      - name: Actual Linux HTTP server, source reload and shutdown
+        run: |
+          set +e
+          timeout --kill-after=5 190 docker run --entrypoint /usr/bin/timeout --name libre-canvas-http \
+            --network none --read-only --cpus 1 --memory 2g \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,size=512m,mode=1777 \
+            --tmpfs /work:rw,nosuid,size=64m,uid=10001,gid=10001 \
+            --tmpfs /home/canvas:rw,nosuid,size=64m,uid=10001,gid=10001 \
+            libre-canvas:qualification --kill-after=5 180 python3 \
+            /opt/libre-canvas/containers/linux/http-check.py \
+            > /tmp/libre-canvas-results/http.log 2> /tmp/libre-canvas-results/http.stderr
+          result=$?
+          docker inspect libre-canvas-http > /tmp/libre-canvas-results/http-container.json
+          if [ "$(docker inspect --format '{{.State.Running}}' libre-canvas-http)" = true ]; then
+            timeout 10 docker kill libre-canvas-http
+          fi
+          exit "$result"
       - name: Non-root, no-network, no-host-mount runtime qualification
         run: |
           mkdir -p /tmp/libre-canvas-results
