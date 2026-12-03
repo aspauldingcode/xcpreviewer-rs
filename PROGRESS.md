@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-03 — portable pointer mapping and view-only chrome
+
+The original browser transport maps CSS/intrinsic/logical coordinates, ignores header/outside downs before capture, forwards finite captured release outside/header, and turns invalid-geometry ups into cancel. WASM still owns app hit testing/state. The same product helper runs headlessly without a DOM model: Mac/Linux OCI47020431357 agree on28scale/zoom/chrome configurations and242actual WASM event/pixel rows; all13OCI campaigns plus HTTP/denial controls pass. Actual Mac browser taps at2x/1x,400%/50% zoom activate correctly; header taps leave app sequence unchanged; body→header/outside drags release without activation. Final owned demo http://127.0.0.1:53544/ is1/rev3/seq10,2x/400%/chrome on. A single self-contained app.js keeps older server asset routes compatible; existing delivered tabs were preserved. This is not private native input, broad touch/keyboard/mask/rotation or Linux-browser parity. [Contract](packages/canvas-dev/POINTER-CONTRACT.md).
+
 ## 2026-12-03 — original WASM semantic foreground
 
 Color.primary stores semantic identity and resolves opaque black/white from the active WASM colorScheme during sampling. Fixed black/white stay fixed. A value captured before overrides is exercised through rounded fill, root background, half opacity and optional HStack placement. Mac/Linux OCI run47016487514 match17whole allocations/10event rows,68no-write controls and6watch stages; all12OCI campaigns plus prior HTTP/denial controls pass. Ten prior frame/event tables are unchanged. Actual Mac browser tests preserve1/1/2 input state across Dark→Light while Web UI stays Dark;3whole PNG exports match the independent literal-mask oracle. Live original demo: http://127.0.0.1:50958/. This is an original binary palette, not native Color/Text/font fidelity, Retina or Linux-browser coverage. [Contract](examples/wasm-semantic/CONTRACT.md).

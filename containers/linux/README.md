@@ -96,3 +96,7 @@ Current check mode also includes the original semantic-color fixture: run4701648
 passes12campaigns, retaining previous operation/HTTP checks. The original palette
 contract is in examples/wasm-semantic; it does not establish native Color/Text or
 Linux-browser parity.
+
+Current suite includes actual exported-product pointer geometry/WASM controls:
+run47020431357 passes13campaigns. Mac/Linux28configuration/242event-pixel rows
+match. Actual browser pointer coverage is a separate Mac cohort, not Linux UI.
