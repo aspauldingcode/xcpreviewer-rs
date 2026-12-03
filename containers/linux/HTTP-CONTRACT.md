@@ -21,9 +21,13 @@ Acceptance:
   preserves the exact last-good frame. Restoring source restores pixels and
   increases instance generation. Authorized refresh triggers another generation.
   These rebuilds reset app state; no source-state preservation claim.
-- SIGINT stops only the owned CLI. It exits0, is reaped within5s, and records
+- After the final ready phase, SIGINT stops only the owned CLI. It exits0, is
+  reaped within5s, and records
   watcher_alive=false. Forced kill or missing cleanup evidence fails acceptance.
 
 Each HTTP operation is bounded2s, the whole campaign150s, and the guest watchdog
 180s. Existing compiler/link/Node budgets remain unchanged. Node execution is not
 browser execution or private native Canvas input parity.
+
+Shutdown coverage is after a ready frame. This campaign does not qualify
+interrupting an active compiler/build or preserving app state across rebuilds.

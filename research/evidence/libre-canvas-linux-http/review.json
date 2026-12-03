@@ -1,0 +1,9 @@
+{
+  "scope": "Original Linux HTTP component integration; no browser/native runtime",
+  "correctness": "Actual owned CLI/HTTP server, served WASM bytes executed in Node, Host/Origin/token controls, read-only API source binding, native route denial, frame metadata update, real file rebuild/compiler failure/last-good/restore/refresh and idle graceful shutdown. CI artifact still required before final acceptance.",
+  "readability": "One source-owning integration script and explicit contract; data includes five phases and named HTTP denial controls.",
+  "architecture": "No app state/rendering implemented in Python or DOM. Actual served artifact is zero-import WASM; presentation checks are HTTP metadata, not browser theme proof.",
+  "security": "Linux/non-root guard before probes; unique owned /work source copy, no user Test project. Token remains in process memory and is never included in report. No host mounts or external network; exact owned child PID/source checked before lifecycle operations.",
+  "resources": "Two-second HTTP operations,150s campaign,180s guest watchdog. Node5s, watcher3s and tool cleanup2s remain unchanged. SIGINT/root wait5s after ready; forced kill fails acceptance.",
+  "limitations": ["No Linux browser/DOM pointer campaign", "No host-port publication test", "No active-build shutdown or source-state migration claim", "No private Canvas lifecycle/input parity", "No local Apple Container recovery"]
+}
