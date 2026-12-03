@@ -20,9 +20,54 @@ jobs:
         run: |
           timeout 600 docker build --tag libre-canvas:qualification /tmp/libre-canvas-context
           docker image inspect libre-canvas:qualification > /tmp/libre-canvas-image.json
+      - name: Actual socket and filesystem denial controls
+        run: |
+          mkdir -p /tmp/libre-canvas-results
+          probe() {
+            name="$1"
+            readonly=()
+            if [ "$2" = ro ]; then readonly=(--read-only); fi
+            set +e
+            timeout --kill-after=2 20 docker run --entrypoint /usr/bin/timeout --name "$name" \
+              --network none "${readonly[@]}" --cpus 1 --memory 128m \
+              --cap-drop ALL --security-opt no-new-privileges \
+              --tmpfs /work:rw,nosuid,size=8m,uid=10001,gid=10001 \
+              libre-canvas:qualification --kill-after=1 5 python3 \
+              /opt/libre-canvas/containers/linux/isolation-controls.py \
+              > "/tmp/libre-canvas-results/$name.json" 2> "/tmp/libre-canvas-results/$name.stderr"
+            result=$?
+            set -e
+            printf '%s\n' "$result" > "/tmp/libre-canvas-results/$name.exit"
+            docker inspect "$name" > "/tmp/libre-canvas-results/$name-container.json"
+            if [ "$(docker inspect --format '{{.State.Running}}' "$name")" = true ]; then
+              timeout 10 docker kill "$name"
+            fi
+          }
+          probe libre-canvas-restricted ro
+          probe libre-canvas-writable-control rw
+          python3 - <<'PYCODE'
+          import errno,json,pathlib
+          root=pathlib.Path('/tmp/libre-canvas-results')
+          restricted=json.loads((root/'libre-canvas-restricted.json').read_text())
+          writable=json.loads((root/'libre-canvas-writable-control.json').read_text())
+          assert (root/'libre-canvas-restricted.exit').read_text().strip()=='0'
+          assert restricted['state']=='passed' and restricted['identity']['uid']==10001
+          assert restricted['root_write']['errno']==errno.EROFS
+          assert restricted['work_roundtrip']['passed'] and restricted['loopback_roundtrip']['passed']
+          assert restricted['outbound']['errno']==errno.ENETUNREACH
+          assert (root/'libre-canvas-writable-control.exit').read_text().strip()=='1'
+          assert writable['state']=='failed' and writable['error']=='root-write-allowed'
+          assert writable['root_write']==dict(denied=False,owned_probe_removed=True)
+          for name,readonly in [('libre-canvas-restricted',True),('libre-canvas-writable-control',False)]:
+              container=json.loads((root/(name+'-container.json')).read_text())[0]
+              assert container['Config']['User']=='10001:10001'
+              assert container['HostConfig']['ReadonlyRootfs']==readonly
+              assert container['HostConfig']['NetworkMode']=='none' and not container['Mounts']
+          print('Actual EROFS/ENETUNREACH, work/loopback positives and writable-root strict rejection passed')
+          PYCODE
       - name: Non-root, no-network, no-host-mount runtime qualification
         run: |
-          mkdir /tmp/libre-canvas-results
+          mkdir -p /tmp/libre-canvas-results
           set +e
           timeout --kill-after=5 800 docker run --entrypoint /usr/bin/timeout --name libre-canvas-qualification --network none --read-only \
             --cpus 1 --memory 2g --cap-drop ALL --security-opt no-new-privileges \
