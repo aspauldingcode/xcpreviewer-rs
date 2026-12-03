@@ -19,6 +19,9 @@ def main():
                 deadline=time.monotonic()+90
                 while time.monotonic()<deadline:
                     s=session.snapshot()
+                    if s['source_sha256']==digest:
+                        if state=='error' and s['state']=='ready' and s['frame']['source_sha256']==digest:raise RuntimeError('Failure control unexpectedly admitted')
+                        if state=='ready' and s['state']=='error' and s['attempts'] and s['attempts'][-1].get('source_sha256')==digest:raise RuntimeError('Expected build failed: '+str(s['error']))
                     if s['state']==state and s['source_sha256']==digest:
                         if state=='ready' and s['frame']['source_sha256']==digest:return s
                         if state=='error' and s['attempts'] and s['attempts'][-1].get('source_sha256')==digest:return s
@@ -31,9 +34,17 @@ def main():
             source.write_text(changed);red=wait('ready',digest(changed));expected=bytes(v for y in range(40) for x in range(48) for v in ((255,0,0,255) if 8<=x<40 and 8<=y<32 else (0,0,0,0)))
             assert red['frame']['pixel_sha256']==hashlib.sha256(expected).hexdigest() and red['frame']['instance_generation']>first['frame']['instance_generation']
             report['stages'].append(dict(phase='real-source-color-change',frame=red['frame']))
-            for phase,text in [('swift-compile-failure',changed+'\nthis is invalid Swift\n'),('runtime-abi-failure',changed.replace('canvasWidth() -> UInt32 { 48 }','canvasWidth() -> UInt32 { 47 }'))]:
+            render='public func canvasRender(_ stride: UInt32) -> UInt32 {'
+            assert render in changed
+            failures=[('swift-compile-failure',changed+'\nthis is invalid Swift\n',None),('runtime-abi-failure',changed.replace('canvasWidth() -> UInt32 { 48 }','canvasWidth() -> UInt32 { 47 }'),'Component geometry/memory mismatch'),('runtime-render-trap',changed.replace(render,render+'\n    precondition(stride != 192)'),'unreachable'),('runtime-render-deadline',changed.replace(render,render+'\n    while stride == 192 { _ = canvas_capacity() }'),'Tool command exceeded 5 seconds')]
+            for phase,text,expected_error in failures:
+                began=time.monotonic()
                 source.write_text(text);failed=wait('error',digest(text));assert failed['frame']==red['frame']
-                report['stages'].append(dict(phase=phase,frame_retained=True,source_sha256=digest(text),error=failed['error'].replace(str(root),'<owned-work>')[-1200:]))
+                if expected_error:assert expected_error in failed['error'],(phase,failed['error'])
+                tool_cleanup=failed['attempts'][-1]['tool_cleanup'];assert tool_cleanup['root_reaped'] is True and tool_cleanup['returncode']!=0
+                retained=hashlib.sha256(session.blobs[red['frame']['sha256']]).hexdigest();assert retained==red['frame']['sha256']
+                if phase=='runtime-render-deadline':assert tool_cleanup['returncode']==-9
+                report['stages'].append(dict(phase=phase,frame_retained=True,retained_module_sha256=retained,source_sha256=digest(text),tool_cleanup=tool_cleanup,elapsed_ms=round((time.monotonic()-began)*1000),error=failed['error'].replace(str(root),'<owned-work>')[-1200:]))
             source.write_text(original);restored=wait('ready',digest(original));assert restored['frame']['pixel_sha256']==first['frame']['pixel_sha256'] and restored['frame']['source_sha256']==first['frame']['source_sha256'] and restored['frame']['instance_generation']>red['frame']['instance_generation']
             report['stages'].append(dict(phase='restore',frame=restored['frame']))
             receipts=[v for v in session.attempts if v.get('state')=='passed'];assert len(receipts)==3

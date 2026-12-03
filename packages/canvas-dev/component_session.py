@@ -60,7 +60,7 @@ class ComponentSession:
                         self.attempts.append(dict(receipt,instance_generation=self.generation));self.work.joinpath('last-build.json').write_text(json.dumps(receipt,indent=2)+'\n')
                 except (OSError,ValueError,RuntimeError,UnicodeError) as error:
                     if self.stopped.is_set():break
-                    with self.lock:self.state.update(state='error',error=str(error)[-2400:]);self.attempts.append(dict(state='failed',source_sha256=key[0],error=str(error)[-2400:]))
+                    with self.lock:self.state.update(state='error',error=str(error)[-2400:]);self.attempts.append(dict(state='failed',source_sha256=key[0],error=str(error)[-2400:],tool_cleanup=dict(getattr(error,'cleanup',{}))))
             except (OSError,ValueError,UnicodeError) as error:
                 observed=None
                 with self.lock:self.state.update(state='error',error=str(error)[-2400:])
