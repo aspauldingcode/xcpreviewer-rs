@@ -21,6 +21,7 @@ def identity():
 def check():
  report=dict(state='running',identity=identity(),checks=[]);work=Path('/work/check');work.mkdir(exist_ok=False);deadline=time.monotonic()+720
  commands=[('embedded-input',[sys.executable,'packages/wasm-input-core/check.py','--require-linux','--output',str(work/'embedded-input.json')]),('source-watch',[sys.executable,'tools/re/swift-component-source-check.py','--require-linux','--output',str(work/'source-watch.json')]),('counter',[sys.executable,'tools/re/wasm-counter-check.py','--require-linux','--output',str(work/'counter.json')])]
+ commands.append(('pointer-map',[sys.executable,'tools/re/wasm-pointer-map-check.py','--require-linux','--output',str(work/'pointer-map.json')]))
  for fixture in ['composition','optional','opacity','rounded','measurement','hstack','vstack','environment','semantic']:
   commands.append((fixture,[sys.executable,'tools/re/wasm-composition-check.py','--fixture',fixture,'--require-linux','--output',str(work/(fixture+'.json'))]))
  try:
