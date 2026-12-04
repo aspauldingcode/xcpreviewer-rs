@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — browser Worker failure quarantine
+
+Failed WASM Workers now retire through one latched failure path: the actual error stays visible, last-good canvas/PNG remains, and later clicks or polling cannot silently reuse/recreate the failed instance. Actual Mac browser trap and5s event-loop deadline controls retain0/rev0/seq1/pressed1; further taps leave sequence unchanged, and2whole PNGs match the independent blue control. Restoring healthy owned source accepts a tap to1/rev1/seq2. The previous code reused the trapping instance (sequence1→2) and lost its diagnostic. All13Linux OCI regressions pass in47396275434; Linux browser and independent Worker memory-release accounting remain untested. Only the disposable test tab was reloaded/closed; its controller is absent with watcher stopped, exit status unobserved. Earlier deliveries and actual Test project were preserved. [Contract](packages/canvas-dev/WORKER-FAILURE-CONTRACT.md).
+
 ## 2026-12-03 — WASM source trap/deadline and cleanup receipts
 
 Source reload now retains failed tool cleanup receipts. Actual owned Swift source controls exercise compile failure, ABI mismatch, a WASM render trap and a5s Node render deadline while preserving the exact last-good frame and module bytes. Mac/Linux OCI47027048166 pass7watch phases, restore original pixels, wait all4failed tool roots and join the watcher; all13OCI campaigns pass. This is source admission/runtime qualification, not browser Worker or private Canvas lifecycle parity. The failed empty-loop control is retained; the successful changed loop calls the original linked C helper without host imports. [Contract](packages/canvas-dev/SOURCE-FAILURE-CONTRACT.md).

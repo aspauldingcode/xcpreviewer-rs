@@ -1,0 +1,153 @@
+{
+  "observed_at": "2026-12-04T18:18:54.433699+00:00",
+  "classification": "Actual Mac in-app browser product Worker/transport and PNG controls; not Linux browser/native Canvas",
+  "url": "http://127.0.0.1:63055/",
+  "owned_tab": 24,
+  "owned_pid_at_launch": 80445,
+  "state_format": [
+    "value",
+    "revision",
+    "sequence",
+    "pressed"
+  ],
+  "healthy_before_faults": [
+    1,
+    1,
+    2,
+    0
+  ],
+  "red_control": {
+    "module_sha256": "df0a1e9f151cdf37a0371cda752677e968cb7a958b970ff60bc18b7bac1f39a8",
+    "source_sha256": "614c07d908285d2689ecaf5cd6a2b0eca47d5aa296aff8ffa3d74d955098d3c3",
+    "first_trap_click": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "second_click": [
+      0,
+      0,
+      2,
+      1
+    ],
+    "diagnostic_after_each": "",
+    "failure": "After the trapping up, another down still reached the same instance; the diagnostic was empty when observed."
+  },
+  "trap_after_fix": {
+    "module_sha256": "df0a1e9f151cdf37a0371cda752677e968cb7a958b970ff60bc18b7bac1f39a8",
+    "source_sha256": "614c07d908285d2689ecaf5cd6a2b0eca47d5aa296aff8ffa3d74d955098d3c3",
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "first_click": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "second_click": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "diagnostic": "unreachable",
+    "whole_png_matches_blue_control": true
+  },
+  "deadline_after_fix": {
+    "module_sha256": "0c250686fa930c520a3fd52151463b84718a279b4877adb9b02c35d1368e6624",
+    "source_sha256": "4e551ff897f5e7919b70f2138ebc0d7281fd6b2b663a17f9a4f4874f9c07ea09",
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "after_click": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "after_deadline": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "after_additional_click": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "diagnostic": "WASM request deadline; last frame retained",
+    "request_deadline_ms": 5000,
+    "explicit_observation_wait_ms": 6500,
+    "exact_callback_latency_measured": false,
+    "whole_png_matches_blue_control": true
+  },
+  "restoration": {
+    "module_sha256": "f9b97be6c5921f95c94f725f9acde634dfff19179f6980ae71accd4b0f07d592",
+    "source_sha256": "c2ff51d4cc3ff36ea8604198d82bd891e6080202cbbf97d0acce0da118d5b2ed",
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_body_click": [
+      1,
+      1,
+      2,
+      0
+    ],
+    "diagnostic": ""
+  },
+  "png_checks": [
+    {
+      "name": "canvas-light@2x (18).png",
+      "size": [
+        96,
+        80
+      ],
+      "rgba_sha256": "4d3a292b0f34b8e494f483d22fbffd81e90634f5114b18f09060fdb0b42cc28a",
+      "all_pixels_equal_blue_control": true
+    },
+    {
+      "name": "canvas-light@2x (19).png",
+      "size": [
+        96,
+        80
+      ],
+      "rgba_sha256": "4d3a292b0f34b8e494f483d22fbffd81e90634f5114b18f09060fdb0b42cc28a",
+      "all_pixels_equal_blue_control": true
+    }
+  ],
+  "cleanup": {
+    "owned_pid": 80445,
+    "identity_checked": true,
+    "signal": "SIGINT",
+    "root_absent_after": true,
+    "watcher_alive": false,
+    "exit_status_observed": false,
+    "owned_test_tab_closed": true,
+    "other_deliveries_reloaded": false
+  },
+  "console_errors_or_warnings": [],
+  "only_disposable_test_tab_reloaded": true,
+  "other_deliveries_reloaded": false,
+  "worker_memory_release_independently_measured": false,
+  "linux_browser_tested": false,
+  "native_input_parity": false,
+  "native_windows_used": false,
+  "notes": [
+    "Fault fixtures initially pass actual production compiler/Node admission; pointer up then traps or loops in original WASM.",
+    "Exported PNGs verify every RGBA pixel against an independent rectangle oracle; last accepted pressed flag1 remains a frame label, not a live Worker claim.",
+    "All faults/rebuilds used owned temporary source only. No actual Test project edits or existing preview resets."
+  ]
+}
