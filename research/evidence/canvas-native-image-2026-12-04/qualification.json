@@ -1,0 +1,23 @@
+{
+  "images": {
+    "PreviewsFoundationHost": {
+      "sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+      "uuid": "a0faa72b8a0938d5a63e574727e3a4fd"
+    },
+    "PreviewsMessagingHost": {
+      "sha256": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+      "uuid": "9bfdeacec3883b08ab57650ea386b508"
+    }
+  },
+  "entry": "BitmapDescription.makeImage0x78708",
+  "abi": "Read-only method self address x20; CGImage result x0, Swift error x21. Original C bridge preserves C callee-save registers, transfers returned CF image under normal owned Swift result convention, and captures/releases thrown Swift errors. Payload initializer input remains consuming P.",
+  "private_prologue_sha256": "a392bcb7b84182739bd75657af885141bfd043b5a440e5c7792e6299e03fdf4a",
+  "bitmap_metadata_size": 80,
+  "native_image_calls": 6,
+  "provider_comparison_bytes": 160,
+  "public_draw_comparison_bytes": 224,
+  "image_provider_usable_after_input_scopes": true,
+  "final_cf_gpu_resource_reclamation_verified": false,
+  "actual_canvas_view_or_SwiftUI_rendering_verified": false,
+  "scope": "First current direct private bitmap image-constructor calls plus public CGContext drawing; predecessor bitmap-image-2026-10-19 used a public reconstructed CGImageCreate oracle only. No Xcode process/UI, actual scene/frame publication, private bridge, phone or Simulator."
+}
