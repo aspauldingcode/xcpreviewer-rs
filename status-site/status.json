@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T21:31:26.039758+00:00",
+  "updated_at": "2026-12-04T21:46:24.494411+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas: private payload value encoders now produce three retained fixtures and native roundtrips preserve complete model fields. Actual frame association, private transport and live SwiftUI scene rendering remain unverified.",
+  "current_focus": "Actual Xcode Canvas: current message receiver metadata and callback entries qualified; native receive delivery/ownership is next. Existing native payload/image tests remain scoped oracles, not portable Apple SwiftUI.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "title": "Current native message receiver qualified",
+      "detail": "Loaded identities, specialized metadata/layout and callback entries pass; wrong UUID rejects before receiver metadata. No message method, callback, endpoint, live Canvas or SwiftUI execution claimed."
+    },
     {
       "date": "2026-12-04",
       "title": "Actual native payload encoding and roundtrip",
@@ -1112,5 +1117,14 @@
     "private_envelope_or_live_transport_verified": false,
     "live_frame_association_verified": false,
     "next": "Qualify actual frame association/consumer or private message boundary; do not repeat value codec/getter/image controls unchanged. Xcode launch exception remains pending."
+  },
+  "canvas_27_receiver_checkpoint": {
+    "at": "2026-12-04T21:46:24.494411+00:00",
+    "state": "Native receiver metadata/conformance qualification passes; receive delivery not tested",
+    "evidence": "research/evidence/canvas-receiver-qualification-2026-12-04",
+    "native_receiver_methods_invoked": false,
+    "positive_controls": 1,
+    "helper_uuid_rejection_controls": 1,
+    "next": "Qualify selected current receive ABI/ownership before owned relay callback tests. Actual Xcode launch exception remains pending."
   }
 }
