@@ -26,10 +26,10 @@ async function save(){
  finally{saving=false;if(dirty&&$('autosave').checked)saveTimer=setTimeout(save,400);}
 }
 function nativePacket(packet){const bytes=new Uint8Array(packet),v=new DataView(packet);if(bytes.length<40||new TextDecoder().decode(bytes.subarray(0,4))!=='XCPV'||v.getUint32(4,true)!==1)throw Error('Invalid capture packet');if(![1,2].includes(v.getFloat64(24,true))||v.getFloat64(32,true)!==0)throw Error('Unsupported capture scale/corner profile');const width=v.getUint32(8,true),height=v.getUint32(12,true),length=v.getUint32(16,true),count=v.getUint32(20,true);if(count!==0||width<1||height<1||width>8192||height>8192||length!==width*height*4||length>32*1024*1024||40+length!==bytes.length)throw Error('Invalid capture extent');const pixels=new Uint8ClampedArray(length);for(let i=0;i<length;i+=4){const a=bytes[40+i+3];pixels[i+3]=a;for(let c=0;c<3;c++)pixels[i+c]=a?Math.floor((bytes[40+i+c]*255+Math.floor(a/2))/a):0;}return{width,height,pixels:pixels.buffer};}
-let componentWorker=null,componentWaiter=null,componentPointer=null,componentPresenter=null,componentOwnerKey=null;
+let componentWorker=null,componentWaiter=null,componentPointer=null,componentPresenter=null,componentOwnerKey=null,componentFailure=null;
 const isComponent=frame=>frame?.kind==='portable'&&['swift-input-v1','swift-input-theme-v1'].includes(frame.abi);
 const moduleKey=frame=>JSON.stringify([frame.sha256,frame.source_sha256,frame.abi,frame.pixel_sha256,frame.dark_pixel_sha256,frame.instance_generation]);
-function retireComponent(){componentWaiter?.reject(Error('WASM instance replaced'));componentWaiter=null;componentWorker=null;componentPointer=null;componentPresenter=null;componentOwnerKey=null;}
+function retireComponent(reason=Error('WASM instance replaced')){componentWaiter?.reject(reason);componentWaiter=null;componentWorker=null;componentPointer=null;componentPresenter=null;componentOwnerKey=null;componentFailure=null;}
 const frameKey=frame=>JSON.stringify([frame.source_sha256,frame.sha256,frame.scale,frame.color_scheme,frame.chrome,frame.title,frame.device_profile?.id,frame.screen_mask_sha256,frame.live_host_id,frame.abi,frame.pixel_sha256,frame.dark_pixel_sha256,frame.instance_generation]);
 async function paint(frame){
  let key=frameKey(frame);const component=isComponent(frame),adaptive=component&&frame.abi==='swift-input-theme-v1';
@@ -39,7 +39,8 @@ async function paint(frame){
  let maskImage=null;
  let firstResponse=true;
  const current=new Worker(component?'/swift-input-worker.js':frame.kind==='portable'?'/preview-worker.js':'/capture-worker.js');worker=current;
- const fail=message=>{if(worker!==current)return;retireComponent();current.terminate();maskImage?.close();worker=null;pending=null;failedFrame=key;displayError=message;clearTimeout(deadline);diagnostic(message);};
+ const fail=message=>{if(worker!==current)return;retireComponent(Error(message));current.terminate();maskImage?.close();worker=null;pending=null;failedFrame=key;displayError=message;clearTimeout(deadline);diagnostic(message);};
+ componentFailure=component?fail:null;
  deadline=setTimeout(()=>fail('Preview worker exceeded 10 seconds. Last good frame retained.'),10000);
  current.onerror=()=>fail('Preview worker stopped. Last good frame retained.');
  current.onmessage=async({data})=>{
@@ -55,7 +56,7 @@ async function paint(frame){
      return enqueueComponent(current,{type:'appearance',scheme:next.color_scheme},()=>{previous=frame;previousKey=key;frame=next;key=nextKey;}).catch(error=>{if(worker!==current)return;frame=previous;key=previousKey;pending=null;failedFrame=nextKey;displayError=error.message;diagnostic(error.message);});
     };}
     const c=$('canvas');if(data.scheme!==undefined)c.dataset.wasmScheme=data.scheme;c.dataset.wasmValue=data.value;c.dataset.wasmRevision=data.revision;c.dataset.wasmSequence=data.sequence;c.dataset.wasmPressed=data.pressed;componentWaiter?.resolve();componentWaiter=null;}else{current.terminate();worker=null;}clearTimeout(deadline);
-  }catch(error){if(component&&componentWorker===current){componentWaiter?.reject(error);componentWaiter=null;diagnostic(error.message);}else fail(error.message);}
+  }catch(error){fail(error.message);}
  };
  if(component){try{const response=await fetch('/artifact/'+frame.sha256);if(!response.ok)throw Error('Component revision unavailable');const bytes=await response.arrayBuffer();if(worker===current)current.postMessage({type:'load',bytes,sha256:frame.sha256,scheme:frame.color_scheme});}catch(error){fail(error.message);}}
  else if(frame.kind==='portable')current.postMessage(frame);
@@ -99,7 +100,7 @@ function compose(body,frame){const c=$('canvas'),scale=frame.scale||1,header=fra
 let inputQueue=Promise.resolve();
 $('canvas').addEventListener('click',event=>{const c=$('canvas'),id=c.dataset.liveHostId;if(c.dataset.wasmAbi||!id)return;const rect=c.getBoundingClientRect(),scale=Number(c.dataset.renderScale),px=(event.clientX-rect.left)/rect.width*c.width,py=(event.clientY-rect.top)/rect.height*c.height,x=px/scale,y=py/scale-(c.dataset.chrome==='1'?32:0);if(y<0||c.getContext('2d').getImageData(Math.floor(px),Math.floor(py),1,1).data[3]===0)return;inputQueue=inputQueue.then(async()=>{if(c.dataset.liveHostId!==id)throw Error('Native view changed before input');await request('/api/input',{x,y,live_host_id:id});}).catch(error=>diagnostic(error.message));});
 function enqueueComponent(owned,body,beforeSend=()=>{}){
- const operation=inputQueue.then(()=>new Promise((resolve,reject)=>{if(componentWorker!==owned||worker!==owned){reject(Error('WASM instance changed before request'));return;}const timer=setTimeout(()=>{if(worker===owned){componentWaiter=null;retireComponent();owned.terminate();worker=null;pending=null;}reject(Error('WASM request deadline; last frame retained'));},5000);componentWaiter={resolve:()=>{clearTimeout(timer);resolve();},reject:error=>{clearTimeout(timer);reject(error);}};beforeSend();owned.postMessage(body);}));inputQueue=operation.catch(()=>{});return operation;
+ const operation=inputQueue.then(()=>new Promise((resolve,reject)=>{if(componentWorker!==owned||worker!==owned){reject(Error('WASM instance changed before request'));return;}const timer=setTimeout(()=>{const message='WASM request deadline; last frame retained';if(worker===owned)componentFailure?.(message);reject(Error(message));},5000);componentWaiter={resolve:()=>{clearTimeout(timer);resolve();},reject:error=>{clearTimeout(timer);reject(error);}};beforeSend();owned.postMessage(body);}));inputQueue=operation.catch(()=>{});return operation;
 }
 function componentPacket(kind,event){
  if(kind===3)return componentPointerPacket(kind,event,null);
