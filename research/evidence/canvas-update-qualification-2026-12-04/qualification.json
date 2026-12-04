@@ -1,0 +1,53 @@
+{
+  "images": [
+    {
+      "image": "PreviewsXcode",
+      "sha256": "8c86da92dad904c8621ad9b8885f7ea1115b70e139fb32b38907a317440df616",
+      "uuid": "UUID: 84A49C76-0570-3F08-B98C-9663629D162E (arm64) /Applications/Xcode.app/Contents/PlugIns/PreviewsXcode.framework/Versions/A/PreviewsXcode"
+    },
+    {
+      "image": "PreviewsIDEAPI",
+      "sha256": "fe723ae1d1631ca4f59ddbc31dbc0f089babe501a1260d8a1479fc2bdf71eb52",
+      "uuid": "UUID: E1D041E3-E94F-3680-AB76-C9022A57869E (arm64) /Applications/Xcode.app/Contents/PlugIns/PreviewsIDEAPI.framework/Versions/A/PreviewsIDEAPI"
+    }
+  ],
+  "static_only_bindings": {
+    "start_callback": "0x92514",
+    "stop_callback": "0x92724",
+    "listener_init_specialization": "0x92a4c",
+    "setupPostLoadingState": "0x8ee08",
+    "build_classifier": "0x4f0c"
+  },
+  "selected_callback_policy": "Current start/stop bodies obtain Notification.object, conditionally cast IDEBuildOperation, compare optional operation executionEnvironment.workspace to listener workspace, then classify start via isPreviewsBuild or stop via result==1 and notify subscribers. This selected static shape resembles historical code; no current notification delivery observed.",
+  "native_callbacks_invoked": 0,
+  "actual_canvas_instance_tested": false,
+  "rendering_input_verified": false,
+  "raw_apple_disassembly_published": false,
+  "private_selected_slice_sha256": {
+    "notification-candidates-bounded.txt": "c7afe4b967ad9764f8b86a9c2577ecaa70ac246be84bdec9b35ca5a61b08dc0b",
+    "listener-init-bounded.txt": "3698d6fe36e8ca0e7d75ad05242d19283c25f19419d4c788cd7fe6c066c95e6e"
+  },
+  "failures": [
+    {
+      "stage": "Swift bridging-PCH compilation",
+      "outcome": "compiler process failure before helper execution",
+      "observed_stack": "PCHContainerGenerator::HandleTranslationUnit / swift::ClangImporter::emitBridgingPCH",
+      "diagnostic_limit": "Only final2000stderr bytes were exposed by existing runner; full stderr and exact compiler signal not retained",
+      "source_sha256": "8d58dbc8573c7863d30234df7cb7f2eaa273f7c1e768a6790ee0f6c959e79a2f",
+      "changed_route": "Fresh owned -module-cache-path; do not modify shared compiler cache",
+      "correction": "Existing run_tool limit also sets RLIMIT_FSIZE. Both attempts incorrectly used65536 for Swift/PCH compilation. Second retained diagnostic says signal25 (SIGXFSZ), consistent with the file cap. Do not describe this as an Xcode Canvas crash or conclude a shared-cache defect. Change build limit to canonical64MiB and use another owned module cache."
+    },
+    {
+      "attempt": "fresh-owned-module-cache with unchanged65536 cap",
+      "returncode": 1,
+      "diagnostic": "compile command failed due to signal25; Foundation/Combine/Darwin module loading",
+      "full_private_diagnostic_sha256": "2f58cbee34d5a24fd9dee6e634764b59b465eaa78fb342f7b364ad81de7f565d"
+    },
+    {
+      "attempt": "Mach-O range flags",
+      "outcome": "llvm-objdump --macho ignored requested bounds and emitted same whole-image output for two calls; parsed requested ranges from private cached output instead; no repeated dump",
+      "private_output_bytes": 18163615
+    }
+  ],
+  "next": "Qualify valid owned IDEWorkspace/listener construction or an owned Xcode fixture host before observing actual build/file notifications. Never invoke a listener with guessed workspace/self storage. Do not rerun loading/metadata gates unchanged."
+}
