@@ -1,0 +1,13 @@
+{
+  "reviewer": "Primary agent self-review, no independent review claimed",
+  "correctness": "Actual pinned native allocating constructor and Callsite initializer invoked; dynamic class identity checked. Ten separate strong-owner creations/drops give nonnil then nil weak observations. Three helper admission guards prevent native constructor invocation; four owned children/wrappers waited.",
+  "architecture": "Actual Xcode shipped framework in isolated owned helpers; no substitute renderer, native window forwarding, Xcode MCP/private bridge or user process interaction.",
+  "security": "Current parent SHA plus loaded UUID and symbol path/offset checks; exclusive controller lock; only SDK27+/macOS27 target. DYLD environment stripped only for owned children. No Apple binaries/raw dumps published.",
+  "performance": "C10s/Swift30s, child6s inside8s group/root deadline and2s cleanup. No repeated unchanged failure loop; size/stride preflight mistake corrected using actual metadata.",
+  "limits": [
+    "Empty unobserved handles with one recovered policy encoding only.",
+    "Weak zeroing is not numeric retain count, inner-state deallocation or full Canvas resource-release proof.",
+    "Observer registration, invalidation/cancellation, rendering/input and portable Apple SwiftUI remain unverified.",
+    "Negative cases verify helper guards, not Apple invalid-argument behavior."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "classification": "Targeted local LLVM/static qualification, not runtime observation",
+  "image_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+  "allocating_constructor": "0x3931c",
+  "initializing_constructor": "0x39380",
+  "callsite_constructor": "0x9f114",
+  "failure_case_descriptor": "0x134af0",
+  "case_descriptor_ordinal": 2,
+  "observed_case_name": "softAssertDebugOnly",
+  "argument_mapping": "Allocating initializer uses Swift metadata x20; nil String pair x0/x1; indirect failure mode x2 and Callsite x3. Callsite returns indirectly through x8.",
+  "private_disassembly_hashes": {
+    "initializer.txt": "656e612f43618e5a98013a469b529474bb8b0185bbfc09c71250bd64e11955e0",
+    "callsite.txt": "55c53939f21b86a6d8958d947bab929a04874d969ed4b2793493175cff0c9753"
+  },
+  "raw_apple_instructions_published": false
+}

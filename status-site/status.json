@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T18:51:26.152513+00:00",
+  "updated_at": "2026-12-04T19:14:17.278797+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge. Current-version native qualification now passes with SDK27.2/macOS27 deployment: an owned helper verifies loaded UUID and2symbol path/offset bindings, then resolves3type metadata records. A wrong-UUID control exits65 before type queries. Both owned roots/wrappers are waited under the exclusive controller lock. The handle value-witness size8 is a reference size, not a verified40byte instance field layout; trace/token values measure8/24bytes. This is actual native loading/type metadata, not constructor, observer callback, rendering or input verification. [Reproducible runner](tools/re/native-canvas-qualification/README.md).",
+  "current_focus": "The real Xcode27.2 ConcurrentInvalidationHandle allocating constructor and Callsite initializer now run in owned SDK27.2/macOS27 helpers. Ten handles have the expected dynamic class and show weak zeroing after their sole owned reference is dropped. Wrong UUID, unsupported policy template and wrong Callsite-size expectations are rejected by the helper before constructor calls;4native child processes/wrappers are waited. Actual value size/stride is57/64 for Callsite and17/24 for failure mode; a first size=stride assumption failed at the preflight and was corrected. This verifies native construction/weak-owner lifetime only: observer callbacks, invalidation/cancel, inner-state/full Canvas resource release, rendering/input and portable Apple SwiftUI remain open. User Xcode/project and existing previews untouched.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "title": "Actual Xcode27.2 handle construction and weak-owner lifetime",
+      "detail": "The real Xcode27.2 ConcurrentInvalidationHandle allocating constructor and Callsite initializer now run in owned SDK27.2/macOS27 helpers. Ten handles have the expected dynamic class and show weak zeroing after their sole owned reference is dropped. Wrong UUID, unsupported policy template and wrong Callsite-size expectations are rejected by the helper before constructor calls;4native child processes/wrappers are waited. Actual value size/stride is57/64 for Callsite and17/24 for failure mode; a first size=stride assumption failed at the preflight and was corrected. This verifies native construction/weak-owner lifetime only: observer callbacks, invalidation/cancel, inner-state/full Canvas resource release, rendering/input and portable Apple SwiftUI remain open. User Xcode/project and existing previews untouched."
+    },
     {
       "date": "2026-12-04",
       "title": "Refocused on actual Xcode Canvas and real SwiftUI",
@@ -934,5 +939,21 @@
     "native_metadata_controls": 2,
     "callback_behavior_verified": false,
     "qualification_runner": "tools/re/native-canvas-qualification/run.py"
+  },
+  "canvas_27_constructor_checkpoint": {
+    "at": "2026-12-04T19:14:17.278797+00:00",
+    "state": "Current native constructor/dynamic-type/weak-zeroing controls passed",
+    "evidence": "research/evidence/canvas-constructor-2026-12-04",
+    "runner": "tools/re/native-canvas-constructor/run.py",
+    "xcode_framework_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+    "sdk_version": "27.2",
+    "deployment_target": "arm64-apple-macos27.0",
+    "native_children": 4,
+    "handle_constructions": 10,
+    "weak_zero_observations": 10,
+    "helper_guard_negatives": 3,
+    "observer_callbacks_exercised": false,
+    "full_canvas_cleanup_verified": false,
+    "next": "Requalify current observer registration and invalidation/cancel entry ABI using this constructor route, then run callback ordering/retention controls. Do not repeat the completed metadata/constructor-only controls unchanged."
   }
 }

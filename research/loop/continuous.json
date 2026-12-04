@@ -20926,5 +20926,21 @@
     "native_metadata_controls": 2,
     "callback_behavior_verified": false,
     "qualification_runner": "tools/re/native-canvas-qualification/run.py"
+  },
+  "canvas_27_constructor_checkpoint": {
+    "at": "2026-12-04T19:14:17.278797+00:00",
+    "state": "Current native constructor/dynamic-type/weak-zeroing controls passed",
+    "evidence": "research/evidence/canvas-constructor-2026-12-04",
+    "runner": "tools/re/native-canvas-constructor/run.py",
+    "xcode_framework_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+    "sdk_version": "27.2",
+    "deployment_target": "arm64-apple-macos27.0",
+    "native_children": 4,
+    "handle_constructions": 10,
+    "weak_zero_observations": 10,
+    "helper_guard_negatives": 3,
+    "observer_callbacks_exercised": false,
+    "full_canvas_cleanup_verified": false,
+    "next": "Requalify current observer registration and invalidation/cancel entry ABI using this constructor route, then run callback ordering/retention controls. Do not repeat the completed metadata/constructor-only controls unchanged."
   }
 }

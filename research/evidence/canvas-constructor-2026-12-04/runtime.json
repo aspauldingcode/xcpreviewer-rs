@@ -1,0 +1,235 @@
+{
+  "state": "passed",
+  "image_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+  "controls": [
+    {
+      "mode": "normal",
+      "returncode": 0,
+      "trace": [
+        {
+          "event": "argument-type",
+          "size": 8,
+          "stride": 8,
+          "type": "22PreviewsFoundationHost28ConcurrentInvalidationHandleC"
+        },
+        {
+          "event": "argument-type",
+          "size": 57,
+          "stride": 64,
+          "type": "22PreviewsFoundationHost8CallsiteV"
+        },
+        {
+          "event": "argument-type",
+          "size": 17,
+          "stride": 24,
+          "type": "22PreviewsFoundationHost22FulfillmentFailureModeO"
+        },
+        {
+          "callsite_stride": 64,
+          "event": "argument-qualification",
+          "failure_case": "softAssertDebugOnly",
+          "failure_mode_stride": 24,
+          "failure_tag": 2,
+          "uuid": "a0faa72b8a0938d5a63e574727e3a4fd"
+        },
+        {
+          "event": "native-owner-created",
+          "index": 0,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 0,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 1,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 1,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 2,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 2,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 3,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 3,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 4,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 4,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 5,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 5,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 6,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 6,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 7,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 7,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 8,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 8,
+          "weak_zero": true
+        },
+        {
+          "event": "native-owner-created",
+          "index": 9,
+          "weak_present": true
+        },
+        {
+          "event": "native-owner-dropped",
+          "index": 9,
+          "weak_zero": true
+        },
+        {
+          "callbacks_exercised": false,
+          "callsite_constructor_calls": 1,
+          "event": "pass",
+          "handle_constructor_calls": 10,
+          "weak_zero_controls": 10
+        }
+      ],
+      "stderr_bytes": 0,
+      "owned_child_and_wrapper_waited": true,
+      "elapsed_ms": 80
+    },
+    {
+      "mode": "wrong-uuid",
+      "returncode": 65,
+      "trace": [
+        {
+          "event": "guard-rejected",
+          "handle_constructor_calls": 0,
+          "loaded_uuid": "a0faa72b8a0938d5a63e574727e3a4fd",
+          "reason": "uuid"
+        }
+      ],
+      "stderr_bytes": 0,
+      "owned_child_and_wrapper_waited": true,
+      "elapsed_ms": 75
+    },
+    {
+      "mode": "invalid-mode",
+      "returncode": 66,
+      "trace": [
+        {
+          "event": "argument-type",
+          "size": 8,
+          "stride": 8,
+          "type": "22PreviewsFoundationHost28ConcurrentInvalidationHandleC"
+        },
+        {
+          "event": "argument-type",
+          "size": 57,
+          "stride": 64,
+          "type": "22PreviewsFoundationHost8CallsiteV"
+        },
+        {
+          "event": "argument-type",
+          "size": 17,
+          "stride": 24,
+          "type": "22PreviewsFoundationHost22FulfillmentFailureModeO"
+        },
+        {
+          "event": "guard-rejected",
+          "handle_constructor_calls": 0,
+          "reason": "mode"
+        }
+      ],
+      "stderr_bytes": 0,
+      "owned_child_and_wrapper_waited": true,
+      "elapsed_ms": 80
+    },
+    {
+      "mode": "wrong-size",
+      "returncode": 67,
+      "trace": [
+        {
+          "event": "argument-type",
+          "size": 8,
+          "stride": 8,
+          "type": "22PreviewsFoundationHost28ConcurrentInvalidationHandleC"
+        },
+        {
+          "event": "argument-type",
+          "size": 57,
+          "stride": 64,
+          "type": "22PreviewsFoundationHost8CallsiteV"
+        },
+        {
+          "event": "guard-rejected",
+          "handle_constructor_calls": 0,
+          "reason": "argument-layout"
+        }
+      ],
+      "stderr_bytes": 0,
+      "owned_child_and_wrapper_waited": true,
+      "elapsed_ms": 73
+    }
+  ],
+  "scope": "Actual native handle construction/dynamic type/weak zeroing; not observer, callback, UI or full resource release",
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "source_sha256": {
+    "probe.swift": "072958b796b7b8100febb35300d3246772af549e815dec34856116b0b7b177b2",
+    "bridge.s": "c99edbf566f213057d7a99aaf732fe73927e6a4a848933f9b4d12235a40330d0",
+    "bridge.h": "1f88a9b6ee25068acabf63b509e9745c2210cf4af474b60f3890190ceed7a5d7"
+  },
+  "negative_scope": "Owned-helper admission guards; Apple constructors were not invoked in negative cases",
+  "numeric_retain_counts_measured": false,
+  "inner_state_reclamation_verified": false,
+  "user_xcode_process_accessed": false,
+  "observer_callbacks_exercised": false
+}
