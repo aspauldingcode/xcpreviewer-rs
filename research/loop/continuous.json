@@ -20908,9 +20908,9 @@
     "owned_test_tab_controller_closed": true
   },
   "actual_canvas_priority_checkpoint": {
-    "at": "2026-12-04T18:41:43.256718+00:00",
+    "at": "2026-12-04T18:51:26.152513+00:00",
     "user_priority": "Reverse-engineer actual Xcode Canvas and enable real Apple SwiftUI; LibreUI/WASM subset is supporting test infrastructure only",
-    "state": "Current Xcode27.2 target qualified; historical native harness safely rejected; current runtime behavior unverified",
+    "state": "Current Xcode27.2 native image/symbol/type metadata qualified with failure control; Canvas callback behavior unverified",
     "evidence": "research/evidence/actual-canvas-refocus-2026-12-04",
     "xcode_version": "27.2",
     "xcode_build": "27B52",
@@ -20920,6 +20920,10 @@
     "runtime_verified": false,
     "next": "Requalify current-version native ABI for recovered lifecycle/preview-update contracts, then investigate actual Canvas rendering and input transport. Repair stale REA Ghidra path or use bounded existing native tools; no broad function inventory growth.",
     "independent_renderer_expansion": "Stop as a main workstream; use only for recovered-contract comparisons/regressions",
-    "wasm_independence_requirement_preserved": true
+    "wasm_independence_requirement_preserved": true,
+    "native_metadata_qualification_passed": true,
+    "native_metadata_controls": 2,
+    "callback_behavior_verified": false,
+    "qualification_runner": "tools/re/native-canvas-qualification/run.py"
   }
 }
