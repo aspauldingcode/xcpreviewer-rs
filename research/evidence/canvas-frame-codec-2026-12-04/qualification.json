@@ -10,7 +10,7 @@
     "property_list_initializer": "0x640c8",
     "iosurface_payload_initializer": "0x6f220"
   },
-  "abi": "Resilient PropertyList initializer consumes Swift Dictionary<String,Any> at x0, returns indirectly in x8. IOSurfacePayload initializer receives borrowed PropertyList address at x0, indirect result x8, Swift error x21. Generic thin Swift function adapters preserve indirect native values and error handling; no generic-export concrete shim.",
+  "abi": "CORRECTED: Native payload initializers consume their indirect PropertyList value. Use a generic consuming P argument, not a borrowed UnsafeRawPointer. See canvas-render-fallback-2026-12-04; original eleven data outcomes reconfirmed with corrected ownership.",
   "private_selected_source_sha256": {
     "property-list-init": "c68dfa056171d4a73fbbf68827b9c56e21619cdf4be7d7b9d4b73fbb13f0828a",
     "payload-init": "512190bdc49d4e64e3d7f462960d0a9d1969842a592d54c50fc71a98473d0c40"
@@ -24,5 +24,6 @@
     "private_source_sha256": "7312757fdc04f4ad39315399dd55225b6eab0eea7a9120f324487e283365f1af",
     "decoder_branch": "Tag5 selects native RenderPayload conformance. Static error branch releases Swift error and zeroes optional storage; native String-input outcome is nil, not an observed inner throw callback."
   },
-  "shared_code_alias": "PropertyList initializer at0x640c8 shares a body with Timestamp/rawValue constructor. Binding uses exact exported PropertyList symbol and image/offset guard; nearest disassembler label is not the semantic attribution."
+  "shared_code_alias": "PropertyList initializer at0x640c8 shares a body with Timestamp/rawValue constructor. Binding uses exact exported PropertyList symbol and image/offset guard; nearest disassembler label is not the semantic attribution.",
+  "abi_original_incorrect": "Resilient PropertyList initializer consumes Swift Dictionary<String,Any> at x0, returns indirectly in x8. IOSurfacePayload initializer receives borrowed PropertyList address at x0, indirect result x8, Swift error x21. Generic thin Swift function adapters preserve indirect native values and error handling; no generic-export concrete shim."
 }

@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — native bitmap fallback and consuming input lifetime
+
+Corrected an ownership bug in our typed native adapter: the decoder consumes its indirect PropertyList value; a borrowed raw pointer allowed double destruction. Two failing helper acquisitions are retained, with no Apple defect claim. Corrected21native cases (10extended+11basic requalification) and2owned NSData weak-lifetime controls pass. Valid nonnil bitmap payloads preserve all8bytes and scalar fields through generated Foundation bplist inputs; a nonempty region survives. Missing nested data throws directly but becomes nil in the optional outer fallback; malformed required outer scale still throws. No actual drawing, live frame publication, SwiftUI rendering/input or user Xcode operation. [Corrected contract and failures](research/evidence/canvas-render-fallback-2026-12-04/README.md).
+
 ## 2026-12-04 — actual current native frame-payload codec
 
 Actual Xcode 27.2 IOSurfacePayload value decoding now exercises 11 owned native cases (4 decode/7 throw), including all five required-key errors and typed scalar failures. The current value has six fields, with optional renderPayload nil for missing, NSNull and String inputs; older reconstruction recorded five fields. First Double geometry baseline failed with expected-CGFloat error and is retained; corrected typed CGFloat controls verify the intended missing-key branches. This is the native in-memory PropertyList codec, not binary-wire parity, live frame publication, resource lookup, rendering/input or portable SwiftUI. No Xcode launched; approval remains pending. [Native traces and contract](research/evidence/canvas-frame-codec-2026-12-04/README.md).

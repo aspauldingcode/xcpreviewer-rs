@@ -1,0 +1,384 @@
+{
+  "pid": 53812,
+  "returncode": 0,
+  "stderr": "",
+  "owned_child_waited": true,
+  "trace": [
+    {
+      "event": "qualified",
+      "render_size": 104,
+      "surface_size": 144
+    },
+    {
+      "case": "surface-typed-valid",
+      "event": "case-begin"
+    },
+    {
+      "case": "surface-typed-valid",
+      "event": "decode-begin"
+    },
+    {
+      "case": "surface-typed-valid",
+      "event": "decoded",
+      "fields": {
+        "height": 0.5,
+        "renderPayload": {
+          "bitmapDescription": {
+            "bitmapInfo": 8194,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 8,
+            "colorSpace": "kCGColorSpaceSRGB",
+            "data": {
+              "count": 8,
+              "data_hex": "0000ffff00ff00ff"
+            },
+            "height": 1,
+            "width": 2
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [],
+          "snapshotCornerRadius": 0.125
+        },
+        "scaleFactor": 2,
+        "selectableRegions": [],
+        "surfaceID": 0,
+        "width": 1
+      },
+      "kind": "surface"
+    },
+    {
+      "case": "surface-wire-valid",
+      "event": "case-begin"
+    },
+    {
+      "bytes": 418,
+      "case": "surface-wire-valid",
+      "event": "wire-roundtrip",
+      "magic": "bplist00"
+    },
+    {
+      "case": "surface-wire-valid",
+      "event": "decode-begin"
+    },
+    {
+      "case": "surface-wire-valid",
+      "event": "decoded",
+      "fields": {
+        "height": 0.5,
+        "renderPayload": {
+          "bitmapDescription": {
+            "bitmapInfo": 8194,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 8,
+            "colorSpace": "kCGColorSpaceSRGB",
+            "data": {
+              "count": 8,
+              "data_hex": "0000ffff00ff00ff"
+            },
+            "height": 1,
+            "width": 2
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [],
+          "snapshotCornerRadius": 0.125
+        },
+        "scaleFactor": 2,
+        "selectableRegions": [],
+        "surfaceID": 0,
+        "width": 1
+      },
+      "kind": "surface"
+    },
+    {
+      "case": "render-typed-valid",
+      "event": "case-begin"
+    },
+    {
+      "case": "render-typed-valid",
+      "event": "decode-begin"
+    },
+    {
+      "case": "render-typed-valid",
+      "event": "decoded",
+      "fields": {
+        "bitmapDescription": {
+          "bitmapInfo": 8194,
+          "bitsPerComponent": 8,
+          "bitsPerPixel": 32,
+          "bytesPerRow": 8,
+          "colorSpace": "kCGColorSpaceSRGB",
+          "data": {
+            "count": 8,
+            "data_hex": "0000ffff00ff00ff"
+          },
+          "height": 1,
+          "width": 2
+        },
+        "scaleFactor": 2,
+        "selectableRegions": [],
+        "snapshotCornerRadius": 0.125
+      },
+      "kind": "render"
+    },
+    {
+      "case": "render-wire-valid",
+      "event": "case-begin"
+    },
+    {
+      "bytes": 308,
+      "case": "render-wire-valid",
+      "event": "wire-roundtrip",
+      "magic": "bplist00"
+    },
+    {
+      "case": "render-wire-valid",
+      "event": "decode-begin"
+    },
+    {
+      "case": "render-wire-valid",
+      "event": "decoded",
+      "fields": {
+        "bitmapDescription": {
+          "bitmapInfo": 8194,
+          "bitsPerComponent": 8,
+          "bitsPerPixel": 32,
+          "bytesPerRow": 8,
+          "colorSpace": "kCGColorSpaceSRGB",
+          "data": {
+            "count": 8,
+            "data_hex": "0000ffff00ff00ff"
+          },
+          "height": 1,
+          "width": 2
+        },
+        "scaleFactor": 2,
+        "selectableRegions": [],
+        "snapshotCornerRadius": 0.125
+      },
+      "kind": "render"
+    },
+    {
+      "case": "render-wire-missing-data",
+      "event": "case-begin"
+    },
+    {
+      "bytes": 290,
+      "case": "render-wire-missing-data",
+      "event": "wire-roundtrip",
+      "magic": "bplist00"
+    },
+    {
+      "case": "render-wire-missing-data",
+      "event": "decode-begin"
+    },
+    {
+      "case": "render-wire-missing-data",
+      "error": "Property list missing value for required key \u201ddata\u201d\nProperty list: [\"bitsPerComponent\": 8, \"bitsPerPixel\": 32, \"bitmapInfo\": 8194, \"colorSpace\": kCGColorSpaceSRGB, \"height\": 1, \"width\": 2, \"bytesPerRow\": 8]",
+      "event": "threw",
+      "kind": "render"
+    },
+    {
+      "case": "surface-wire-missing-data",
+      "event": "case-begin"
+    },
+    {
+      "bytes": 398,
+      "case": "surface-wire-missing-data",
+      "event": "wire-roundtrip",
+      "magic": "bplist00"
+    },
+    {
+      "case": "surface-wire-missing-data",
+      "event": "decode-begin"
+    },
+    {
+      "case": "surface-wire-missing-data",
+      "event": "decoded",
+      "fields": {
+        "height": 0.5,
+        "renderPayload": null,
+        "scaleFactor": 2,
+        "selectableRegions": [],
+        "surfaceID": 0,
+        "width": 1
+      },
+      "kind": "surface"
+    },
+    {
+      "case": "surface-wire-regions",
+      "event": "case-begin"
+    },
+    {
+      "bytes": 586,
+      "case": "surface-wire-regions",
+      "event": "wire-roundtrip",
+      "magic": "bplist00"
+    },
+    {
+      "case": "surface-wire-regions",
+      "event": "decode-begin"
+    },
+    {
+      "case": "surface-wire-regions",
+      "event": "decoded",
+      "fields": {
+        "height": 0.5,
+        "renderPayload": {
+          "bitmapDescription": {
+            "bitmapInfo": 8194,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 8,
+            "colorSpace": "kCGColorSpaceSRGB",
+            "data": {
+              "count": 8,
+              "data_hex": "0000ffff00ff00ff"
+            },
+            "height": 1,
+            "width": 2
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [
+            {
+              "accessibilityElement": {
+                "count": 2,
+                "data_hex": "4142"
+              },
+              "path": "owned.root",
+              "rect": {
+                "height": 0.5,
+                "width": 1,
+                "x": 0,
+                "y": 0
+              }
+            }
+          ],
+          "snapshotCornerRadius": 0.125
+        },
+        "scaleFactor": 2,
+        "selectableRegions": [
+          {
+            "accessibilityElement": {
+              "count": 2,
+              "data_hex": "4142"
+            },
+            "path": "owned.root",
+            "rect": {
+              "height": 0.5,
+              "width": 1,
+              "x": 0,
+              "y": 0
+            }
+          }
+        ],
+        "surfaceID": 0,
+        "width": 1
+      },
+      "kind": "surface"
+    },
+    {
+      "case": "surface-wire-bad-scale",
+      "event": "case-begin"
+    },
+    {
+      "bytes": 424,
+      "case": "surface-wire-bad-scale",
+      "event": "wire-roundtrip",
+      "magic": "bplist00"
+    },
+    {
+      "case": "surface-wire-bad-scale",
+      "event": "decode-begin"
+    },
+    {
+      "case": "surface-wire-bad-scale",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was NSTaggedPointerString, expected CGFloat\nProperty list: [\"renderPayload\": {\n    bitmapDescription =     {\n        bitmapInfo = 8194;\n        bitsPerComponent = 8;\n        bitsPerPixel = 32;\n        bytesPerRow = 8;\n        colorSpace = kCGColorSpaceSRGB;\n        data = {length = 8, bytes = <address>};\n        height = 1;\n        width = 2;\n    };\n    scaleFactor = 2;\n    selectableRegions =     (\n    );\n    snapshotCornerRadius = \"0.125\";\n}, \"height\": 0.5, \"width\": 1, \"selectableRegions\": <__NSCFArray <address>>(\n\n)\n, \"surfaceID\": 0, \"scaleFactor\": bad]",
+      "event": "threw",
+      "kind": "surface"
+    },
+    {
+      "case": "input-lifetime-success",
+      "event": "case-begin"
+    },
+    {
+      "case": "input-lifetime-success",
+      "event": "input-owner-live",
+      "weak_live": true
+    },
+    {
+      "case": "input-lifetime-success",
+      "event": "decode-begin"
+    },
+    {
+      "case": "input-lifetime-success",
+      "event": "decoded",
+      "fields": {
+        "height": 0.5,
+        "renderPayload": {
+          "bitmapDescription": {
+            "bitmapInfo": 8194,
+            "bitsPerComponent": 8,
+            "bitsPerPixel": 32,
+            "bytesPerRow": 8,
+            "colorSpace": "kCGColorSpaceSRGB",
+            "data": {
+              "count": 8,
+              "data_hex": "0000ffff00ff00ff"
+            },
+            "height": 1,
+            "width": 2
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [],
+          "snapshotCornerRadius": 0.125
+        },
+        "scaleFactor": 2,
+        "selectableRegions": [],
+        "surfaceID": 0,
+        "width": 1
+      },
+      "kind": "surface"
+    },
+    {
+      "case": "input-lifetime-success",
+      "event": "input-owner-released",
+      "weak_zero": true
+    },
+    {
+      "case": "input-lifetime-error",
+      "event": "case-begin"
+    },
+    {
+      "case": "input-lifetime-error",
+      "event": "input-owner-live",
+      "weak_live": true
+    },
+    {
+      "case": "input-lifetime-error",
+      "event": "decode-begin"
+    },
+    {
+      "case": "input-lifetime-error",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was String, expected CGFloat\nProperty list: [\"renderPayload\": [\"selectableRegions\": [], \"snapshotCornerRadius\": 0.125, \"scaleFactor\": 2.0, \"bitmapDescription\": [\"bitsPerPixel\": 32, \"data\": 8 bytes, \"width\": 2, \"height\": 1, \"bitsPerComponent\": 8, \"bitmapInfo\": 8194, \"bytesPerRow\": 8, \"colorSpace\": \"kCGColorSpaceSRGB\"]], \"surfaceID\": 0, \"scaleFactor\": \"bad\", \"extraOwnedData\": <31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131 31313131>, \"height\": 0.5, \"width\": 1.0, \"selectableRegions\": []]",
+      "event": "threw",
+      "kind": "surface"
+    },
+    {
+      "case": "input-lifetime-error",
+      "event": "input-owner-released",
+      "weak_zero": true
+    },
+    {
+      "cases": 10,
+      "event": "completed"
+    }
+  ],
+  "source_sha256": "34ae1b718ac8d2cac78f549a36ebaf5a0595389d6a0ee664dea8e5bc2b4ef32a",
+  "raw_private_result_sha256": "ce0a4ea45de4c7f31ac906f494555de332db7c942b64e27b66bdfab2c03e7d5d",
+  "owned_wrapper_waited": true,
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0"
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "pid": 51208,
+    "returncode": -11,
+    "stderr": "",
+    "owned_child_waited": true,
+    "trace": [
+      {
+        "event": "qualified",
+        "render_size": 104,
+        "surface_size": 144
+      },
+      {
+        "case": "surface-typed-valid",
+        "event": "decoded",
+        "fields": {
+          "height": 1,
+          "renderPayload": {
+            "bitmapDescription": {
+              "bitmapInfo": 8194,
+              "bitsPerComponent": 8,
+              "bitsPerPixel": 32,
+              "bytesPerRow": 8,
+              "colorSpace": "kCGColorSpaceSRGB",
+              "data": {
+                "count": 8,
+                "data_hex": "0000ffff00ff00ff"
+              },
+              "height": 1,
+              "width": 2
+            },
+            "scaleFactor": 2,
+            "selectableRegions": [],
+            "snapshotCornerRadius": 1.25
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [],
+          "surfaceID": 0,
+          "width": 2
+        },
+        "kind": "surface"
+      },
+      {
+        "bytes": 407,
+        "case": "surface-wire-valid",
+        "event": "wire-roundtrip",
+        "magic": "bplist00"
+      },
+      {
+        "case": "surface-wire-valid",
+        "event": "decoded",
+        "fields": {
+          "height": 1,
+          "renderPayload": {
+            "bitmapDescription": {
+              "bitmapInfo": 8194,
+              "bitsPerComponent": 8,
+              "bitsPerPixel": 32,
+              "bytesPerRow": 8,
+              "colorSpace": "kCGColorSpaceSRGB",
+              "data": {
+                "count": 8,
+                "data_hex": "0000ffff00ff00ff"
+              },
+              "height": 1,
+              "width": 2
+            },
+            "scaleFactor": 2,
+            "selectableRegions": [],
+            "snapshotCornerRadius": 1.25
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [],
+          "surfaceID": 0,
+          "width": 2
+        },
+        "kind": "surface"
+      }
+    ],
+    "source_sha256": "ef9d8d6b0ba8ada8d7172206d8897e2a5e1909fc248af13936e2555ccd182e64",
+    "raw_private_result_sha256": "b63eb465a2cca6c78bce4ecc0665ed1dc73b6bba70b1118b2eea4a0be86d7e33",
+    "owned_wrapper_waited": true,
+    "controller_lock_acquired": true,
+    "sdk_version": "27.2",
+    "deployment_target": "arm64-apple-macos27.0",
+    "label": "batch-after-two-decoded-values"
+  },
+  {
+    "pid": 52509,
+    "returncode": -11,
+    "stderr": "",
+    "owned_child_waited": true,
+    "case": "surface-wire-valid",
+    "trace": [
+      {
+        "event": "qualified",
+        "render_size": 104,
+        "surface_size": 144
+      },
+      {
+        "case": "surface-wire-valid",
+        "event": "case-begin"
+      },
+      {
+        "bytes": 418,
+        "case": "surface-wire-valid",
+        "event": "wire-roundtrip",
+        "magic": "bplist00"
+      },
+      {
+        "case": "surface-wire-valid",
+        "event": "decode-begin"
+      },
+      {
+        "case": "surface-wire-valid",
+        "event": "decoded",
+        "fields": {
+          "height": 0.5,
+          "renderPayload": {
+            "bitmapDescription": {
+              "bitmapInfo": 8194,
+              "bitsPerComponent": 8,
+              "bitsPerPixel": 32,
+              "bytesPerRow": 8,
+              "colorSpace": "kCGColorSpaceSRGB",
+              "data": {
+                "count": 8,
+                "data_hex": "0000ffff00ff00ff"
+              },
+              "height": 1,
+              "width": 2
+            },
+            "scaleFactor": 2,
+            "selectableRegions": [],
+            "snapshotCornerRadius": 0.125
+          },
+          "scaleFactor": 2,
+          "selectableRegions": [],
+          "surfaceID": 0,
+          "width": 1
+        },
+        "kind": "surface"
+      }
+    ],
+    "source_sha256": "0e84b649e9d4f1168b4da47ec1816d73f7ef20bdf908d1a1ae719d9334dc6ec8",
+    "raw_private_result_sha256": "29ab9a6fc1df1372f6df05dd13631faa58b1a3db3c927a26a731ccbf4f6009cd",
+    "owned_wrapper_waited": true,
+    "controller_lock_acquired": true,
+    "sdk_version": "27.2",
+    "deployment_target": "arm64-apple-macos27.0",
+    "label": "isolated-wire-value-cleanup"
+  },
+  {
+    "label": "initial compiler-expression failure",
+    "pid": 50865,
+    "returncode": 1,
+    "diagnostic": "failed to produce diagnostic for expression at withUnsafePointer; native child not run",
+    "source_sha256": "70dc79038d08c6856d8f3258d4f01c24afb86fbcc4dbb42d9f2f8f6c30916c5a",
+    "raw_private_result_sha256": "5cd6739d60885079f9aa7dfe6ff73a4bd67ffa63e87bd4071a0c2c86b33501e5",
+    "changed_input": "Explicit closure return type and separate metatype branches compiled; subsequent runtime ownership defect retained separately"
+  }
+]
