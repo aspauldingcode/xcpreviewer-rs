@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T19:44:11.242057+00:00",
+  "updated_at": "2026-12-04T19:59:29.825908+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Current Xcode27.2 shipped observer registration/invalidation/cancellation now passes5owned SDK27.2/macOS27 native controls: a/b ordered dispatch plus inline late callback/no live token; cancellation suppressing dispatch and releasing context; token destruction preserving a waiting observer; handle-owner loss releasing context without callback; middle cancellation preserving a/c order. Six actual native callbacks and9owned Probe descriptor closures are asserted, with paired live weak/FD controls and waited children/wrappers. The current concrete ABI was qualified rather than calling generic exports with old arguments. This is the owned framework handle contract, not an actual Canvas UI instance, full framework resource reclamation, rendering/input, concurrency/reentry or portable Apple SwiftUI. User Xcode/project/previews untouched.",
+  "current_focus": "Actual Xcode Canvas: qualify current build/file notification delivery and frame transport. Current native plugin load/bind passed; actual build callbacks and rendering/input remain untested.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "title": "Current actual Canvas build-path qualification",
+      "detail": "The current Xcode plugin loads in an owned SDK 27.2/macOS 27 helper; loaded UUIDs and classifier export binding pass. Build callbacks are qualified statically, not runtime verified. Corrected a harness compilation file cap after SIGXFSZ; no user Xcode or project action occurred. Next: valid owned workspace/listener and real notification delivery."
+    },
     {
       "date": "2026-12-04",
       "title": "Real current-Xcode observers, cancellation and context lifetime",
@@ -983,5 +988,14 @@
     "full_canvas_resource_release_verified": false,
     "rendering_input_verified": false,
     "next": "Select recovered actual Canvas preview-update/build/file producer or rendering transport path, qualify current target/ABI and exercise a real behavior. Do not expand substitute renderer or repeat completed basic observer controls."
+  },
+  "canvas_27_build_path_checkpoint": {
+    "at": "2026-12-04T19:59:29.825908+00:00",
+    "state": "Current Canvas build notification plugin loads in owned native helper; delivery not yet exercised",
+    "evidence": "research/evidence/canvas-update-qualification-2026-12-04",
+    "current_native_loader_passed": true,
+    "current_build_callbacks_verified": false,
+    "current_rendering_input_verified": false,
+    "next": "Qualify valid owned IDEWorkspace/listener construction or an owned Xcode fixture host before observing actual build/file notifications. Never invoke a listener with guessed workspace/self storage. Do not rerun loading/metadata gates unchanged."
   }
 }

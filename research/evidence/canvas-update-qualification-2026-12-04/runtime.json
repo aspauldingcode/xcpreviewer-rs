@@ -1,0 +1,34 @@
+{
+  "returncode": 0,
+  "stderr": "",
+  "owned_child_waited": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "exclusive_lock": true,
+  "owned_wrapper_waited": true,
+  "trace": [
+    {
+      "event": "loaded-image",
+      "image": "PreviewsXcode",
+      "uuid": "84a49c7605703f08b98c9663629d162e"
+    },
+    {
+      "event": "loaded-image",
+      "image": "PreviewsIDEAPI",
+      "uuid": "e1d041e3e94f3680ab76c9022a57869e"
+    },
+    {
+      "event": "symbol-bound",
+      "invoked": false,
+      "name": "IDEBuildOperation.isPreviewsBuild",
+      "offset": "0x4f0c"
+    },
+    {
+      "event": "pass",
+      "scope": "owned loader and selected binding only; no Canvas callback or rendering"
+    }
+  ],
+  "probe_sha256": "8d58dbc8573c7863d30234df7cb7f2eaa273f7c1e768a6790ee0f6c959e79a2f",
+  "identity_c_sha256": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+  "scope": "Native current plugin loading/loaded identity/export binding only; selected build callbacks not invoked."
+}

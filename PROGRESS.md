@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — current Canvas build-path prerequisite
+
+Current Xcode 27.2 PreviewsXcode/PreviewsIDEAPI load in an owned SDK 27.2/macOS 27 helper, with measured loaded UUIDs and classifier export binding. Selected current build callback bodies were qualified locally; no callback, build or file event was exercised. Two compilation failures came from an incorrect 64 KiB file cap; the retained second diagnostic reports SIGXFSZ. Correcting the cap to 64 MiB with an owned module cache passed. Old callback harness guards remain intact. Next requires a valid owned workspace/listener or Xcode fixture host; do not call guessed self/workspace storage. [Evidence](research/evidence/canvas-update-qualification-2026-12-04/README.md).
+
 ## 2026-12-04 — current native Canvas observer and context lifetime
 
 Current Xcode 27.2 shipped observer registration/invalidation/cancellation now passes five owned SDK27.2/macOS27 native controls: a/b ordered dispatch plus inline late callback/no live token; cancellation suppressing dispatch and releasing context; token destruction preserving a waiting observer; handle-owner loss releasing context without callback; middle cancellation preserving a/c order. Six actual native callbacks and nine owned Probe descriptor closures are asserted, with paired live weak/FD controls and waited children/wrappers. The current concrete ABI was qualified rather than calling generic exports with old arguments. This is the owned framework handle contract, not an actual Canvas UI instance, full framework resource reclamation, rendering/input, concurrency/reentry or portable Apple SwiftUI. User Xcode/project/previews untouched. [Contract](tools/re/native-canvas-observers/README.md).
