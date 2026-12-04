@@ -1,0 +1,22 @@
+{
+  "initial_argument_preflight": {
+    "result": "Owned helper precondition failed before handle construction",
+    "mistake": "Assumed Swift value size equals aligned storage stride for Callsite/failure mode",
+    "stderr": "probe/probe.swift:15: Precondition failed",
+    "exact_pid_signal_and_source_hash_retained": false,
+    "constructor_success_event_observed": false
+  },
+  "changed_route": {
+    "callsite_size_stride": [
+      57,
+      64
+    ],
+    "failure_mode_size_stride": [
+      17,
+      24
+    ],
+    "observed_on_current_native_runtime": true,
+    "explicit_wrong_size_control": "Final helper rejects expectation64/64 with exit67 before construction"
+  },
+  "static_trace_getter_inspection": "Symbol-only disassembly produced a label with no instructions for a shared-code alias; a bounded address slice was inspected. Getter not invoked by constructor test."
+}
