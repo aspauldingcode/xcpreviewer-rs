@@ -1,0 +1,53 @@
+{
+  "images": {
+    "IDEFoundation": {
+      "path": "/Applications/Xcode.app/Contents/Frameworks/IDEFoundation.framework/Versions/A/IDEFoundation",
+      "sha256": "bc0c3867207bf42558543414e51a2bea670151a78a01845893a2d2b9eac7aa87",
+      "uuid": "UUID: F1E19893-270B-3610-8BC2-B35130D7804E (arm64) /Applications/Xcode.app/Contents/Frameworks/IDEFoundation.framework/Versions/A/IDEFoundation"
+    },
+    "DVTFoundation": {
+      "path": "/Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/DVTFoundation",
+      "sha256": "0fc2cf54e1edefe2c7c7dd304c0bcd3dec51b2fa29d18e503fd673abda530b89",
+      "uuid": "UUID: D38E34E7-C9D2-3490-87EE-08AC154586A1 (arm64) /Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/DVTFoundation"
+    }
+  },
+  "method_qualification": "Four owned runtime metadata helpers completed successfully. Selected actual class-method encodings and implementation image/offsets were checked again inside the execution helper before calls. No constructors invoked by those metadata helpers.",
+  "bindings": [
+    {
+      "class": "DVTFilePath",
+      "selector": "filePathForPathString:",
+      "encoding": "@24@0:8@16",
+      "offset": "0xa1314",
+      "image": "DVTFoundation"
+    },
+    {
+      "class": "DVTFileDataType",
+      "selector": "fileDataTypeForFilePath:error:",
+      "encoding": "@32@0:8@16^@24",
+      "offset": "0xb3910",
+      "image": "DVTFoundation"
+    },
+    {
+      "class": "IDEWorkspace (inherited IDEContainer)",
+      "selector": "retainedContainerAtFilePath:fileDataType:workspace:error:",
+      "encoding": "@48@0:8@16@24@32^@40",
+      "offset": "0x1f9cd0",
+      "image": "IDEFoundation"
+    }
+  ],
+  "contract": {
+    "target": "Current measured IDEWorkspace inherited IDEContainer factory in owned helper",
+    "input": "Owned empty valid .xcworkspace; typed DVTFilePath and DVTFileDataType from qualified runtime methods; nil root parent workspace",
+    "expected": "Factory returns an IDEWorkspace instance; no project/Xcode UI or listener invocation",
+    "failure": "Loader/identity/signature rejection; data type unavailable; nil/error; exception/crash or6s deadline. Stop and qualify missing prerequisite before any retry.",
+    "negative_next": "Only if positive succeeds, test absent owned path in separate child",
+    "lifetime": "Explicit release of retained factory result inside autoreleasepool; no reclamation claim from release alone"
+  },
+  "initial_filter_limits": "Initial filePathForPath: spelling absent; selected actual filePathForPathString: from this class. Direct IDEWorkspace class list omitted inherited factories; queried only selected class hierarchy/argument factories. No absence inference.",
+  "fixture": "Owned empty .xcworkspace with valid XML; actual Test project untouched",
+  "negative_path_executed": false,
+  "negative_path_reason": "Contract requires a passing workspace creation control first; positive aborted before factory, so no invalid-path call or listener ABI invocation followed.",
+  "root_cause": "Unresolved. A missing standalone IDE service/extension initialization prerequisite is a hypothesis, not proven by the empty stderr and absent matched report.",
+  "route_switch": "Stop standalone file-data-type/workspace construction unchanged. Qualify safely owned actual Xcode fixture host with its normal service initialization; do not invent partial IDE initialization or pass fake workspace/self. Preserve user focus and state.",
+  "primary_self_review": "Exact typed method bindings and loaded UUID guards precede path/type calls. Private factory itself not reached. Native failure is retained accurately, no Canvas callback/rendering/resource-release claim. Source original; raw method inventories/disassembly/private dumps remain private."
+}
