@@ -4,7 +4,7 @@ import argparse,hashlib,json,shutil,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 DIRECTORIES=['containers/linux','packages/canvas-dev','packages/wasm-input-core','packages/libreui','examples/wasm-counter','examples/wasm-composition','examples/wasm-optional','examples/wasm-opacity','examples/wasm-rounded','examples/wasm-measurement','examples/wasm-hstack','examples/wasm-vstack','examples/wasm-environment','examples/wasm-semantic','examples/portable-layers','examples/portable-padding']
-FILES=['tools/re/wasm-pointer-map-check.py','tools/re/reloop/__init__.py','tools/re/reloop/primarygrammar.py','tools/re/wasm-composition-check.py','tools/re/swift-component-source-check.py','tools/re/wasm-counter-check.py','component.py','canvas.py','examples/canvas-primary.swift','research/evidence/libre-canvas-portable-padding/native-oracle.json']
+FILES=['tools/re/worker-failure-fixture.py','tools/re/wasm-pointer-map-check.py','tools/re/reloop/__init__.py','tools/re/reloop/primarygrammar.py','tools/re/wasm-composition-check.py','tools/re/swift-component-source-check.py','tools/re/wasm-counter-check.py','component.py','canvas.py','examples/canvas-primary.swift','research/evidence/libre-canvas-portable-padding/native-oracle.json']
 SUFFIXES={'.py','.swift','.c','.h','.m','.js','.mjs','.json','.html','.css','.svg','.md','.modulemap','.txt','.sh'}
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False);paths=set()
