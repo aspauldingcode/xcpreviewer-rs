@@ -20882,5 +20882,30 @@
     "owned_roots_waited": true,
     "browser_worker_deadline_tested": false,
     "native_canvas_lifecycle_tested": false
+  },
+  "wasm_worker_failure_quarantine": {
+    "updated_at": "2026-12-04T18:22:43.930515+00:00",
+    "state": "Mac-browser-trap-deadline-quarantine-and-Linux-regressions-passed",
+    "evidence": "research/evidence/libre-canvas-worker-failure",
+    "oci_run_id": 47396275434,
+    "browser": "Mac in-app",
+    "browser_worker_trap_tested": true,
+    "browser_worker_deadline_tested": true,
+    "whole_pngs_checked": 2,
+    "retained_frame_state": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "healthy_restore_state": [
+      1,
+      1,
+      2,
+      0
+    ],
+    "linux_browser_tested": false,
+    "worker_memory_release_independently_measured": false,
+    "owned_test_tab_controller_closed": true
   }
 }
