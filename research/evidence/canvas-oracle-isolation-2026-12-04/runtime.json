@@ -1,0 +1,68 @@
+{
+  "target": "macOS27.2.1 preference isolation prerequisite for owned actual Xcode oracle",
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "variants": [
+    {
+      "variant": "CFFIXED_USER_HOME only",
+      "result": {
+        "file_manager_home": "$OWNED_HOME",
+        "ns_home": "$OWNED_HOME",
+        "owned_preferences_file_exists": false,
+        "synchronized": true
+      },
+      "private_result_sha256": "56a907672844f4511e9a1f3243cc5d445fa1cb077bf383eb7a49704af8d3ad06"
+    },
+    {
+      "variant": "Owned Preferences directory prepared",
+      "result": {
+        "file_manager_home": "$OWNED_HOME",
+        "ns_home": "$OWNED_HOME",
+        "owned_preferences_file_exists": false,
+        "synchronized": true
+      },
+      "private_result_sha256": "56a907672844f4511e9a1f3243cc5d445fa1cb077bf383eb7a49704af8d3ad06"
+    },
+    {
+      "variant": "CFFIXED_USER_HOME plus __CFPREFERENCES_AVOID_DAEMON=1",
+      "result": {
+        "file_manager_home": "$OWNED_HOME",
+        "ns_home": "$OWNED_HOME",
+        "owned_preferences_file_exists": false,
+        "synchronized": true
+      },
+      "private_result_sha256": "56a907672844f4511e9a1f3243cc5d445fa1cb077bf383eb7a49704af8d3ad06"
+    }
+  ],
+  "observed_negative": "The reserved probe suite plist was found under the real user Library/Preferences rather than the owned home. Creating the owned Preferences directory and the historical daemon-avoid environment variant did not change that outcome.",
+  "cleanup": {
+    "reserved_domain": "org.xclibre.CanvasOracleOwnership",
+    "owned_key_absent": true,
+    "remaining_keys": [],
+    "real_user_Xcode_preference_domain_written": false
+  },
+  "permission_or_protection_changes": false,
+  "xcode_launched": false,
+  "user_project_modified": false,
+  "source_sha256": "e5aa7abb769b44a71c89422b12e024c4f89687fd374f156e2b50637a5f8f55cc",
+  "fixture_typecheck": {
+    "pid": null,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "fixture_typecheck_scope": "Only native compiler typecheck of the owned SDK27 fixture source; no link/build/run or actual Canvas callbacks. CompletedProcess has no pid attribute, so exact compiler PID not retained.",
+  "runtime_evidence_limit": "NSHomeDirectory and FileManager home redirection succeeded, but cannot establish preference/state isolation. No filesystem sandbox or process isolation is claimed. No running Xcode test was attempted.",
+  "official_source_hint": [
+    {
+      "url": "https://github.com/apple-oss-distributions/CF/blob/main/CFPlatform.c",
+      "scope": "Historical source documents CFFIXED_USER_HOME home lookup; not current27 preference isolation proof."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/CF/blob/main/CFRuntime.c",
+      "scope": "Historical environment list includes __CFPREFERENCES_AVOID_DAEMON; tested variant did not establish current isolation."
+    }
+  ],
+  "next_route": "Owned actual Xcode fixture is prepared and typechecks. Normal-domain background Xcode launch needs a user exception to the saved isolation requirement; do not launch without it. Alternate targeted rendering/frame protocol qualification may continue without relaxing constraints."
+}
