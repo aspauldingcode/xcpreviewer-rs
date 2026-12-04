@@ -1,0 +1,22 @@
+{
+  "returncode": -6,
+  "stderr": "",
+  "owned_child_waited": true,
+  "trace": [
+    {
+      "event": "qualified"
+    },
+    {
+      "event": "path-created"
+    }
+  ],
+  "exclusive_controller_lock": true,
+  "owned_wrapper_waited": true,
+  "deployment_target": "arm64-apple-macos27.0",
+  "source_sha256": "df3063f4977f20fce1bdcf06248cf4f16087263c67339b8fa4ca6726639e4dc4",
+  "identity_source_sha256": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+  "outcome": "SIGABRT during file-data-type acquisition; workspace factory and listener never reached",
+  "exact_child_pid_retained": false,
+  "matching_owned_crash_report_found": false,
+  "full_resource_release_verified": false
+}

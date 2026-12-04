@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — standalone workspace prerequisite failed
+
+Current typed workspace and argument factories were qualified in owned helpers. Real owned path acquisition returned; file-data-type acquisition then aborted (-6) with empty stderr, before any workspace factory/listener invocation. No matching owned crash report found; root cause remains unresolved. The conditional invalid-path control was not run because its positive failed. Switch to a safely owned initialized actual Xcode fixture host; do not repeat the factory unchanged or fake service/workspace state. No user Xcode/project/UI changes occurred. [Failure evidence](research/evidence/canvas-workspace-host-2026-12-04/README.md).
+
 ## 2026-12-04 — current Canvas build-path prerequisite
 
 Current Xcode 27.2 PreviewsXcode/PreviewsIDEAPI load in an owned SDK 27.2/macOS 27 helper, with measured loaded UUIDs and classifier export binding. Selected current build callback bodies were qualified locally; no callback, build or file event was exercised. Two compilation failures came from an incorrect 64 KiB file cap; the retained second diagnostic reports SIGXFSZ. Correcting the cap to 64 MiB with an owned module cache passed. Old callback harness guards remain intact. Next requires a valid owned workspace/listener or Xcode fixture host; do not call guessed self/workspace storage. [Evidence](research/evidence/canvas-update-qualification-2026-12-04/README.md).
