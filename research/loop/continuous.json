@@ -20906,5 +20906,20 @@
     "linux_browser_tested": false,
     "worker_memory_release_independently_measured": false,
     "owned_test_tab_controller_closed": true
+  },
+  "actual_canvas_priority_checkpoint": {
+    "at": "2026-12-04T18:41:43.256718+00:00",
+    "user_priority": "Reverse-engineer actual Xcode Canvas and enable real Apple SwiftUI; LibreUI/WASM subset is supporting test infrastructure only",
+    "state": "Current Xcode27.2 target qualified; historical native harness safely rejected; current runtime behavior unverified",
+    "evidence": "research/evidence/actual-canvas-refocus-2026-12-04",
+    "xcode_version": "27.2",
+    "xcode_build": "27B52",
+    "framework_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+    "framework_uuid": "a0faa72b8a0938d5a63e574727e3a4fd",
+    "old_offsets_reused": false,
+    "runtime_verified": false,
+    "next": "Requalify current-version native ABI for recovered lifecycle/preview-update contracts, then investigate actual Canvas rendering and input transport. Repair stale REA Ghidra path or use bounded existing native tools; no broad function inventory growth.",
+    "independent_renderer_expansion": "Stop as a main workstream; use only for recovered-contract comparisons/regressions",
+    "wasm_independence_requirement_preserved": true
   }
 }

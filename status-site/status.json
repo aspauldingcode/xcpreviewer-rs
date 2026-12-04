@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T18:22:43.930515+00:00",
+  "updated_at": "2026-12-04T18:41:43.256718+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Failed WASM Workers now retire through one latched failure path: the actual error stays visible, last-good canvas/PNG remains, and later clicks or polling cannot silently reuse/recreate the failed instance. Actual Mac browser trap and5s event-loop deadline controls retain0/rev0/seq1/pressed1; further taps leave sequence unchanged, and2whole PNGs match the independent blue control. Restoring healthy owned source accepts a tap to1/rev1/seq2. The previous code reused the trapping instance (sequence1\u21922) and lost its diagnostic. All13Linux OCI regressions pass in47396275434; Linux browser and independent Worker memory-release accounting remain untested. Only the disposable test tab was reloaded/closed; its controller is absent with watcher stopped, exit status unobserved. Earlier deliveries and actual Test project were preserved.",
+  "current_focus": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "title": "Refocused on actual Xcode Canvas and real SwiftUI",
+      "detail": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge."
+    },
     {
       "date": "2026-12-04",
       "title": "Failed browser WASM Workers preserve frame and error",
@@ -910,5 +915,20 @@
     "linux_browser_tested": false,
     "worker_memory_release_independently_measured": false,
     "owned_test_tab_controller_closed": true
+  },
+  "actual_canvas_priority_checkpoint": {
+    "at": "2026-12-04T18:41:43.256718+00:00",
+    "user_priority": "Reverse-engineer actual Xcode Canvas and enable real Apple SwiftUI; LibreUI/WASM subset is supporting test infrastructure only",
+    "state": "Current Xcode27.2 target qualified; historical native harness safely rejected; current runtime behavior unverified",
+    "evidence": "research/evidence/actual-canvas-refocus-2026-12-04",
+    "xcode_version": "27.2",
+    "xcode_build": "27B52",
+    "framework_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+    "framework_uuid": "a0faa72b8a0938d5a63e574727e3a4fd",
+    "old_offsets_reused": false,
+    "runtime_verified": false,
+    "next": "Requalify current-version native ABI for recovered lifecycle/preview-update contracts, then investigate actual Canvas rendering and input transport. Repair stale REA Ghidra path or use bounded existing native tools; no broad function inventory growth.",
+    "independent_renderer_expansion": "Stop as a main workstream; use only for recovered-contract comparisons/regressions",
+    "wasm_independence_requirement_preserved": true
   }
 }
