@@ -1,0 +1,70 @@
+{
+  "pid": 47835,
+  "returncode": 0,
+  "stderr": "",
+  "owned_child_waited": true,
+  "trace": [
+    {
+      "event": "qualified",
+      "payload_size": 144,
+      "payload_stride": 144,
+      "property_list_size": 8
+    },
+    {
+      "case": "baseline",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was Double, expected CGFloat\nProperty list: [\"surfaceID\": 0, \"scaleFactor\": 2.0, \"height\": 2.0, \"selectableRegions\": [], \"width\": 3.5]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-surfaceID",
+      "error": "Property list missing value for required key \u201dsurfaceID\u201d\nProperty list: [\"scaleFactor\": 2.0, \"selectableRegions\": [], \"height\": 2.0, \"width\": 3.5]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-scaleFactor",
+      "error": "Property list missing value for required key \u201dscaleFactor\u201d\nProperty list: [\"surfaceID\": 0, \"selectableRegions\": [], \"height\": 2.0, \"width\": 3.5]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-width",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was Double, expected CGFloat\nProperty list: [\"surfaceID\": 0, \"scaleFactor\": 2.0, \"height\": 2.0, \"selectableRegions\": []]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-height",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was Double, expected CGFloat\nProperty list: [\"surfaceID\": 0, \"scaleFactor\": 2.0, \"selectableRegions\": [], \"width\": 3.5]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-selectableRegions",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was Double, expected CGFloat\nProperty list: [\"surfaceID\": 0, \"scaleFactor\": 2.0, \"height\": 2.0, \"width\": 3.5]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "string-surfaceID",
+      "error": "Property list contained invalid value for key \u201dsurfaceID\u201d: value was String, expected UInt32\nProperty list: [\"surfaceID\": \"bad\", \"scaleFactor\": 2.0, \"height\": 2.0, \"selectableRegions\": [], \"width\": 3.5]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "cases": 7,
+      "event": "completed"
+    }
+  ],
+  "raw_private_result_sha256": "5abd7cc88c54d2227f8bee7e692bca9cd0c6750ff5d989cc631ca1714e1b3cd1",
+  "owned_wrapper_waited": true,
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "native_payload_publisher_exercised": false,
+  "native_surface_lookup_exercised": false,
+  "actual_canvas_rendering_input_verified": false,
+  "numeric_retains_or_complete_resource_release_measured": false,
+  "source_sha256": "74904d2257f79a7a6250b3b20801fe05c2d6f34cbf7ef202b23d800f0618f913"
+}

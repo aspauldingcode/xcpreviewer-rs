@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — actual current native frame-payload codec
+
+Actual Xcode 27.2 IOSurfacePayload value decoding now exercises 11 owned native cases (4 decode/7 throw), including all five required-key errors and typed scalar failures. The current value has six fields, with optional renderPayload nil for missing, NSNull and String inputs; older reconstruction recorded five fields. First Double geometry baseline failed with expected-CGFloat error and is retained; corrected typed CGFloat controls verify the intended missing-key branches. This is the native in-memory PropertyList codec, not binary-wire parity, live frame publication, resource lookup, rendering/input or portable SwiftUI. No Xcode launched; approval remains pending. [Native traces and contract](research/evidence/canvas-frame-codec-2026-12-04/README.md).
+
 ## 2026-12-04 — oracle preference isolation failed; launch withheld
 
 Native CFFIXED_USER_HOME controls redirect home APIs but fail to isolate the reserved UserDefaults suite, including the prepared-directory and historical daemon-avoid variants. The reserved control key was checked and cleared; no Xcode launched or user project changed. The owned SDK 27 fixture source passes native typecheck, not an app build or Canvas run. The saved isolation condition therefore needs a user exception before a normal-preference-domain background Xcode launch; targeted frame/transport qualification may continue independently. [Controls and cleanup](research/evidence/canvas-oracle-isolation-2026-12-04/README.md).
