@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — actual native payload value encoding and local roundtrip
+
+Current private RenderPayload/IOSurfacePayload getters execute for3owned models after input/model scopes end. Their complete1347bplist bytes (public Foundation serialization) are retained and independently parsed; actual native decoder roundtrips preserve all model fields. Nil fallback omits its key; region data encodes as serializedAccessibilityElement; bitmap output includes legacy byteOrder alongside bitmapInfo. Removing required ID from encoded copy yields the native key error. This is native value encoding, not private envelope/IPC, actual frame association, live scene/SwiftUI rendering or portable Apple runtime. No Xcode/user project action. [Getters, complete fixtures and assertions](research/evidence/canvas-native-encoding-2026-12-04/README.md).
+
 ## 2026-12-04 — actual native bitmap image construction and pixel oracle
 
 The current private BitmapDescription.makeImage method now executes after native payload decoding. Four formats retain all160provider bytes after input scopes end; public equal-size CGContext drawing matches all224frozen expected RGBA/canary bytes. Invalid color space and zero width yield two actual throws with explicit error releases. First older-fixture decode lacked required snapshotCornerRadius and our try! trapped before image creation; failure retained, working owned input supplies explicit current fields. This is actual private bitmap construction plus public drawing, not live Canvas/SwiftUI scene rendering, frame transport, final resources or portable Apple SwiftUI. No Xcode/user project action. [Method, pixels and failure controls](research/evidence/canvas-native-image-2026-12-04/README.md).

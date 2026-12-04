@@ -1,0 +1,33 @@
+{
+  "images": {
+    "PreviewsFoundationHost": {
+      "sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+      "uuid": "a0faa72b8a0938d5a63e574727e3a4fd"
+    },
+    "PreviewsMessagingHost": {
+      "sha256": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+      "uuid": "9bfdeacec3883b08ab57650ea386b508"
+    }
+  },
+  "getter_bindings": {
+    "RenderPayload.propertyListValue": "0x6829c",
+    "IOSurfacePayload.propertyListValue": "0x6ef54"
+  },
+  "abi": "Getters borrow model address in x20 and write owned resilient PropertyList indirectly in x8. Typed output allocation/move transfers value into Swift, with no direct UInt-return or borrowed initializer-input shim. Decoder input still consuming P.",
+  "private_getter_slice_sha256": {
+    "render": "36ce9e6f18330f092a7517482e677708cd0bb925f6a8bc696f8b315e134bb746",
+    "surface": "dc8fb7679aa124a8362caf97ad1eedee3a478ed4170f9ee33f876a0935810214"
+  },
+  "direct_native_getter_calls": 3,
+  "native_model_roundtrips": 3,
+  "corrupt_required_field_control": 1,
+  "encoded_nil_renderPayload_key_omitted": true,
+  "encoded_legacy_byteOrder": "little",
+  "encoded_region_data_key": "serializedAccessibilityElement",
+  "decoded_region_data_field": "accessibilityElement",
+  "native_private_encoder_to_PropertyList_invoked": true,
+  "byte_serialization": "Public Foundation PropertyListSerialization, not private envelope/XPC encoder or actual captured traffic",
+  "exploratory_acquisition": "Initial exploratory native profile completed exit0, PID64016, with same model outcomes. One logging-only source change added retention of exact binary output fixtures; final PID65205 trace is normative. No duplicate coverage count.",
+  "exploratory_raw_result_sha256": "dddd1b7f9fd0b82e1291fcd50cde929140f3ddea0611707f758ce542ca8f8215",
+  "scope": "Current native value encoder/decoder boundary after input/model scopes. Not live frame publication/association, IPC ordering, SwiftUI rendering/input, binary byte canonicality across runs or final resource retirement."
+}
