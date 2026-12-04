@@ -20997,5 +20997,25 @@
     "xcode_launched": false,
     "requires_user_exception_for_normal_preference_domain": true,
     "next": "Owned actual Xcode fixture is prepared and typechecks. Normal-domain background Xcode launch needs a user exception to the saved isolation requirement; do not launch without it. Alternate targeted rendering/frame protocol qualification may continue without relaxing constraints."
+  },
+  "canvas_27_frame_codec_checkpoint": {
+    "at": "2026-12-04T20:30:20.132762+00:00",
+    "state": "Current native IOSurfacePayload value decoder exercised with11cases:4decode/7throw",
+    "evidence": "research/evidence/canvas-frame-codec-2026-12-04",
+    "native_codec_verified": true,
+    "native_cases": 11,
+    "decoded": 4,
+    "threw": 7,
+    "current_fields": 6,
+    "optional_renderPayload_nil_controls": [
+      "missing",
+      "NSNull",
+      "String"
+    ],
+    "first_baseline_failure_retained": true,
+    "binary_plist_wire_parity_verified": false,
+    "live_frame_publication_verified": false,
+    "rendering_input_verified": false,
+    "next": "Qualify nonnil current renderPayload/encoded wire conversion or frame association using owned helpers. Do not repeat basic codec cases unchanged. Normal-domain Xcode launch approval remains pending."
   }
 }

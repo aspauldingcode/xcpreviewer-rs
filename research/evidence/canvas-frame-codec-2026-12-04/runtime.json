@@ -1,0 +1,142 @@
+{
+  "pid": 48104,
+  "returncode": 0,
+  "stderr": "",
+  "owned_child_waited": true,
+  "trace": [
+    {
+      "event": "qualified",
+      "payload_size": 144,
+      "payload_stride": 144,
+      "property_list_size": 8
+    },
+    {
+      "case": "baseline",
+      "event": "decoded",
+      "fields": {
+        "height": 2,
+        "renderPayload": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.optional)"
+        },
+        "scaleFactor": 2,
+        "selectableRegions": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.collection)"
+        },
+        "surfaceID": 0,
+        "width": 3.5
+      }
+    },
+    {
+      "case": "missing-surfaceID",
+      "error": "Property list missing value for required key \u201dsurfaceID\u201d\nProperty list: [\"selectableRegions\": [], \"width\": 3.5, \"height\": 2.0, \"scaleFactor\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-scaleFactor",
+      "error": "Property list missing value for required key \u201dscaleFactor\u201d\nProperty list: [\"selectableRegions\": [], \"width\": 3.5, \"surfaceID\": 0, \"height\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-width",
+      "error": "Property list missing value for required key \u201dwidth\u201d\nProperty list: [\"selectableRegions\": [], \"height\": 2.0, \"surfaceID\": 0, \"scaleFactor\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-height",
+      "error": "Property list missing value for required key \u201dheight\u201d\nProperty list: [\"selectableRegions\": [], \"width\": 3.5, \"surfaceID\": 0, \"scaleFactor\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "missing-selectableRegions",
+      "error": "Property list missing value for required key \u201dselectableRegions\u201d\nProperty list: [\"height\": 2.0, \"width\": 3.5, \"surfaceID\": 0, \"scaleFactor\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "string-surfaceID",
+      "error": "Property list contained invalid value for key \u201dsurfaceID\u201d: value was String, expected UInt32\nProperty list: [\"height\": 2.0, \"selectableRegions\": [], \"width\": 3.5, \"surfaceID\": \"bad\", \"scaleFactor\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "max-surfaceID",
+      "event": "decoded",
+      "fields": {
+        "height": 2,
+        "renderPayload": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.optional)"
+        },
+        "scaleFactor": 2,
+        "selectableRegions": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.collection)"
+        },
+        "surfaceID": 4294967295,
+        "width": 3.5
+      }
+    },
+    {
+      "case": "double-scaleFactor",
+      "error": "Property list contained invalid value for key \u201dscaleFactor\u201d: value was Double, expected CGFloat\nProperty list: [\"height\": 2.0, \"selectableRegions\": [], \"width\": 3.5, \"surfaceID\": 0, \"scaleFactor\": 2.0]",
+      "error_type": "PreviewsFoundationHost.(unknown context at <ASLR>).PropertyListError",
+      "event": "threw"
+    },
+    {
+      "case": "null-renderPayload",
+      "event": "decoded",
+      "fields": {
+        "height": 2,
+        "renderPayload": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.optional)"
+        },
+        "scaleFactor": 2,
+        "selectableRegions": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.collection)"
+        },
+        "surfaceID": 0,
+        "width": 3.5
+      }
+    },
+    {
+      "case": "string-renderPayload",
+      "event": "decoded",
+      "fields": {
+        "height": 2,
+        "renderPayload": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.optional)"
+        },
+        "scaleFactor": 2,
+        "selectableRegions": {
+          "children": 0,
+          "style": "Optional(Swift.Mirror.DisplayStyle.collection)"
+        },
+        "surfaceID": 0,
+        "width": 3.5
+      }
+    },
+    {
+      "cases": 11,
+      "event": "completed"
+    }
+  ],
+  "raw_private_result_sha256": "588f77414aa743fddae8b8578bccf57fa547423303d20d264aa42f80874a0603",
+  "owned_wrapper_waited": true,
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "native_payload_publisher_exercised": false,
+  "native_surface_lookup_exercised": false,
+  "actual_canvas_rendering_input_verified": false,
+  "numeric_retains_or_complete_resource_release_measured": false,
+  "source_sha256": "73d864da56c888a0dfcc1d35faa57102d5cec1665184e5e2aef0145435b55493"
+}

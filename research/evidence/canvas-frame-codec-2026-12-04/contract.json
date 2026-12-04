@@ -1,0 +1,8 @@
+{
+  "target": "Current PreviewsMessagingHost.IOSurfacePayload property-list initializer",
+  "inputs": "Owned scalar/empty-region dictionaries; surfaceID0 is data only, no surface lookup/scene/user process",
+  "expected": "Native decoder returns six-field value including optional renderPayload; required-field/type errors thrown for negative controls",
+  "qualification": "Pinned images, loaded UUIDs, exact symbol offsets; native PropertyList initializer stores dictionary x0 into indirect x8; payload initializer takes borrowed PropertyList pointer x0, indirect result x8 and Swift error register x21",
+  "stop": "5s owned helper deadline or identity/layout/ABI failure. No guessed workspace or private bridge.",
+  "scope": "Actual native transport value codec only; not real Canvas frame publication, IPC, rendering or input"
+}

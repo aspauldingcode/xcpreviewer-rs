@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:18:02.371667+00:00",
+  "updated_at": "2026-12-04T20:30:20.132762+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas: owned SDK27 fixture typechecks, but oracle preference-isolation control failed. Xcode launch withheld pending an exception for normal preferences; targeted frame/transport qualification remains available.",
+  "current_focus": "Actual Xcode Canvas: current native frame-payload value decoder exercised with 11 cases. Current optional renderPayload behavior differs from the older five-field model. Live frame delivery, rendering/input and portable Apple SwiftUI remain unverified.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "title": "Current Apple surface payload decoder exercised",
+      "detail": "Actual current native codec completes 11 typed-value cases: 4 decode/7 throw. Five required-key failures and two type failures verified. Optional renderPayload is nil for missing/null/String controls. First Double baseline failure retained. No Xcode launch, surface lookup, live frame or rendering claim."
+    },
     {
       "date": "2026-12-04",
       "title": "Oracle preference isolation failed; launch withheld",
@@ -1030,5 +1035,25 @@
     "xcode_launched": false,
     "requires_user_exception_for_normal_preference_domain": true,
     "next": "Owned actual Xcode fixture is prepared and typechecks. Normal-domain background Xcode launch needs a user exception to the saved isolation requirement; do not launch without it. Alternate targeted rendering/frame protocol qualification may continue without relaxing constraints."
+  },
+  "canvas_27_frame_codec_checkpoint": {
+    "at": "2026-12-04T20:30:20.132762+00:00",
+    "state": "Current native IOSurfacePayload value decoder exercised with11cases:4decode/7throw",
+    "evidence": "research/evidence/canvas-frame-codec-2026-12-04",
+    "native_codec_verified": true,
+    "native_cases": 11,
+    "decoded": 4,
+    "threw": 7,
+    "current_fields": 6,
+    "optional_renderPayload_nil_controls": [
+      "missing",
+      "NSNull",
+      "String"
+    ],
+    "first_baseline_failure_retained": true,
+    "binary_plist_wire_parity_verified": false,
+    "live_frame_publication_verified": false,
+    "rendering_input_verified": false,
+    "next": "Qualify nonnil current renderPayload/encoded wire conversion or frame association using owned helpers. Do not repeat basic codec cases unchanged. Normal-domain Xcode launch approval remains pending."
   }
 }
