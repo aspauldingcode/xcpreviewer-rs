@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-04T21:12:05.226325+00:00",
+  "development_source_commit": "45dfb090",
+  "master_source_commit": "e7f4ef6d",
+  "pages_run": 47425704369,
+  "pages_conclusion": "success",
+  "public_native_image_call_count_observed": 6,
+  "matching_issues": [
+    "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7424322693",
+    "https://github.com/aspauldingcode/xcpreviewer-rs/issues/22#issuecomment-7424323113"
+  ],
+  "automation_updated": true,
+  "published_and_tested_sources_equal": true,
+  "tested_source_sha256": {
+    "probe.swift": "d3790a2280ff9c21827aef57431d4967fc8b3f091b92f5f873710160b8191312",
+    "bridge.s": "aa73c474b51398ee9ee8088e8058a4b8c6b86c03a0e3bf607c2c3efb102f9b69",
+    "bridge.h": "295389eb26d153c7296b8ef6e1347e4819ab99f0b26671a787bcdc5946b3348c"
+  },
+  "phone_route_exclusion_guards_passed": true,
+  "scope": "Actual current private bitmap image creation plus public CoreGraphics draw. Four positives/two throws,384total provider/draw bytes. No live Canvas scene or SwiftUI rendering/input, frame IPC or full resource-retirement claim."
+}
