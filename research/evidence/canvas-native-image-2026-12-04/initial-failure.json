@@ -1,0 +1,21 @@
+{
+  "pid": 57709,
+  "returncode": -5,
+  "stderr": "probe/probe.swift:48: Fatal error: 'try!' expression unexpectedly raised an error: Property list missing value for required key \u201dsnapshotCornerRadius\u201d\nProperty list: [\"selectableRegions\": <__NSCFArray <address>>(\n\n)\n, \"bitmapDescription\": {\n    bitmapInfo = 8194;\n    bytesPerRow = 16;\n    data = {length = 40, bytes = <address> 01000101 7f1f3f7f a7a7a7a7 ... a7a7a7a7 a7a7a7a7 };\n    height = 2;\n    width = 3;\n}]\n",
+  "owned_child_waited": true,
+  "trace": [
+    {
+      "event": "qualified",
+      "render_size": 104,
+      "surface_size": 144
+    }
+  ],
+  "raw_private_result_sha256": "3e908450e1328fc1f1c9d61c509b7152c5fc9f85794fabb8a20a0ce99c43b752",
+  "source_sha256": "36b36095d6821e1d1928f8aa28f77319ad191b8042dbcaaf18fe4a3d35608c09",
+  "owned_wrapper_waited": true,
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "stage": "Native RenderPayload decoder threw missing required snapshotCornerRadius; helper try! trapped before makeImage invocation",
+  "private_makeImage_invoked": false
+}

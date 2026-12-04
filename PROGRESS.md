@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — actual native bitmap image construction and pixel oracle
+
+The current private BitmapDescription.makeImage method now executes after native payload decoding. Four formats retain all160provider bytes after input scopes end; public equal-size CGContext drawing matches all224frozen expected RGBA/canary bytes. Invalid color space and zero width yield two actual throws with explicit error releases. First older-fixture decode lacked required snapshotCornerRadius and our try! trapped before image creation; failure retained, working owned input supplies explicit current fields. This is actual private bitmap construction plus public drawing, not live Canvas/SwiftUI scene rendering, frame transport, final resources or portable Apple SwiftUI. No Xcode/user project action. [Method, pixels and failure controls](research/evidence/canvas-native-image-2026-12-04/README.md).
+
 ## 2026-12-04 — native bitmap fallback and consuming input lifetime
 
 Corrected an ownership bug in our typed native adapter: the decoder consumes its indirect PropertyList value; a borrowed raw pointer allowed double destruction. Two failing helper acquisitions are retained, with no Apple defect claim. Corrected21native cases (10extended+11basic requalification) and2owned NSData weak-lifetime controls pass. Valid nonnil bitmap payloads preserve all8bytes and scalar fields through generated Foundation bplist inputs; a nonempty region survives. Missing nested data throws directly but becomes nil in the optional outer fallback; malformed required outer scale still throws. No actual drawing, live frame publication, SwiftUI rendering/input or user Xcode operation. [Corrected contract and failures](research/evidence/canvas-render-fallback-2026-12-04/README.md).

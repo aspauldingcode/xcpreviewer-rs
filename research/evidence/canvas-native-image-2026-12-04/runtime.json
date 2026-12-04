@@ -1,0 +1,108 @@
+{
+  "pid": 58125,
+  "returncode": 0,
+  "stderr": "",
+  "owned_child_waited": true,
+  "trace": [
+    {
+      "event": "qualified",
+      "render_size": 104,
+      "surface_size": 144
+    },
+    {
+      "control": "valid",
+      "event": "native-image-call",
+      "fixture": "2002"
+    },
+    {
+      "bitmapInfo": 8194,
+      "bytesPerRow": 16,
+      "case": "2002",
+      "event": "image-and-draw",
+      "height": 2,
+      "input_scopes_ended": true,
+      "provider_hex": "00000000010001017f1f3f7fa7a7a7a70140808021fe07fe630dffffa7a7a7a7a7a7a7a7a7a7a7a7",
+      "rgba_hex": "00000000010001013f1f7f7fcdcdcdcdcdcdcdcd8040018007fe21feff0d63ffcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "width": 3
+    },
+    {
+      "control": "valid",
+      "event": "native-image-call",
+      "fixture": "4002"
+    },
+    {
+      "bitmapInfo": 16386,
+      "bytesPerRow": 16,
+      "case": "4002",
+      "event": "image-and-draw",
+      "height": 2,
+      "input_scopes_ended": true,
+      "provider_hex": "00000000010100017f3f1f7fa7a7a7a780804001fe07fe21ffff0d63a7a7a7a7a7a7a7a7a7a7a7a7",
+      "rgba_hex": "00000000010001013f1f7f7fcdcdcdcdcdcdcdcd8040018007fe21feff0d63ffcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "width": 3
+    },
+    {
+      "control": "valid",
+      "event": "native-image-call",
+      "fixture": "2001"
+    },
+    {
+      "bitmapInfo": 8193,
+      "bytesPerRow": 16,
+      "case": "2001",
+      "event": "image-and-draw",
+      "height": 2,
+      "input_scopes_ended": true,
+      "provider_hex": "00000000010100017f7f1f3fa7a7a7a780014080fe21fe07ff630dffa7a7a7a7a7a7a7a7a7a7a7a7",
+      "rgba_hex": "00000000010001013f1f7f7fcdcdcdcdcdcdcdcd8040018007fe21feff0d63ffcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "width": 3
+    },
+    {
+      "control": "valid",
+      "event": "native-image-call",
+      "fixture": "4001"
+    },
+    {
+      "bitmapInfo": 16385,
+      "bytesPerRow": 16,
+      "case": "4001",
+      "event": "image-and-draw",
+      "height": 2,
+      "input_scopes_ended": true,
+      "provider_hex": "00000000010001013f1f7f7fa7a7a7a78040018007fe21feff0d63ffa7a7a7a7a7a7a7a7a7a7a7a7",
+      "rgba_hex": "00000000010001013f1f7f7fcdcdcdcdcdcdcdcd8040018007fe21feff0d63ffcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "width": 3
+    },
+    {
+      "control": "color",
+      "event": "native-image-call",
+      "fixture": "2002"
+    },
+    {
+      "control": "color",
+      "error_reference_released": true,
+      "event": "native-image-threw"
+    },
+    {
+      "control": "width",
+      "event": "native-image-call",
+      "fixture": "2002"
+    },
+    {
+      "control": "width",
+      "error_reference_released": true,
+      "event": "native-image-threw"
+    },
+    {
+      "cases": 6,
+      "event": "completed",
+      "scope": "Actual private image construction and public drawing only; no Canvas scene or SwiftUI rendering"
+    }
+  ],
+  "raw_private_result_sha256": "3f20b104c80a2b2a1726616844e12593265e77d67ac6552a4f381f2bfde51837",
+  "source_sha256": "d3790a2280ff9c21827aef57431d4967fc8b3f091b92f5f873710160b8191312",
+  "owned_wrapper_waited": true,
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0"
+}

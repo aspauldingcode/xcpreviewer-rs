@@ -1,0 +1,8 @@
+{
+  "target": "Current actual PreviewsMessagingHost.BitmapDescription.makeImage() throws -> CGImage",
+  "inputs": "Four frozen original3x2 bitmap plist fixtures with40source bytes; invalid color space and zero-width controls",
+  "expected": "Actual private constructor creates CGImage with exact decoded metadata/provider bytes; image survives input-native-value scopes; public equal-size draw matches56frozen expected RGBA/canary bytes; invalid color/width throws",
+  "abi": "Borrowed value-method self address x20; CGImage +1 result x0; owned Swift error x21. Input decoder remains consuming PropertyList P.",
+  "bounds": "SDK/deployment27+, exclusive controller, currentimagehash/UUID/symbol guards, compile30s64MiB, owned child5s/group7s+2scleanup",
+  "scope": "Actual private bitmap-to-image construction plus public CoreGraphics draw; not live Canvas/SwiftUI view rendering, GPU/final resource retirement, frame IPC or input"
+}
