@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — oracle preference isolation failed; launch withheld
+
+Native CFFIXED_USER_HOME controls redirect home APIs but fail to isolate the reserved UserDefaults suite, including the prepared-directory and historical daemon-avoid variants. The reserved control key was checked and cleared; no Xcode launched or user project changed. The owned SDK 27 fixture source passes native typecheck, not an app build or Canvas run. The saved isolation condition therefore needs a user exception before a normal-preference-domain background Xcode launch; targeted frame/transport qualification may continue independently. [Controls and cleanup](research/evidence/canvas-oracle-isolation-2026-12-04/README.md).
+
 ## 2026-12-04 — standalone workspace prerequisite failed
 
 Current typed workspace and argument factories were qualified in owned helpers. Real owned path acquisition returned; file-data-type acquisition then aborted (-6) with empty stderr, before any workspace factory/listener invocation. No matching owned crash report found; root cause remains unresolved. The conditional invalid-path control was not run because its positive failed. Switch to a safely owned initialized actual Xcode fixture host; do not repeat the factory unchanged or fake service/workspace state. No user Xcode/project/UI changes occurred. [Failure evidence](research/evidence/canvas-workspace-host-2026-12-04/README.md).
