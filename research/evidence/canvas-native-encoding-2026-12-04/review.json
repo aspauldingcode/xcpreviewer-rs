@@ -1,0 +1,8 @@
+{
+  "reviewer": "Primary self-review only",
+  "correctness": "Three direct native getters return projected dictionaries; three native decode roundtrips preserve complete model snapshots; one missing encoded surfaceID error. Independent plistlib parses complete1347bytes and all original data/geometry fields.",
+  "ownership": "Correct consuming decoder input, borrowed getter self and owned indirect PropertyList result. Typed allocate/move/deallocate avoids duplicate destruction. Getter output used after input/model scopes; complete resource release not measured.",
+  "scope": "Value-encoding boundary plus public Foundation bytes, no actual scene/frame association or private kernel transport. Opaque accessibility data is not parsed/dispatched.",
+  "verification": "Final native child exits0/empty stderr, PID/waits retained, image SHA/UUID/entry guards, SDK/deployment27+, serial exclusive lock and bounded subprocesses.",
+  "remaining": "Captured actual frame/publication/association, private message-envelope encoding, IPC completion, scene/SwiftUI rendering and portable Apple runtime remain open."
+}

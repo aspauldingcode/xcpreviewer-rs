@@ -1,0 +1,8 @@
+{
+  "target": "Current native RenderPayload and IOSurfacePayload propertyListValue getters",
+  "input": "Three fresh owned complete models: render, surface with fallback and region, surface nil fallback. Actual private getters create encoded PropertyList after consuming native decode.",
+  "expected": "Native getter output survives input/model scope exit and preserves data/geometry/region. Foundation binary-plist conversion and actual native decode reproduce values. Corrupt copied encoded required field must throw; no product last-good preservation claim.",
+  "abi": "Getter borrows model self x20, writes owned resilient PropertyList indirectly x8. Value decoder consumes P. No direct-UInt result shim.",
+  "bounds": "SDK27+, current SHA/UUID/entry guard, exclusive lock, compiler30s64MiB; helper5s/group7s+2scleanup",
+  "scope": "Native private encoding and local roundtrip only; no transport send, frame association, live rendering or input"
+}
