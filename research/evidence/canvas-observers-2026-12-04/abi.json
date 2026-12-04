@@ -1,0 +1,19 @@
+{
+  "classification": "Targeted current-image LLVM/loaded-value-witness qualification; static details are not callback observations",
+  "image_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+  "registration_specialization": "0x378f8",
+  "invalidation_specialization": "0x361b8",
+  "generic_token_cancel": "0x4f360",
+  "loaded_token_destroy_witness": "0x4ffb8",
+  "registration_abi": "self handle x20, callback/context x0/x1, indirect optional token x8",
+  "invalidate_abi": "self handle x20, Callsite address x0, scalarized trace storage word x1",
+  "cancel_abi": "token address x20, Callsite address x0, instantiated token metadata x1",
+  "destroy_abi": "token address x0, instantiated token metadata x1",
+  "private_disassembly_sha256": {
+    "add.txt": "ea628e935502e8c7b66b357ed6743e01ff685e7aab2ebbd299d309ab0606fdb9",
+    "invalidate.txt": "7355e0ca0fcefb22eccf23a66cef0f8fe6c59901a793da0472b27bf91d1b7fd2",
+    "cancel.txt": "b6df3c5d8de648fd86db933379004aa3f8b56416cd340d9674b27381a97256bc",
+    "destroy.txt": "243cbfddb42878dd4d32371ffc64645ba64a490fc47e950f6cc3249e6364fa8b"
+  },
+  "raw_apple_code_published": false
+}

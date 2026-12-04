@@ -1,0 +1,11 @@
+{
+  "reviewer": "Primary agent self-review; no independent review claimed",
+  "correctness": "Five actual owned native child controls pass with6callbacks/9Probe descriptors closed. Paired caller-drop live weak/FD observations precede release operations. Cancellation and owner-loss are actual native no-callback controls; token drop preserves a waiting observer. Ordered dispatch and inline late callback verified from real trace rows. Both initial contexts dispose after a/b callbacks and before invalidate returns.",
+  "ownership_limits": "Callback-side strong Probe local lasts only until record returns; no inflight/concurrent cancellation claim. Only owned Probe descriptors and weak handle/context observations measured, not all framework resources or numeric retains.",
+  "architecture": "Uses actual shipped Xcode27.2 code with current argument/closure/result ABI qualified; no JS/DOM app model, native window forwarding or replacement renderer.",
+  "security": "Parent hash, loaded UUID, image path/offset, type size/stride and destroy witness guards. Exclusive controller lock; SDK27.2/macOS27 target. Only owned helpers; no user Xcode process/project/private bridge/Simulator.",
+  "performance": "C10s/Swift30s, inner child6s/outer group8s with existing2s cleanup. DYLD overrides removed for owned subprocesses only.",
+  "acquisition_failures": [],
+  "verification_change": "Strengthened both-context disposal ordering assertions replayed against retained actual traces; no redundant native acquisition.",
+  "next_scope": "Current Canvas preview-update/build-notification producer or rendering/frame transport; reentrant/inflight details unverified and not a reason to repeat completed basic observer tests."
+}
