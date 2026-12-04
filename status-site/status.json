@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T19:14:17.278797+00:00",
+  "updated_at": "2026-12-04T19:44:11.242057+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "The real Xcode27.2 ConcurrentInvalidationHandle allocating constructor and Callsite initializer now run in owned SDK27.2/macOS27 helpers. Ten handles have the expected dynamic class and show weak zeroing after their sole owned reference is dropped. Wrong UUID, unsupported policy template and wrong Callsite-size expectations are rejected by the helper before constructor calls;4native child processes/wrappers are waited. Actual value size/stride is57/64 for Callsite and17/24 for failure mode; a first size=stride assumption failed at the preflight and was corrected. This verifies native construction/weak-owner lifetime only: observer callbacks, invalidation/cancel, inner-state/full Canvas resource release, rendering/input and portable Apple SwiftUI remain open. User Xcode/project and existing previews untouched.",
+  "current_focus": "Current Xcode27.2 shipped observer registration/invalidation/cancellation now passes5owned SDK27.2/macOS27 native controls: a/b ordered dispatch plus inline late callback/no live token; cancellation suppressing dispatch and releasing context; token destruction preserving a waiting observer; handle-owner loss releasing context without callback; middle cancellation preserving a/c order. Six actual native callbacks and9owned Probe descriptor closures are asserted, with paired live weak/FD controls and waited children/wrappers. The current concrete ABI was qualified rather than calling generic exports with old arguments. This is the owned framework handle contract, not an actual Canvas UI instance, full framework resource reclamation, rendering/input, concurrency/reentry or portable Apple SwiftUI. User Xcode/project/previews untouched.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-04",
+      "title": "Real current-Xcode observers, cancellation and context lifetime",
+      "detail": "Current Xcode27.2 shipped observer registration/invalidation/cancellation now passes5owned SDK27.2/macOS27 native controls: a/b ordered dispatch plus inline late callback/no live token; cancellation suppressing dispatch and releasing context; token destruction preserving a waiting observer; handle-owner loss releasing context without callback; middle cancellation preserving a/c order. Six actual native callbacks and9owned Probe descriptor closures are asserted, with paired live weak/FD controls and waited children/wrappers. The current concrete ABI was qualified rather than calling generic exports with old arguments. This is the owned framework handle contract, not an actual Canvas UI instance, full framework resource reclamation, rendering/input, concurrency/reentry or portable Apple SwiftUI. User Xcode/project/previews untouched."
+    },
     {
       "date": "2026-12-04",
       "title": "Actual Xcode27.2 handle construction and weak-owner lifetime",
@@ -955,5 +960,28 @@
     "observer_callbacks_exercised": false,
     "full_canvas_cleanup_verified": false,
     "next": "Requalify current observer registration and invalidation/cancel entry ABI using this constructor route, then run callback ordering/retention controls. Do not repeat the completed metadata/constructor-only controls unchanged."
+  },
+  "canvas_27_observer_checkpoint": {
+    "at": "2026-12-04T19:44:11.242057+00:00",
+    "state": "Current native observer registration/invalidation/cancel/context-lifetime controls passed",
+    "evidence": "research/evidence/canvas-observers-2026-12-04",
+    "runner": "tools/re/native-canvas-observers/run.py",
+    "image_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+    "sdk_version": "27.2",
+    "deployment_target": "arm64-apple-macos27.0",
+    "native_children": 5,
+    "native_callbacks": 6,
+    "owned_probe_descriptors_closed": 9,
+    "modes": [
+      "invalidate",
+      "cancel",
+      "drop-token",
+      "owner-loss",
+      "ordering"
+    ],
+    "actual_canvas_ui_instance_tested": false,
+    "full_canvas_resource_release_verified": false,
+    "rendering_input_verified": false,
+    "next": "Select recovered actual Canvas preview-update/build/file producer or rendering transport path, qualify current target/ABI and exercise a real behavior. Do not expand substitute renderer or repeat completed basic observer controls."
   }
 }

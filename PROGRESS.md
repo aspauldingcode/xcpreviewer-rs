@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — current native Canvas observer and context lifetime
+
+Current Xcode 27.2 shipped observer registration/invalidation/cancellation now passes five owned SDK27.2/macOS27 native controls: a/b ordered dispatch plus inline late callback/no live token; cancellation suppressing dispatch and releasing context; token destruction preserving a waiting observer; handle-owner loss releasing context without callback; middle cancellation preserving a/c order. Six actual native callbacks and nine owned Probe descriptor closures are asserted, with paired live weak/FD controls and waited children/wrappers. The current concrete ABI was qualified rather than calling generic exports with old arguments. This is the owned framework handle contract, not an actual Canvas UI instance, full framework resource reclamation, rendering/input, concurrency/reentry or portable Apple SwiftUI. User Xcode/project/previews untouched. [Contract](tools/re/native-canvas-observers/README.md).
+
 ## 2026-12-04 — current native Canvas handle construction and owner lifetime
 
 The real Xcode27.2 ConcurrentInvalidationHandle allocating constructor and Callsite initializer now run in owned SDK27.2/macOS27 helpers. Ten handles have the expected dynamic class and show weak zeroing after their sole owned reference is dropped. Wrong UUID, unsupported policy template and wrong Callsite-size expectations are rejected by the helper before constructor calls;4native child processes/wrappers are waited. Actual value size/stride is57/64 for Callsite and17/24 for failure mode; a first size=stride assumption failed at the preflight and was corrected. This verifies native construction/weak-owner lifetime only: observer callbacks, invalidation/cancel, inner-state/full Canvas resource release, rendering/input and portable Apple SwiftUI remain open. User Xcode/project and existing previews untouched. [Contract](tools/re/native-canvas-constructor/README.md).
