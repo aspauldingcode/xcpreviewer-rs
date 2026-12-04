@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T18:41:43.256718+00:00",
+  "updated_at": "2026-12-04T18:51:26.152513+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge.",
+  "current_focus": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge. Current-version native qualification now passes with SDK27.2/macOS27 deployment: an owned helper verifies loaded UUID and2symbol path/offset bindings, then resolves3type metadata records. A wrong-UUID control exits65 before type queries. Both owned roots/wrappers are waited under the exclusive controller lock. The handle value-witness size8 is a reference size, not a verified40byte instance field layout; trace/token values measure8/24bytes. This is actual native loading/type metadata, not constructor, observer callback, rendering or input verification. [Reproducible runner](tools/re/native-canvas-qualification/README.md).",
   "milestones": [
     {
       "number": 1,
@@ -124,7 +124,7 @@
     {
       "date": "2026-12-04",
       "title": "Refocused on actual Xcode Canvas and real SwiftUI",
-      "detail": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge."
+      "detail": "User priority restored: reverse-engineer the actual Xcode Canvas and enable real Apple SwiftUI. The bounded LibreUI renderer is supporting infrastructure, not the main deliverable; independent renderer/demo expansion stops as a workstream. Under the exclusive controller lock, current macOS27.2.1/Xcode27.2(27B52) and PreviewsFoundationHost identity were measured. Its hash/UUID differ from the historical native tests; the old harness actually rejects before native execution. Two known constructor/metadata anchors were rebound with existing LLVM tools, including a static40-byte allocation request; current ABI/runtime behavior is not verified. REA is connected but its configured Ghidra path is stale;3existing installations were found, no replacement installed. Next work follows actual Canvas lifecycle/preview updates and rendering/input transport, preserving WASM independence, user projects, prior previews and the ban on Xcode MCP/private bridge. Current-version native qualification now passes with SDK27.2/macOS27 deployment: an owned helper verifies loaded UUID and2symbol path/offset bindings, then resolves3type metadata records. A wrong-UUID control exits65 before type queries. Both owned roots/wrappers are waited under the exclusive controller lock. The handle value-witness size8 is a reference size, not a verified40byte instance field layout; trace/token values measure8/24bytes. This is actual native loading/type metadata, not constructor, observer callback, rendering or input verification. [Reproducible runner](tools/re/native-canvas-qualification/README.md)."
     },
     {
       "date": "2026-12-04",
@@ -917,9 +917,9 @@
     "owned_test_tab_controller_closed": true
   },
   "actual_canvas_priority_checkpoint": {
-    "at": "2026-12-04T18:41:43.256718+00:00",
+    "at": "2026-12-04T18:51:26.152513+00:00",
     "user_priority": "Reverse-engineer actual Xcode Canvas and enable real Apple SwiftUI; LibreUI/WASM subset is supporting test infrastructure only",
-    "state": "Current Xcode27.2 target qualified; historical native harness safely rejected; current runtime behavior unverified",
+    "state": "Current Xcode27.2 native image/symbol/type metadata qualified with failure control; Canvas callback behavior unverified",
     "evidence": "research/evidence/actual-canvas-refocus-2026-12-04",
     "xcode_version": "27.2",
     "xcode_build": "27B52",
@@ -929,6 +929,10 @@
     "runtime_verified": false,
     "next": "Requalify current-version native ABI for recovered lifecycle/preview-update contracts, then investigate actual Canvas rendering and input transport. Repair stale REA Ghidra path or use bounded existing native tools; no broad function inventory growth.",
     "independent_renderer_expansion": "Stop as a main workstream; use only for recovered-contract comparisons/regressions",
-    "wasm_independence_requirement_preserved": true
+    "wasm_independence_requirement_preserved": true,
+    "native_metadata_qualification_passed": true,
+    "native_metadata_controls": 2,
+    "callback_behavior_verified": false,
+    "qualification_runner": "tools/re/native-canvas-qualification/run.py"
   }
 }

@@ -1,0 +1,56 @@
+{
+  "state": "passed",
+  "framework_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+  "callback_behavior_verified": false,
+  "scope": "Owned native loaded-image, symbol and type-metadata qualification only",
+  "controls": [
+    {
+      "mode": "normal",
+      "result": {
+        "callback_methods_invoked": false,
+        "loaded_uuid": "a0faa72b8a0938d5a63e574727e3a4fd",
+        "scope": "Owned native framework loading/type metadata only; no Canvas callback behavior",
+        "selected_symbols_resolved": 2,
+        "state": "passed",
+        "types": [
+          {
+            "size": 8,
+            "stride": 8,
+            "type": "22PreviewsFoundationHost28ConcurrentInvalidationHandleC"
+          },
+          {
+            "size": 8,
+            "stride": 8,
+            "type": "22PreviewsFoundationHost17InvalidationTraceV"
+          },
+          {
+            "size": 24,
+            "stride": 24,
+            "type": "22PreviewsFoundationHost16CancelationTokenVyAA23ConcurrentTokenCallbackVG"
+          }
+        ]
+      },
+      "owned_root_waited": true,
+      "elapsed_ms": 22
+    },
+    {
+      "mode": "wrong-uuid",
+      "result": {
+        "loaded_uuid": "a0faa72b8a0938d5a63e574727e3a4fd",
+        "reason": "loaded-image-uuid",
+        "state": "rejected",
+        "type_metadata_queried": false
+      },
+      "returncode": 65,
+      "owned_child_and_wrapper_waited": true,
+      "elapsed_ms": 78
+    }
+  ],
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "source_sha256": "04f269ebf53389b0bc46cf207949f65158ca716be20ab667bdf3a6c61e1c12cb",
+  "class_reference_size_is_not_heap_layout": true,
+  "user_xcode_process_accessed": false,
+  "private_bridge_used": false
+}
