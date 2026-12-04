@@ -4,5 +4,6 @@
   "expected": "Native decoder returns six-field value including optional renderPayload; required-field/type errors thrown for negative controls",
   "qualification": "Pinned images, loaded UUIDs, exact symbol offsets; native PropertyList initializer stores dictionary x0 into indirect x8; payload initializer takes borrowed PropertyList pointer x0, indirect result x8 and Swift error register x21",
   "stop": "5s owned helper deadline or identity/layout/ABI failure. No guessed workspace or private bridge.",
-  "scope": "Actual native transport value codec only; not real Canvas frame publication, IPC, rendering or input"
+  "scope": "Actual native transport value codec only; not real Canvas frame publication, IPC, rendering or input",
+  "ownership_correction": "Earlier borrowed-pointer adapter did not honor consuming input ownership. Do not replay its old source. All eleven data cases were rerun with consuming P in canvas-render-fallback-2026-12-04, with new input lifetime controls."
 }

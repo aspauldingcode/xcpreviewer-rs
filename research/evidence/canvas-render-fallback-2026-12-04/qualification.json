@@ -1,0 +1,27 @@
+{
+  "images": {
+    "PreviewsFoundationHost": {
+      "sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+      "uuid": "a0faa72b8a0938d5a63e574727e3a4fd"
+    },
+    "PreviewsMessagingHost": {
+      "sha256": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+      "uuid": "9bfdeacec3883b08ab57650ea386b508"
+    }
+  },
+  "bindings": {
+    "native_PropertyList_init": "0x640c8",
+    "IOSurfacePayload_init": "0x6f220",
+    "RenderPayload_init": "0x68514"
+  },
+  "abi_correction": "Native payload initializers CONSUME their indirect PropertyList argument. Original UnsafeRawPointer/withUnsafePointer adapter borrowed caller storage and later destroyed it again. Correct adapter uses generic thin (consuming P) throws -> T; Swift passes an owned indirect value. Native outputs remain indirect and errors use Swift x21.",
+  "static_corroboration": "Selected current IOSurfacePayload tail calls PropertyList VWT destroy on input x20 on success/error branches (including0x6f490 and0x6f4cc). Current RenderPayload prologue binds input x0/output x8/error x21. No nearest-symbol or old-offset attribution.",
+  "private_render_prologue_sha256": "2662c77a8edc44c31ca60862eaab63d78c5716caf33a48760ec835d4eb76db58",
+  "owned_crash_report_found": false,
+  "diagnosis_limit": "Ownership mismatch is established by source/ABI; correcting it removes the observed cleanup failures and passes weak lifetime controls. Faulting native instruction was not captured, so do not claim an Apple framework defect.",
+  "direct_before_control": "One isolated typed RenderPayload call passed with the old adapter; it did not validate ownership. Its final cases=8 field was the planned profile count, not executed count. Final helper uses an executed-case counter.",
+  "drawing_or_surface_lookup": false,
+  "live_transport_or_frame_association": false,
+  "private_native_encoder_invoked": false,
+  "scope": "Owned public Foundation binary-plist conversion feeding actual private native decoders, including valid nonnil optional RenderPayload and one decoded region. Not actual captured IPC or universal wire parity."
+}

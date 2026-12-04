@@ -1,0 +1,7 @@
+{
+  "target": "Current IOSurfacePayload optional RenderPayload path and direct RenderPayload decoder",
+  "inputs": "Owned2x1 BGRA Data and geometry; typed dictionaries plus public Foundation binary-plist roundtrip; one region; missing nested data and malformed outer scale controls",
+  "expected": "Valid nested bitmap survives in optional renderPayload; malformed direct RenderPayload throws while optional nested path may nil; required outer failure still throws",
+  "scope": "Native value codecs and owned binary-plist conversion only; no CGImage/IOSurface lookup, IPC, live frame or SwiftUI rendering",
+  "bounds": "SDK27+, exclusive controller, pinned current images/entries, compiler30s/64MiB, helper5s inside7s group budget with2s cleanup"
+}

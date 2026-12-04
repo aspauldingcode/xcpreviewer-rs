@@ -1,3 +1,5 @@
+> **Ownership correction:** Do not replay this historical probe. Its raw-pointer adapter borrowed an argument the native initializer consumes. The corrected consuming-value adapter reruns all eleven cases successfully, with new lifetime controls: [corrected evidence](../canvas-render-fallback-2026-12-04/README.md). Original traces/source remain retained; they did not qualify ownership.
+
 # Current actual Canvas surface payload codec
 
 The owned native helper executes Xcode 27.2's **actual** PreviewsMessagingHost.IOSurfacePayload property-list initializer through a current-image-qualified Swift value adapter. No Xcode process, private bridge, scene, surface lookup or user project is involved. Surface IDs 0/UInt32.max are only decoder inputs, not resource lookups.
