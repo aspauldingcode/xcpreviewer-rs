@@ -1,0 +1,12 @@
+{
+  "reviewer": "Primary agent self-review; no independent review claimed",
+  "correctness": "Metadata-only flags and UUID rejection match retained native traces. No receiver storage or receive invocation.",
+  "readability": "Separate guarded helper and bounded serial runner.",
+  "architecture": "RE oracle only; no product/platform dependency added.",
+  "security": "Pinned images, exclusive lock, owned process-group deadline, no endpoint/UI/user project actions.",
+  "performance": "Two bounded helper acquisitions; no app polling.",
+  "source_sha256": {
+    "metadata.swift": "216dbff27aa108ae0252942b3a3dbb9224734254855d017b511651ec9437779f",
+    "run.py": "90ca37661d4f8e84e18cde540e56de0b72efa37b78b600a74fc66288ca6c44b2"
+  }
+}

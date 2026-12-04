@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-04 — current actual message receiver prerequisite
+
+Current native DaemonConnection<DaemonClientRole>.Receiver metadata/conformance qualifies under SDK27.2/macOS27 with loaded-image guards. Size/stride16/16, alignment8 and relay offset0 pass; receive witness entries moved to0xd780/0xd790. Positive and wrong-UUID owned children are waited, empty stderr. No receive method/callback/XPC endpoint or live Canvas was exercised; ownership/ABI and delivery controls remain next. Actual Canvas RE remains primary; no user Xcode/project change. [Qualification and limits](research/evidence/canvas-receiver-qualification-2026-12-04/README.md).
+
 ## 2026-12-04 — actual native payload value encoding and local roundtrip
 
 Current private RenderPayload/IOSurfacePayload getters execute for3owned models after input/model scopes end. Their complete1347bplist bytes (public Foundation serialization) are retained and independently parsed; actual native decoder roundtrips preserve all model fields. Nil fallback omits its key; region data encodes as serializedAccessibilityElement; bitmap output includes legacy byteOrder alongside bitmapInfo. Removing required ID from encoded copy yields the native key error. This is native value encoding, not private envelope/IPC, actual frame association, live scene/SwiftUI rendering or portable Apple runtime. No Xcode/user project action. [Getters, complete fixtures and assertions](research/evidence/canvas-native-encoding-2026-12-04/README.md).
