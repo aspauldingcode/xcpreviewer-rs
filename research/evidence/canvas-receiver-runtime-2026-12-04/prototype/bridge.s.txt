@@ -1,0 +1,40 @@
+.text
+.p2align 2
+.globl _owned_receiver_relay
+_owned_receiver_relay:
+ mov x2,x20
+ b _owned_receiver_record
+
+.p2align 2
+.globl _owned_receiver_oneway
+_owned_receiver_oneway:
+ stp x29,x30,[sp,#-32]!
+ mov x29,sp
+ stp x20,x21,[sp,#16]
+ mov x16,x0
+ mov x0,x1
+ mov x1,x2
+ mov x20,x3
+ mov x21,xzr
+ blr x16
+ ldp x20,x21,[sp,#16]
+ ldp x29,x30,[sp],#32
+ ret
+
+.p2align 2
+.globl _owned_receiver_value_call
+_owned_receiver_value_call:
+ stp x29,x30,[sp,#-32]!
+ mov x29,sp
+ stp x20,x21,[sp,#16]
+ mov x16,x0
+ mov x0,x1
+ mov x1,x2
+ mov x20,x3
+ mov x8,x4
+ mov x21,xzr
+ blr x16
+ mov x0,x21
+ ldp x20,x21,[sp,#16]
+ ldp x29,x30,[sp],#32
+ ret

@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-05 — owned receiver adapter failed; unsafe route stopped
+
+Two owned current native receiver experiments reach our callback stack, then fail during generic reflection/copy (SIGBUS/SIGSEGV); no complete delivery, lazy parse, cleanup or lifetime control passes. Explicit VWT copy did not fix the failure. A changed metadata-only control rules against different LazyPropertyList lookup metadata; field SPI helper fails compilation without native execution. Prototypes are frozen as non-executable evidence, with matching-PID sanitized stacks and waited children. No user Xcode/project action or Apple defect claim. Next qualifies the exact callback argument representation before another receive attempt. [Failures and limits](research/evidence/canvas-receiver-runtime-2026-12-04/README.md).
+
 ## 2026-12-04 — current actual message receiver prerequisite
 
 Current native DaemonConnection<DaemonClientRole>.Receiver metadata/conformance qualifies under SDK27.2/macOS27 with loaded-image guards. Size/stride16/16, alignment8 and relay offset0 pass; receive witness entries moved to0xd780/0xd790. Positive and wrong-UUID owned children are waited, empty stderr. No receive method/callback/XPC endpoint or live Canvas was exercised; ownership/ABI and delivery controls remain next. Actual Canvas RE remains primary; no user Xcode/project change. [Qualification and limits](research/evidence/canvas-receiver-qualification-2026-12-04/README.md).

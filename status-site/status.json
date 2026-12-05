@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T21:46:24.494411+00:00",
+  "updated_at": "2026-12-05T01:00:44.583292+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas: current message receiver metadata and callback entries qualified; native receive delivery/ownership is next. Existing native payload/image tests remain scoped oracles, not portable Apple SwiftUI.",
+  "current_focus": "Actual Xcode Canvas: current receiver callback adapter failed in two owned helpers. Receive delivery/ownership remains unresolved; unsafe prototypes frozen and route changed to exact callback argument qualification.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Owned receiver adapter failures retained; route stopped",
+      "detail": "Two owned native helpers fail inside callback reflection/copy. Matching-PID stacks retained; no successful message/lifetime/parse control claimed. Metadata-only type-origin control passes; SPI field helper does not compile. No user Xcode action."
+    },
     {
       "date": "2026-12-04",
       "title": "Current native message receiver qualified",
@@ -1126,5 +1131,20 @@
     "positive_controls": 1,
     "helper_uuid_rejection_controls": 1,
     "next": "Qualify selected current receive ABI/ownership before owned relay callback tests. Actual Xcode launch exception remains pending."
+  },
+  "canvas_27_receiver_runtime_checkpoint": {
+    "at": "2026-12-05T01:00:44.583292+00:00",
+    "state": "stopped-after-owned-adapter-failures",
+    "evidence": "research/evidence/canvas-receiver-runtime-2026-12-04",
+    "owned_failure_signals": [
+      "SIGBUS",
+      "SIGSEGV"
+    ],
+    "successful_delivery_cases": 0,
+    "native_receiver_stack_observed": true,
+    "receiver_behavior_verified": false,
+    "user_xcode_crash": false,
+    "unsafe_runner_installed": false,
+    "next": "Qualify exact relay argument type/representation before further receive execution. Xcode launch exception remains pending."
   }
 }
