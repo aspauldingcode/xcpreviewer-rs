@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:56:47.466756+00:00",
+  "updated_at": "2026-12-05T03:20:23.994036+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: current native viewable factory controls pass. Original async adapter now passes image/nil/error and lifetime prerequisites; actual private snapshot execution, surface binding, live SwiftUI and Apple SwiftUI/WASM remain unverified.",
+  "current_focus": "Actual Xcode Canvas first: current private async snapshot now consumes an owned IOSurface, returns exact pixels, observes changed source in a second snapshot and preserves the first copy. ID0 nil and model/public-owner cleanup controls pass. Live SwiftUI/frame publication/input and Apple SwiftUI/WASM remain unverified.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Actual private Canvas async snapshot consumes owned pixels",
+      "detail": "Three native calls:128 original provider bytes,128 changed-source bytes with first snapshot unchanged, and ID0 nil. Public drawing matches56 frozen bytes; typed model scope/public owner-release controls pass. One pinned Mac profile; no live SwiftUI, full resource retirement or portable Apple runtime claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Native surface-viewable factory value mapping passes",
@@ -1227,5 +1232,22 @@
     "native_2x_pixels_verified": false,
     "live_canvas_verified": false,
     "next": "Qualify actual current private async snapshot ABI/resource consumer using owned surfaces; do not repeat value factory/codec gates. Xcode launch exception pending."
+  },
+  "canvas_27_native_snapshot_checkpoint": {
+    "at": "2026-12-05T03:20:23.994036+00:00",
+    "evidence": "research/evidence/canvas-native-snapshot-2026-12-05",
+    "classification": "Actual current private async snapshot resource consumer; public fixture/drawing separate",
+    "native_snapshot_calls": 3,
+    "provider_bytes_original": 128,
+    "provider_bytes_changed": 128,
+    "public_drawing_bytes": 56,
+    "zero_id_nil": true,
+    "source_copy_independence": true,
+    "typed_model_scopes_ended": 2,
+    "public_surface_owner_release_calls": 1,
+    "live_canvas_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Qualify valid current preview-update/frame publication and consumer handoff; normal-preferences Xcode launch exception remains pending."
   }
 }

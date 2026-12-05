@@ -1,0 +1,88 @@
+{
+  "state": "passed",
+  "image_sha256": {
+    "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+    "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "snapshot_invoked": true,
+  "resource_binding_verified": true,
+  "source_sha256": {
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-snapshot/probe.swift": "1fd1859419cdee459b93c2d96a77167e0fa7252f9f61f2c051245d48cd988553",
+    "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+    "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e",
+    "tools/re/native-canvas-snapshot/run.py": "6d59e45926c0524751dfc5354989ca405586ce67337ead62c4ab9dcd1b669802",
+    "tools/re/native-canvas-snapshot/README.md": "51b7cbd92fe699df282cfe0c0fc9805fb1b68f76f4d0f0abad6c8bc1b0914397",
+    "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+    "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+    "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+    "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "fixture_sha256": {
+    "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+    "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+  },
+  "acquisition": {
+    "pid": 62132,
+    "returncode": 0,
+    "stdout": "{\"async_context_size\":48,\"event\":\"qualified\",\"initializer_image\":\"\\/System\\/Library\\/Frameworks\\/IOSurface.framework\\/Versions\\/A\\/IOSurface\",\"initializer_offset\":14804,\"initializer_uuid\":\"63aecd4ffcfb360c8b4535f0f12e3ba9\",\"native_snapshot_calls\":0,\"snapshot_descriptor_offset\":736056,\"snapshot_entry_offset\":543724}\n{\"complete_fixture_equal\":true,\"event\":\"snapshot\",\"height\":2,\"native_snapshot_calls\":1,\"provider_bytes\":128,\"width\":3}\n{\"complete_changed_bytes_equal\":128,\"event\":\"source-change\",\"first_snapshot_unchanged\":true,\"native_snapshot_calls\":2}\n{\"event\":\"completed\",\"live_canvas_verified\":false,\"model_scopes_ended\":2,\"native_snapshot_calls\":3,\"portable_apple_swiftui_verified\":false,\"provider_bytes_equal\":128,\"public_drawing_bytes_equal\":56,\"public_surface_owner_release_calls\":1,\"source_mutation_isolated\":true,\"swiftui_rendering_verified\":false,\"zero_id_nil\":true}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "events": [
+    {
+      "async_context_size": 48,
+      "event": "qualified",
+      "initializer_image": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+      "initializer_offset": 14804,
+      "initializer_uuid": "63aecd4ffcfb360c8b4535f0f12e3ba9",
+      "native_snapshot_calls": 0,
+      "snapshot_descriptor_offset": 736056,
+      "snapshot_entry_offset": 543724
+    },
+    {
+      "complete_fixture_equal": true,
+      "event": "snapshot",
+      "height": 2,
+      "native_snapshot_calls": 1,
+      "provider_bytes": 128,
+      "width": 3
+    },
+    {
+      "complete_changed_bytes_equal": 128,
+      "event": "source-change",
+      "first_snapshot_unchanged": true,
+      "native_snapshot_calls": 2
+    },
+    {
+      "event": "completed",
+      "live_canvas_verified": false,
+      "model_scopes_ended": 2,
+      "native_snapshot_calls": 3,
+      "portable_apple_swiftui_verified": false,
+      "provider_bytes_equal": 128,
+      "public_drawing_bytes_equal": 56,
+      "public_surface_owner_release_calls": 1,
+      "source_mutation_isolated": true,
+      "swiftui_rendering_verified": false,
+      "zero_id_nil": true
+    }
+  ],
+  "wrong_uuid_control": {
+    "pid": 62136,
+    "returncode": 65,
+    "stdout": "{\"event\":\"rejected\",\"native_snapshot_calls\":0,\"reason\":\"loaded-image-uuid\",\"type_metadata_queried\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "private_snapshot_resource_consumer_verified": true,
+  "live_canvas_verified": false,
+  "swiftui_rendering_verified": false,
+  "portable_apple_swiftui_verified": false
+}
