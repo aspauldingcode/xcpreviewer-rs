@@ -1,0 +1,117 @@
+{
+  "state": "passed",
+  "image_sha256": {
+    "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+    "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "snapshot_invoked": false,
+  "resource_binding_verified": false,
+  "source_sha256": {
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-viewable-factory/probe.swift": "014f7e3d1e40eba554f6039c5d7c74771f042d9301930a2f82dd8b22e26db46a",
+    "tools/re/native-canvas-viewable-factory/surface.m": "110913b6fa42eee418e8339e1cd2ec24b33cd12d6a0660655f86bc31cecad38c",
+    "tools/re/native-canvas-viewable-factory/bridge.s": "96cc5c3d4c0aec0cc8354186b4c01c0f701e1b546288d9f3cd635d5843dd6ef2",
+    "tools/re/native-canvas-viewable-factory/bridge.h": "532db9c117ff578e1423edc7b97d2acb1c5e0d676f77e94e8643fc8ea35f8ba7",
+    "tools/re/native-canvas-viewable-factory/run.py": "e56267e80b6c0b1d368054812700c6d31be6d3725f8298ab2922e09ed8c871a5",
+    "tools/re/native-canvas-viewable-factory/README.md": "78d807d19bb1a0b4d2cb9a7035b143850820cd0356c6315849be932432317fa3"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "acquisition": {
+    "pid": 50825,
+    "returncode": 0,
+    "stdout": "{\"event\":\"qualified\",\"factory_input\":\"borrowed PropertyList; factory copies before consuming decoder\",\"geometry_layout\":{\"size\":40,\"stride\":40},\"snapshot_invoked\":false,\"viewable_layout\":{\"size\":48,\"stride\":48}}\n{\"case\":\"scale2\",\"corner_radius\":0,\"event\":\"viewable-created\",\"input_weak_zero\":true,\"public_surface_owner_release_calls\":1,\"scale_factor\":2,\"size_in_pixels\":[6,4],\"snapshot_invoked\":false,\"supplied_id_preserved\":true,\"zero_id\":false}\n{\"case\":\"scale1\",\"corner_radius\":0,\"event\":\"viewable-created\",\"input_weak_zero\":true,\"public_surface_owner_release_calls\":1,\"scale_factor\":1,\"size_in_pixels\":[6,4],\"snapshot_invoked\":false,\"supplied_id_preserved\":true,\"zero_id\":false}\n{\"case\":\"zero-id\",\"corner_radius\":0,\"event\":\"viewable-created\",\"input_weak_zero\":true,\"public_surface_owner_release_calls\":1,\"scale_factor\":2,\"size_in_pixels\":[6,4],\"snapshot_invoked\":false,\"supplied_id_preserved\":true,\"zero_id\":true}\n{\"case\":\"missing-id\",\"event\":\"viewable-threw\",\"input_weak_zero\":true}\n{\"event\":\"completed\",\"live_canvas_verified\":false,\"native_factory_calls\":4,\"native_throws\":1,\"public_surface_owner_release_calls\":1,\"resource_binding_verified\":false,\"snapshot_invoked\":false,\"successes\":3,\"weak_after_borrowed_call\":4,\"weak_before\":4,\"weak_scope_ended\":4}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "events": [
+    {
+      "event": "qualified",
+      "factory_input": "borrowed PropertyList; factory copies before consuming decoder",
+      "geometry_layout": {
+        "size": 40,
+        "stride": 40
+      },
+      "snapshot_invoked": false,
+      "viewable_layout": {
+        "size": 48,
+        "stride": 48
+      }
+    },
+    {
+      "case": "scale2",
+      "corner_radius": 0,
+      "event": "viewable-created",
+      "input_weak_zero": true,
+      "public_surface_owner_release_calls": 1,
+      "scale_factor": 2,
+      "size_in_pixels": [
+        6,
+        4
+      ],
+      "snapshot_invoked": false,
+      "supplied_id_preserved": true,
+      "zero_id": false
+    },
+    {
+      "case": "scale1",
+      "corner_radius": 0,
+      "event": "viewable-created",
+      "input_weak_zero": true,
+      "public_surface_owner_release_calls": 1,
+      "scale_factor": 1,
+      "size_in_pixels": [
+        6,
+        4
+      ],
+      "snapshot_invoked": false,
+      "supplied_id_preserved": true,
+      "zero_id": false
+    },
+    {
+      "case": "zero-id",
+      "corner_radius": 0,
+      "event": "viewable-created",
+      "input_weak_zero": true,
+      "public_surface_owner_release_calls": 1,
+      "scale_factor": 2,
+      "size_in_pixels": [
+        6,
+        4
+      ],
+      "snapshot_invoked": false,
+      "supplied_id_preserved": true,
+      "zero_id": true
+    },
+    {
+      "case": "missing-id",
+      "event": "viewable-threw",
+      "input_weak_zero": true
+    },
+    {
+      "event": "completed",
+      "live_canvas_verified": false,
+      "native_factory_calls": 4,
+      "native_throws": 1,
+      "public_surface_owner_release_calls": 1,
+      "resource_binding_verified": false,
+      "snapshot_invoked": false,
+      "successes": 3,
+      "weak_after_borrowed_call": 4,
+      "weak_before": 4,
+      "weak_scope_ended": 4
+    }
+  ],
+  "wrong_uuid_control": {
+    "pid": 50827,
+    "returncode": 65,
+    "stdout": "{\"event\":\"rejected\",\"reason\":\"loaded-image-uuid\",\"type_metadata_queried\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "native_factory_value_contract_verified": true
+}

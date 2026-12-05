@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-05 — actual native surface-viewable factory value mapping
+
+Current IOSurfacePreviewViewable.create(from:) now runs:3successful ID/geometry values and1native missing-ID throw. Native1x/2x point-to-pixel mapping yields6x4; supplied originating ID preserved, ID0 accepted only as a value. Factory borrows PropertyList (copies before consuming decoder);4weak input scope controls pass. Public owned surface reference released once while model remains usable, without resource lookup. Snapshot/pixels, resource binding, native2x rendering, frame publication/live SwiftUI and portable Apple runtime remain unverified. [Exact factory contract and trace](research/evidence/canvas-viewable-factory-2026-12-05/README.md).
+
 ## 2026-12-05 — actual native two-way reply and context lifetime
 
 Two current native receiver/reply controls pass: Unit produces one synchronous encoded callback with real UV empty dictionary/nil error/matching original context; drop produces none during bounded execution. Copied replies retain handler contexts beyond caller scopes; native destruction/autorelease drain yields2weak-zero/deinit and2owned FD close/EBADF controls. Incoming UV weak live/zero also observed. Helper wrong type rejects before setup. No native connection construction, live IPC/frame association, SwiftUI scene, portable Apple runtime or eventual-quiescence claim. [Predeclared contract and exact traces](research/evidence/canvas-reply-runtime-2026-12-05/README.md).
