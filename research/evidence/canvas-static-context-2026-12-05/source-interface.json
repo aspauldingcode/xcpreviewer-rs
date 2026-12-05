@@ -1,0 +1,15 @@
+{
+  "classification": "Selected current static interface qualification; witness NOT invoked",
+  "image_sha256": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+  "current_witness_entry": "0x266d8",
+  "current_witness_resume": "0x266f4",
+  "current_async_descriptor": "0xafbf0",
+  "current_archiver_metadata_accessor": "0x29308",
+  "current_support_metadata_accessor": "0x8c770",
+  "selected_resume_complete_bytes": 244,
+  "selected_resume_end": "0x267e8",
+  "source_control_flow": "Loads native support staticRenderingMethod via metadata field-offset slot0x24, chooses IOSurface create0x8422c for nonzero or layer-host create0x1c658 for zero, constructs protocol existential, cleans up failed output allocation and returns through async continuation. This was NOT dynamically invoked.",
+  "qualifying_constraint": "Need genuine initialized DefaultMacOSPreviewArchiver, PropertyList, PreviewArchiverParameters and StreamFactory before a typed witness call. Original async snapshot adapter only qualifies its own signature, not this existential-result/multi-argument witness.",
+  "search_scope": "Exactly three known recovered type names. Extern-only query empty; matching local symbols found. No complete symbol inventory retained/published. No qualified context constructor acquired.",
+  "raw_selected_code_location": "Private local cache only; no REA Evidence IDs claimed."
+}
