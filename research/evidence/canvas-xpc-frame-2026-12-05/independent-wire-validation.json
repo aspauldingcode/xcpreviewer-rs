@@ -1,0 +1,39 @@
+{
+  "classification": "Independent Python reader of actual native wire outputs; not another native run",
+  "profiles": [
+    {
+      "profile": "valid",
+      "bytes": 213,
+      "sha256": "1be42964d50ffe492b411a0b1bd59e9fad5213d5a7fe4b3b8916a1acd4a2ddd3",
+      "complete_semantic_tree_equal": true,
+      "keys": [
+        "height",
+        "ownedData",
+        "ownedFrameMarker",
+        "scaleFactor",
+        "selectableRegions",
+        "surfaceID",
+        "width"
+      ],
+      "surfaceID_present": true,
+      "opaque_data_hex": "410042ff"
+    },
+    {
+      "profile": "missing-id",
+      "bytes": 197,
+      "sha256": "5bdd506caad93c67855abe2d15eddf14451ee8c81d86ae9a20a708136d0c6561",
+      "complete_semantic_tree_equal": true,
+      "keys": [
+        "height",
+        "ownedData",
+        "ownedFrameMarker",
+        "scaleFactor",
+        "selectableRegions",
+        "width"
+      ],
+      "surfaceID_present": false,
+      "opaque_data_hex": "410042ff"
+    }
+  ],
+  "all_snapshot_provider_bytes_equal": 128
+}

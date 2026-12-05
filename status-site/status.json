@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:31:49.262507+00:00",
+  "updated_at": "2026-12-05T06:26:37.210528+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: private async snapshot consumer controls pass. Current static handoff context metadata is qualified; a genuine initialized341-byte archiver and its typed witness inputs are still required. No static handoff/frame publication or live SwiftUI call has been verified; Apple SwiftUI/WASM remains open.",
+  "current_focus": "Actual Xcode Canvas first: current private one-way XPC transport delivers owned frame bodies to a public SDK peer; the received valid body reaches the private snapshot with all128 provider bytes matching. Missing-ID body reaches the factory and throws; native object weak cleanup passes. Native receiver/production frame envelope, live SwiftUI and Apple SwiftUI/WASM remain unverified.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native XPC body reaches private snapshot consumer",
+      "detail": "Two owned native constructor/activate/send/invalidate profiles: full213/197-byte data fields preserve complete semantic trees. Valid received body yields128 exact provider bytes; missing-ID received body throws before snapshot. Two native weak-zero controls and six public SDK cancellation calls pass. Same-process SDK receiver only; no production envelope, native inbound receiver or SwiftUI render claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Static handoff context qualified; invocation remains open",
@@ -1272,5 +1277,29 @@
     "handoff_invoked": false,
     "frame_publication_verified": false,
     "next": "Acquire genuine initialized archiver and other witness inputs through a qualified native factory/owned host, or qualify a valid owned transport endpoint; never substitute the first support field for the archiver. Xcode launch exception remains pending."
+  },
+  "canvas_27_xpc_frame_checkpoint": {
+    "at": "2026-12-05T06:26:37.210528+00:00",
+    "evidence": "research/evidence/canvas-xpc-frame-2026-12-05",
+    "classification": "Actual private one-way XPC API delivery to owned public SDK peer and received-body private snapshot consumer",
+    "native_transport_profiles": 2,
+    "wire_data_field_bytes": [
+      213,
+      197
+    ],
+    "native_constructor_activate_send_invalidate_profiles": 2,
+    "native_object_weak_zero_controls": 2,
+    "public_sdk_cancel_calls": 6,
+    "received_body_private_snapshot_calls": 1,
+    "snapshot_provider_bytes_equal": 128,
+    "received_missing_id_factory_throws": 1,
+    "uuid_guard_before_metadata_calls": true,
+    "native_receiver_verified": false,
+    "production_frame_envelope_verified": false,
+    "cross_process_rights_or_final_resource_retirement_verified": false,
+    "live_canvas_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Qualify actual native inbound receiver registration/dispatch on genuine owned transport; no manual receiver fields or fake outer service context. Xcode launch exception remains pending."
   }
 }
