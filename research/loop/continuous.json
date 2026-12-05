@@ -21203,5 +21203,29 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine service/receiver construction remains unresolved; no unchanged overlap/reentry/nil-receiver reruns."
+  },
+  "canvas_27_observer_batch_cancel_checkpoint": {
+    "at": "2026-12-05T15:18:22.884748+00:00",
+    "evidence": "research/evidence/canvas-observer-batch-cancel-2026-12-05",
+    "classification": "Actual private native observer cancellation before versus after dispatch-batch starts",
+    "new_native_profiles": 2,
+    "new_native_callbacks": 3,
+    "new_original_probe_fd_closes": 4,
+    "regression_native_profiles": 2,
+    "wrong_uuid_control": true,
+    "pending_cancel_after_a_enters_order": [
+      "a",
+      "b"
+    ],
+    "pending_cancel_before_invalidation_order": [
+      "a"
+    ],
+    "pending_b_context_live_before_b_enters": true,
+    "contexts_release_after_b_before_outer_return": true,
+    "all_interleavings_verified": false,
+    "registered_xpc_receiver_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine native service/receiver/producer context still unresolved; this boundary does not solve registration. Do not repeat these native profiles unchanged."
   }
 }

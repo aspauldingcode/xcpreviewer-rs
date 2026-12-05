@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:47:15.188428+00:00",
+  "updated_at": "2026-12-05T15:18:22.884748+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: native cancellation returns while an entered observer callback is held, then callback/cleanup completes under explicit synchronization. Genuine XPC receiver construction, file/build notifications, live SwiftUI and Apple SwiftUI/WASM remain unresolved.",
+  "current_focus": "Actual Xcode Canvas first: matched native tests distinguish cancellation before invalidation from cancellation after a callback batch begins. Genuine XPC receiver and frame-producer context, live SwiftUI and Apple SwiftUI/WASM remain unresolved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native observer batch cancellation boundary measured",
+      "detail": "With a held after batch start, cancel(b) returns but unentered b stays live and later runs: a/b. Cancel(b) before invalidation releases it and yields only a. Two new native profiles/three callbacks/four original FD closes; regression and identity guards pass. Not general race, receiver or rendering parity."
+    },
     {
       "date": "2026-12-05",
       "title": "Native cancellation during active callback exercised",
@@ -1403,5 +1408,29 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine service/receiver construction remains unresolved; no unchanged overlap/reentry/nil-receiver reruns."
+  },
+  "canvas_27_observer_batch_cancel_checkpoint": {
+    "at": "2026-12-05T15:18:22.884748+00:00",
+    "evidence": "research/evidence/canvas-observer-batch-cancel-2026-12-05",
+    "classification": "Actual private native observer cancellation before versus after dispatch-batch starts",
+    "new_native_profiles": 2,
+    "new_native_callbacks": 3,
+    "new_original_probe_fd_closes": 4,
+    "regression_native_profiles": 2,
+    "wrong_uuid_control": true,
+    "pending_cancel_after_a_enters_order": [
+      "a",
+      "b"
+    ],
+    "pending_cancel_before_invalidation_order": [
+      "a"
+    ],
+    "pending_b_context_live_before_b_enters": true,
+    "contexts_release_after_b_before_outer_return": true,
+    "all_interleavings_verified": false,
+    "registered_xpc_receiver_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine native service/receiver/producer context still unresolved; this boundary does not solve registration. Do not repeat these native profiles unchanged."
   }
 }
