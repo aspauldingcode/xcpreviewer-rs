@@ -14299,7 +14299,7 @@
     "retained_failure": "Expected over-limit rejections retained; all-FF text expansion contradicts universal raw-byte inference. No unexpected acquisition failure.",
     "verified_at": "2026-10-12T11:17:25.246192+00:00"
   },
-  "updated_at": "2026-12-03T02:39:37.003286+00:00",
+  "updated_at": "2026-12-05T17:07:25.020797+00:00",
   "user_opened_xcode_checkpoint": {
     "checked_at": "2026-10-19T21:16:12.989622+00:00",
     "commit": "2605d8d2cd605a6b3c20fddc400a9d1f5fe6aad8",
@@ -21226,5 +21226,46 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine native service/receiver/producer context still unresolved; this boundary does not solve registration. Do not repeat these native profiles unchanged."
+  },
+  "canvas_owned_client_cleanup_checkpoint": {
+    "at": "2026-12-05T17:07:25.020797+00:00",
+    "classification": "User-authorized original RE client cleanup; not a native Canvas conformance test",
+    "servers_closed": 9,
+    "native_hosts_absent": 7,
+    "remaining_servers": [],
+    "remaining_hosts": [],
+    "verified_owned_processes_absent": true,
+    "separate_portable_processes_preserved": 9,
+    "archive_files": 26,
+    "archive_bytes": 44712469,
+    "ownership_guards": [
+      "Explicit known Libre Canvas cache work directories and server commands",
+      "Live native executable mappings confirmed with lsof",
+      "Server identity rechecked before SIGINT",
+      "Exclusive nonblocking controller lock"
+    ],
+    "cleanup": "Nine exact servers received SIGINT; their existing shutdown paths removed all seven native hosts. No residual-host signals from the controller were necessary. Parent process absence checked within12s. Existing server cleanup can escalate its own helpers; this is not proof every client exited gracefully.",
+    "failure_preserved": "First attempt stopped before signals because an executable no longer existed on disk; changed lsof mapped-executable qualification passed.",
+    "limits": [
+      "No Xcode Canvas runtime behavior retested",
+      "No Apple SwiftUI/WASM progress claimed",
+      "No kernel/GPU/provider retirement or shutdown quiescence proof",
+      "Browser tabs were not closed or reloaded; native demo URLs are now intentionally offline",
+      "No SystemSettings2 change; user corrected that mention to Libre Canvas"
+    ],
+    "evidence": "research/evidence/canvas-owned-client-cleanup-2026-12-05",
+    "private_receipt": "/Users/8amps/.cache/libre-canvas/cleanup-owned-native-20261205/receipt.json"
+  },
+  "canvas_27_services_typed_import": {
+    "at": "2026-12-05T17:07:25.020797+00:00",
+    "classification": "Compiler interface qualification only",
+    "sdk": "27.2",
+    "target": "arm64-apple-macos27.0",
+    "result": "no such module PreviewsServices",
+    "exit": 1,
+    "native_calls": 0,
+    "private_contract": "/Users/8amps/.cache/libre-canvas/canvas-services-typed-interface-20261205/contract.json",
+    "private_result": "/Users/8amps/.cache/libre-canvas/canvas-services-typed-interface-20261205/result.json",
+    "retry_requires": "A changed genuine interface/construction route; no generated module or guessed ABI."
   }
 }
