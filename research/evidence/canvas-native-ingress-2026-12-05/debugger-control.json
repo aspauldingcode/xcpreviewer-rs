@@ -1,0 +1,17 @@
+{
+  "debugger-control.json": {
+    "state": "failed",
+    "native_callback_invoked": false,
+    "error": "Tool failed: sh: line 1: 31331 Filesize limit exceeded: 25   /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -find lldb 2> /dev/null\nxcrun: error: sh -c '/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -find lldb 2> /dev/null' failed with exit code 39168: (null) (errno=No such file or directory)\nxcrun: error: unable to find utility \"lldb\", not a developer tool or in PATH\n",
+    "cleanup": {
+      "root_reaped": true,
+      "returncode": 72
+    }
+  },
+  "located-debugger-control.json": {
+    "state": "passed",
+    "native_callback_invoked": false,
+    "tool": "/Applications/Xcode.app/Contents/Developer/usr/bin/lldb",
+    "stdout": "(lldb) target create \"/Users/8amps/.cache/libre-canvas/canvas-ingress-lldb-20261205/control\"\nCurrent executable set to '/Users/8amps/.cache/libre-canvas/canvas-ingress-lldb-20261205/control' (arm64).\n(lldb) run\nProcess 32202 launched: '/Users/8amps/.cache/libre-canvas/canvas-ingress-lldb-20261205/control' (arm64)\nProcess 32202 exited with status = 0 (0x00000000)\n(lldb) process status\nProcess 32202 exited with status = 0 (0x00000000) \n"
+  }
+}

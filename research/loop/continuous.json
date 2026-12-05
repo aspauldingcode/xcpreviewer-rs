@@ -21121,5 +21121,28 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Qualify actual native inbound receiver registration/dispatch on genuine owned transport; no manual receiver fields or fake outer service context. Xcode launch exception remains pending."
+  },
+  "canvas_27_native_ingress_checkpoint": {
+    "at": "2026-12-05T07:47:25.885221+00:00",
+    "evidence": "research/evidence/canvas-native-ingress-2026-12-05",
+    "classification": "Actual private callback entries under owned debugger, nil receiver; public type classification/queue boundaries separate",
+    "native_block_entries": 3,
+    "native_swift_entries": 3,
+    "observed_event_types": [
+      "dictionary",
+      "error",
+      "error"
+    ],
+    "synchronous_callback_queue_boundaries": 2,
+    "native_object_weak_zero": true,
+    "public_sdk_cancel_calls": 3,
+    "wrong_uuid_private_breakpoint_hits": 0,
+    "registered_native_receiver_verified": false,
+    "late_after_owner_loss_verified": false,
+    "observer_fd_capture_release_verified": false,
+    "frame_publication_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Acquire real typed native receiver setter or genuine outer context; no receiver field patch/fake service. Nil-receiver ingress gate is complete; do not repeat failed interposition or these callbacks unchanged. Xcode launch exception pending."
   }
 }
