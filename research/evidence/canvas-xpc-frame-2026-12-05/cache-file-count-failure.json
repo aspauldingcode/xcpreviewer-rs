@@ -1,0 +1,11 @@
+{
+  "classification": "Read-only source qualification refusal; no native calls",
+  "generic_reader": "tools/re/reloop/cachebind.py Cache.__init__",
+  "reader_sha256": "4658d2684d9537e3fdd515e72fd39cfa8a3f978f3710e7aa47287f4652b3425a",
+  "observed_file_count": 84,
+  "existing_bound": 64,
+  "error": "ValueError: Cache file count limit",
+  "native_transport_invoked": false,
+  "failure_pid_not_retained": true,
+  "changed_route": "Separate scoped CurrentCache reader bounded128 files/64 mappings per file/4MiB per read. Generic reader guard unchanged."
+}
