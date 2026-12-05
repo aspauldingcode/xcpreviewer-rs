@@ -21161,5 +21161,30 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine typed native receiver construction/registration remains unresolved; no fake contexts or unchanged callback reruns."
+  },
+  "canvas_27_observer_reentry_checkpoint": {
+    "at": "2026-12-05T08:46:48.917605+00:00",
+    "evidence": "research/evidence/canvas-observer-reentry-2026-12-05",
+    "classification": "Actual private native invalidation observer synchronous reentry",
+    "native_positive_profiles": 2,
+    "wrong_uuid_before_constructor": true,
+    "actual_callbacks": 5,
+    "original_probe_fd_closes": 5,
+    "reentrant_add_order": [
+      "a",
+      "late",
+      "b"
+    ],
+    "reentrant_invalidate_order": [
+      "a",
+      "b"
+    ],
+    "inline_late_empty_token": true,
+    "recursive_invalidation_returns_without_extra_callback": true,
+    "registered_xpc_receiver_verified": false,
+    "file_or_build_notification_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine native XPC receiver construction/registration remains unresolved; no unchanged observer reentry reruns."
   }
 }

@@ -1,0 +1,364 @@
+{
+  "state": "passed",
+  "source_sha256": {
+    "probe.swift": "809e4bdefb083ce564b4054f023a53cce4ae773963b5e35ff8addc4247c0e3c8",
+    "bridge.s": "5beb94ac7e2bfadafe389f40f78da7323f548d52e32fdb41fed745196182ae25",
+    "bridge.h": "034f9f3be4985b3e074cb3acb2b3f1a65a8d239bd3760d73ba5db9464c5696cd",
+    "verify.py": "3af64ea33c99c89a4ae0d3f5d659895f2bd4bc7a0dacdfc99a6de44a28c13992"
+  },
+  "image_sha256": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c",
+  "controls": [
+    {
+      "mode": "reentrant-add",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "elapsed_ms": 90,
+      "owned_child_and_wrapper_waited": true,
+      "trace": [
+        {
+          "event": "argument-type",
+          "size": 8,
+          "stride": 8,
+          "type": "22PreviewsFoundationHost28ConcurrentInvalidationHandleC"
+        },
+        {
+          "event": "argument-type",
+          "size": 57,
+          "stride": 64,
+          "type": "22PreviewsFoundationHost8CallsiteV"
+        },
+        {
+          "event": "argument-type",
+          "size": 17,
+          "stride": 24,
+          "type": "22PreviewsFoundationHost22FulfillmentFailureModeO"
+        },
+        {
+          "callsite_stride": 64,
+          "event": "argument-qualification",
+          "failure_case": "softAssertDebugOnly",
+          "failure_mode_stride": 24,
+          "failure_tag": 2,
+          "uuid": "a0faa72b8a0938d5a63e574727e3a4fd"
+        },
+        {
+          "event": "argument-type",
+          "size": 24,
+          "stride": 24,
+          "type": "22PreviewsFoundationHost16CancelationTokenVyAA23ConcurrentTokenCallbackVG"
+        },
+        {
+          "destroy_offset": 327608,
+          "event": "binding"
+        },
+        {
+          "event": "probe-created",
+          "fd": 3,
+          "name": "a"
+        },
+        {
+          "event": "probe-created",
+          "fd": 4,
+          "name": "b"
+        },
+        {
+          "event": "registered",
+          "has_token": true,
+          "name": "a"
+        },
+        {
+          "event": "registered",
+          "has_token": true,
+          "name": "b"
+        },
+        {
+          "event": "caller-dropped",
+          "native_contexts_live": true
+        },
+        {
+          "event": "invalidate-begin"
+        },
+        {
+          "event": "callback",
+          "name": "a",
+          "trace_argument_nonnull": true
+        },
+        {
+          "event": "reentry-begin"
+        },
+        {
+          "event": "probe-created",
+          "fd": 5,
+          "name": "late"
+        },
+        {
+          "event": "callback",
+          "name": "late",
+          "trace_argument_nonnull": true
+        },
+        {
+          "event": "registered",
+          "has_token": false,
+          "name": "late"
+        },
+        {
+          "close_result": 0,
+          "event": "probe-deinit",
+          "fd": 5,
+          "name": "late"
+        },
+        {
+          "event": "token-drop-begin"
+        },
+        {
+          "event": "token-drop-end"
+        },
+        {
+          "event": "inline-late-cleaned",
+          "fd_closed": true
+        },
+        {
+          "event": "reentry-end"
+        },
+        {
+          "event": "callback",
+          "name": "b",
+          "trace_argument_nonnull": true
+        },
+        {
+          "close_result": 0,
+          "event": "probe-deinit",
+          "fd": 3,
+          "name": "a"
+        },
+        {
+          "close_result": 0,
+          "event": "probe-deinit",
+          "fd": 4,
+          "name": "b"
+        },
+        {
+          "event": "invalidate-end"
+        },
+        {
+          "event": "contexts-cleaned",
+          "fds_closed": true
+        },
+        {
+          "event": "invalidate-begin"
+        },
+        {
+          "event": "invalidate-end"
+        },
+        {
+          "event": "token-drop-begin"
+        },
+        {
+          "event": "token-drop-end"
+        },
+        {
+          "event": "token-drop-begin"
+        },
+        {
+          "event": "token-drop-end"
+        },
+        {
+          "event": "handle-release-begin"
+        },
+        {
+          "event": "handle-release-end",
+          "weak_zero": true
+        },
+        {
+          "callbacks": [
+            "a",
+            "late",
+            "b"
+          ],
+          "event": "pass",
+          "mode": "reentrant-add"
+        }
+      ],
+      "assertions": {
+        "callbacks": 3,
+        "probe_fds_closed": 3
+      }
+    },
+    {
+      "mode": "reentrant-invalidate",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "elapsed_ms": 50,
+      "owned_child_and_wrapper_waited": true,
+      "trace": [
+        {
+          "event": "argument-type",
+          "size": 8,
+          "stride": 8,
+          "type": "22PreviewsFoundationHost28ConcurrentInvalidationHandleC"
+        },
+        {
+          "event": "argument-type",
+          "size": 57,
+          "stride": 64,
+          "type": "22PreviewsFoundationHost8CallsiteV"
+        },
+        {
+          "event": "argument-type",
+          "size": 17,
+          "stride": 24,
+          "type": "22PreviewsFoundationHost22FulfillmentFailureModeO"
+        },
+        {
+          "callsite_stride": 64,
+          "event": "argument-qualification",
+          "failure_case": "softAssertDebugOnly",
+          "failure_mode_stride": 24,
+          "failure_tag": 2,
+          "uuid": "a0faa72b8a0938d5a63e574727e3a4fd"
+        },
+        {
+          "event": "argument-type",
+          "size": 24,
+          "stride": 24,
+          "type": "22PreviewsFoundationHost16CancelationTokenVyAA23ConcurrentTokenCallbackVG"
+        },
+        {
+          "destroy_offset": 327608,
+          "event": "binding"
+        },
+        {
+          "event": "probe-created",
+          "fd": 3,
+          "name": "a"
+        },
+        {
+          "event": "probe-created",
+          "fd": 4,
+          "name": "b"
+        },
+        {
+          "event": "registered",
+          "has_token": true,
+          "name": "a"
+        },
+        {
+          "event": "registered",
+          "has_token": true,
+          "name": "b"
+        },
+        {
+          "event": "caller-dropped",
+          "native_contexts_live": true
+        },
+        {
+          "event": "invalidate-begin"
+        },
+        {
+          "event": "callback",
+          "name": "a",
+          "trace_argument_nonnull": true
+        },
+        {
+          "event": "reentry-begin"
+        },
+        {
+          "event": "invalidate-begin"
+        },
+        {
+          "event": "invalidate-end"
+        },
+        {
+          "event": "nested-invalidation-returned"
+        },
+        {
+          "event": "reentry-end"
+        },
+        {
+          "event": "callback",
+          "name": "b",
+          "trace_argument_nonnull": true
+        },
+        {
+          "close_result": 0,
+          "event": "probe-deinit",
+          "fd": 3,
+          "name": "a"
+        },
+        {
+          "close_result": 0,
+          "event": "probe-deinit",
+          "fd": 4,
+          "name": "b"
+        },
+        {
+          "event": "invalidate-end"
+        },
+        {
+          "event": "contexts-cleaned",
+          "fds_closed": true
+        },
+        {
+          "event": "invalidate-begin"
+        },
+        {
+          "event": "invalidate-end"
+        },
+        {
+          "event": "token-drop-begin"
+        },
+        {
+          "event": "token-drop-end"
+        },
+        {
+          "event": "token-drop-begin"
+        },
+        {
+          "event": "token-drop-end"
+        },
+        {
+          "event": "handle-release-begin"
+        },
+        {
+          "event": "handle-release-end",
+          "weak_zero": true
+        },
+        {
+          "callbacks": [
+            "a",
+            "b"
+          ],
+          "event": "pass",
+          "mode": "reentrant-invalidate"
+        }
+      ],
+      "assertions": {
+        "callbacks": 2,
+        "probe_fds_closed": 2
+      }
+    },
+    {
+      "mode": "wrong-uuid",
+      "returncode": 65,
+      "stderr_bytes": 0,
+      "elapsed_ms": 49,
+      "owned_child_and_wrapper_waited": true,
+      "trace": [
+        {
+          "event": "guard-rejected",
+          "handle_constructor_calls": 0,
+          "loaded_uuid": "a0faa72b8a0938d5a63e574727e3a4fd",
+          "reason": "uuid"
+        }
+      ],
+      "assertions": {
+        "callbacks": 0,
+        "probe_fds_closed": 0
+      }
+    }
+  ],
+  "scope": "Actual native observer/cancel/invalidation/owned-context FD controls; not full Canvas rendering/input or resource reclamation",
+  "controller_lock_acquired": true,
+  "sdk_version": "27.2",
+  "deployment_target": "arm64-apple-macos27.0"
+}

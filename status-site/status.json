@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:36:55.490015+00:00",
+  "updated_at": "2026-12-05T08:46:48.917605+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: retained native callback directly exercised after measured owner release; live and nil native weak-load results observed. Genuine receiver registration/frame publication and Apple SwiftUI/WASM remain unresolved.",
+  "current_focus": "Actual Xcode Canvas first: native observer callbacks now exercise registration and invalidation reentry with measured ordering, closure lifetimes and FD cleanup. Genuine XPC receiver registration, file/build notifications, live SwiftUI and Apple SwiftUI/WASM remain unresolved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native observer reentry ordering verified",
+      "detail": "During native observer a, registering late calls it inline and returns empty token, then b. Recursive invalidation returns without extra callbacks. Two profiles/five callbacks/five original FD closes; wrongUUID rejects before constructor. Synchronous invalidation handle only; no file/build/XPC receiver or SwiftUI claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Native callback weak-owner suppression exercised",
@@ -1351,5 +1356,30 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine typed native receiver construction/registration remains unresolved; no fake contexts or unchanged callback reruns."
+  },
+  "canvas_27_observer_reentry_checkpoint": {
+    "at": "2026-12-05T08:46:48.917605+00:00",
+    "evidence": "research/evidence/canvas-observer-reentry-2026-12-05",
+    "classification": "Actual private native invalidation observer synchronous reentry",
+    "native_positive_profiles": 2,
+    "wrong_uuid_before_constructor": true,
+    "actual_callbacks": 5,
+    "original_probe_fd_closes": 5,
+    "reentrant_add_order": [
+      "a",
+      "late",
+      "b"
+    ],
+    "reentrant_invalidate_order": [
+      "a",
+      "b"
+    ],
+    "inline_late_empty_token": true,
+    "recursive_invalidation_returns_without_extra_callback": true,
+    "registered_xpc_receiver_verified": false,
+    "file_or_build_notification_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine native XPC receiver construction/registration remains unresolved; no unchanged observer reentry reruns."
   }
 }
