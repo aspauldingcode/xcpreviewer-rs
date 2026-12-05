@@ -1,0 +1,36 @@
+{
+  "state": "failed",
+  "image_sha256": {
+    "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+    "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "snapshot_invoked": false,
+  "resource_binding_verified": false,
+  "source_sha256": {
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-snapshot/probe.swift": "799baca3e8829cd852374268fd2e354e7038fb7f4a7fb742849b3f6637479470",
+    "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+    "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e",
+    "tools/re/native-canvas-snapshot/run.py": "e2e7a5376d7e47f686ffb044f94e1ddb019458da34d76deee996926478694dcd",
+    "tools/re/native-canvas-snapshot/README.md": "d02c5a2fdcc2c08cdc8be171097ecbde9fb15688769c7f189679c2d99dd58665",
+    "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+    "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+    "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+    "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "fixture_sha256": {
+    "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+    "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+  },
+  "error": "Tool failed: ta' was obsoleted in Swift 3\n184 |    underlying data is too large to fit in memory). */\n185 | \n186 | CG_EXTERN CFDataRef __nullable CGDataProviderCopyData(\n    |                                `- note: 'CGDataProviderCopyData' was obsoleted in Swift 3\n187 |     CGDataProviderRef cg_nullable provider)\n188 |     API_AVAILABLE(macos(10.3), ios(2.0));\n\n/Users/8amps/xcpreviewer-rs/tools/re/native-canvas-snapshot/probe.swift:105:18: warning: weak variable 'weakModel' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]\n103 |         require(sid != 0, \"fresh owned surface ID\")\n104 |         var model: ModelStorage? = try makeModel(bindings, sid)\n105 |         weak var weakModel = model\n    |                  `- warning: weak variable 'weakModel' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]\n106 |         var image: CGImage? = try await invokeOwnedAsyncSnapshot(bindings.descriptor, model!.pointer)\n107 |         require(model != nil && weakModel != nil, \"stable model live after await\")\n\n/Users/8amps/xcpreviewer-rs/tools/re/native-canvas-snapshot/probe.swift:127:18: warning: weak variable 'weakMissing' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]\n125 |         image = nil\n126 |         var missing: ModelStorage? = try makeModel(bindings, 0)\n127 |         weak var weakMissing = missing\n    |                  `- warning: weak variable 'weakMissing' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]\n128 |         let absent = try await invokeOwnedAsyncSnapshot(bindings.descriptor, missing!.pointer)\n129 |         require(absent == nil && weakMissing != nil, \"zero ID nil result with stable model\")\n\n[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>\n[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>\n",
+  "cleanup": {
+    "root_reaped": true,
+    "returncode": 1
+  }
+}
