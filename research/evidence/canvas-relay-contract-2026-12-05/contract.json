@@ -1,0 +1,23 @@
+{
+  "target": "Pinned Xcode27.2 MessagingHost Receiver<DaemonClientRole>, owned SDK27.2/macOS27 helper",
+  "inputs": [
+    "original dictionary bplist",
+    "two malformed bytes",
+    "original array-root bplist"
+  ],
+  "expectation": "Exact current relay field type qualified before calls; each owned one-way receive synchronously calls the no-copy C observer once; observe tag byte16 and native case discriminator, then end owned carrier scope.",
+  "failure_control": "Unsupported expected relay type must reject in helper before receiver storage/UV setup/receive; not Apple invalid-message rejection.",
+  "lifetime_control": "Weak carrier must be live inside owned scope and zero after autorelease pool; does not establish all XPC/CF resources.",
+  "bounds": "Serial exclusive controller lock; image hash/UUID/offset guards; build30s/64MiB, native process-group8s deadline plus bounded runner cleanup.",
+  "not_exercised": [
+    "payload copy or byte equality",
+    "native lazy parsing",
+    "optional reply content",
+    "two-way replies",
+    "retained relay context lifetime",
+    "native DaemonConnection construction",
+    "endpoint/XPC transport",
+    "live Canvas/SwiftUI scene",
+    "portable Apple runtime"
+  ]
+}
