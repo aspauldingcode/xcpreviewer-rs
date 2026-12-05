@@ -1,0 +1,55 @@
+{
+  "pid": 24706,
+  "signal": "SIGBUS",
+  "exception_type": "EXC_BAD_ACCESS",
+  "fault_subtype": "alignment access; report also suggests possible pointer authentication failure",
+  "frames": [
+    {
+      "symbol": "bool swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)",
+      "image_offset": 465532,
+      "image": "libswiftCore.dylib"
+    },
+    {
+      "symbol": "swift_dynamicCast",
+      "image_offset": 31876,
+      "image": "libswiftCore.dylib"
+    },
+    {
+      "symbol": "Mirror.init(reflecting:)",
+      "image_offset": 123244,
+      "image": "libswiftCore.dylib"
+    },
+    {
+      "symbol": "recordReceiver(_:_:_:)",
+      "image_offset": 40640,
+      "image": "receiver"
+    },
+    {
+      "symbol": "owned_receiver_record",
+      "image_offset": 39304,
+      "image": "receiver"
+    },
+    {
+      "symbol": "DaemonConnection.Receiver.receive(message:)",
+      "image_offset": 54188,
+      "image": "PreviewsMessagingHost"
+    },
+    {
+      "symbol": "owned_receiver_oneway",
+      "image_offset": 52984,
+      "image": "receiver"
+    },
+    {
+      "symbol": "closure #2 in closure #29 in ",
+      "image_offset": 36252,
+      "image": "receiver"
+    },
+    {
+      "symbol": "closure #29 in ",
+      "image_offset": 32204,
+      "image": "receiver"
+    }
+  ],
+  "source_sha256": "922de95bb667c52111f001d407dca55ec84b1ef4ba701e9b4883057d217fcd91",
+  "interpretation": "Owned adapter failed during reflection inside actual native receiver callback. Cause not yet established; not a user Xcode crash or Apple defect claim."
+}

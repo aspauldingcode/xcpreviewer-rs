@@ -1,0 +1,47 @@
+{
+  "pid": 25234,
+  "signal": "SIGSEGV",
+  "frames": [
+    {
+      "symbol": "swift_retain",
+      "image": "libswiftCore.dylib",
+      "image_offset": 29816
+    },
+    {
+      "symbol": "<deduplicated_symbol>",
+      "image": "PreviewsFoundationHost",
+      "image_offset": 333876
+    },
+    {
+      "symbol": "copy #1 <A>(_:) in recordReceiver(_:_:_:)",
+      "image": "receiver",
+      "image_offset": 42924
+    },
+    {
+      "symbol": "recordReceiver(_:_:_:)",
+      "image": "receiver",
+      "image_offset": 40896
+    },
+    {
+      "symbol": "owned_receiver_record",
+      "image": "receiver",
+      "image_offset": 39588
+    },
+    {
+      "symbol": "DaemonConnection.Receiver.receive(message:)",
+      "image": "PreviewsMessagingHost",
+      "image_offset": 54188
+    },
+    {
+      "symbol": "owned_receiver_oneway",
+      "image": "receiver",
+      "image_offset": 53552
+    },
+    {
+      "symbol": "closure #2 in closure #29 in ",
+      "image": "receiver",
+      "image_offset": 36400
+    }
+  ],
+  "interpretation": "Explicit VWT initializeWithCopy still fails inside callback. Ownership-only hypothesis not confirmed. Stop callback decoding; qualify exact metadata identity and callback argument shape before another receive attempt."
+}

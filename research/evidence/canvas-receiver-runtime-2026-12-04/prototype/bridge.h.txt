@@ -1,0 +1,7 @@
+#include "../native-canvas-qualification/identity.h"
+const char *owned_uv_initializer_encoding(void);
+const void *owned_uv_initializer(void);
+void *owned_uv_from_data(const void *bytes, unsigned long count);
+void owned_receiver_relay(void);
+void owned_receiver_oneway(void *function, const void *uv, const void *metadata, const void *receiver);
+void *owned_receiver_value_call(void *function, const void *arg0, const void *arg1, const void *self, void *result);
