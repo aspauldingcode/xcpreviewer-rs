@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-05 — actual native two-way reply and context lifetime
+
+Two current native receiver/reply controls pass: Unit produces one synchronous encoded callback with real UV empty dictionary/nil error/matching original context; drop produces none during bounded execution. Copied replies retain handler contexts beyond caller scopes; native destruction/autorelease drain yields2weak-zero/deinit and2owned FD close/EBADF controls. Incoming UV weak live/zero also observed. Helper wrong type rejects before setup. No native connection construction, live IPC/frame association, SwiftUI scene, portable Apple runtime or eventual-quiescence claim. [Predeclared contract and exact traces](research/evidence/canvas-reply-runtime-2026-12-05/README.md).
+
 ## 2026-12-05 — native-owned relay buffer and lazy parser boundary
 
 Changed C adapter captures three actual native callback values via explicit initializeWithCopy; after receive/creator/carrier scopes end, current native lazy getter returns the complete original dictionary or throws for malformed/array input. All4nested data bytes and full semantic tree match;3carrier weak-scope controls,3native copy destructions/owned allocation releases,2explicit error releases and a helper type-guard negative pass. Prior Swift generic callback crashes remain unresolved/frozen. No live IPC, frame association, SwiftUI render/input or portable Apple runtime claim. [Normative native trace and predeclared contract](research/evidence/canvas-relay-buffer-2026-12-05/README.md).

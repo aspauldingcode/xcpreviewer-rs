@@ -1,0 +1,181 @@
+{
+  "state": "passed",
+  "image_sha256": {
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsPlatforms": "13eb432339ee98ee90fd3bf0d98c340cd4e369f2cdf3953ac93bd974f2c1f077",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "profiles": [
+    {
+      "mode": "unit",
+      "acquisition": {
+        "pid": 43384,
+        "returncode": 0,
+        "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"descriptor_live\":true,\"encoded_callbacks\":0,\"event\":\"reply-retained\",\"handler_weak_live\":true,\"incoming_carrier_weak_live\":true,\"mode\":\"unit\"}\n{\"context_match\":1,\"empty_dictionary\":1,\"encoded_callbacks\":1,\"error_present\":0,\"event\":\"reply-action\",\"handler_weak_live\":true,\"mode\":\"unit\",\"payload_present\":1}\n{\"captures\":1,\"context_deinits\":1,\"descriptor_closed\":true,\"descriptor_closes\":1,\"encoded_callbacks\":1,\"event\":\"reply-completed\",\"eventual_quiescence_verified\":false,\"handler_weak_zero\":true,\"incoming_carrier_weak_zero\":true,\"live_canvas_verified\":false,\"mode\":\"unit\",\"native_reply_destructions\":1}\n",
+        "stderr": "",
+        "owned_child_waited": true
+      },
+      "events": [
+        {
+          "loaded_uuids": {
+            "PreviewsMessagingHost": "9bfdeacec3883b08ab57650ea386b508",
+            "PreviewsPlatforms": "1b5d3d7d72f23dd8a31956d989c4bf0d"
+          },
+          "receiver_alignment": 8,
+          "receiver_methods_invoked": false,
+          "receiver_size": 16,
+          "receiver_storage_initialized": false,
+          "receiver_stride": 16,
+          "receiver_witness_offsets": [
+            "b8918",
+            "d780",
+            "d790"
+          ],
+          "relay_field_offset": 0,
+          "scope": "Native metadata/conformance qualification only; no message delivery or live Canvas",
+          "state": "passed"
+        },
+        {
+          "event": "relay-field-contract",
+          "field": "messageRelay",
+          "field_offset": 0,
+          "receive_invoked": false,
+          "receiver_storage_initialized": false,
+          "resolved_type": "@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()",
+          "scope": "Native metadata field resolution only; no callback argument copy or delivery",
+          "symbolic_name_bytes": 18
+        },
+        {
+          "descriptor_live": true,
+          "encoded_callbacks": 0,
+          "event": "reply-retained",
+          "handler_weak_live": true,
+          "incoming_carrier_weak_live": true,
+          "mode": "unit"
+        },
+        {
+          "context_match": 1,
+          "empty_dictionary": 1,
+          "encoded_callbacks": 1,
+          "error_present": 0,
+          "event": "reply-action",
+          "handler_weak_live": true,
+          "mode": "unit",
+          "payload_present": 1
+        },
+        {
+          "captures": 1,
+          "context_deinits": 1,
+          "descriptor_closed": true,
+          "descriptor_closes": 1,
+          "encoded_callbacks": 1,
+          "event": "reply-completed",
+          "eventual_quiescence_verified": false,
+          "handler_weak_zero": true,
+          "incoming_carrier_weak_zero": true,
+          "live_canvas_verified": false,
+          "mode": "unit",
+          "native_reply_destructions": 1
+        }
+      ]
+    },
+    {
+      "mode": "drop",
+      "acquisition": {
+        "pid": 43387,
+        "returncode": 0,
+        "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"descriptor_live\":true,\"encoded_callbacks\":0,\"event\":\"reply-retained\",\"handler_weak_live\":true,\"incoming_carrier_weak_live\":true,\"mode\":\"drop\"}\n{\"context_match\":0,\"empty_dictionary\":0,\"encoded_callbacks\":0,\"error_present\":0,\"event\":\"reply-action\",\"handler_weak_live\":true,\"mode\":\"drop\",\"payload_present\":0}\n{\"captures\":1,\"context_deinits\":1,\"descriptor_closed\":true,\"descriptor_closes\":1,\"encoded_callbacks\":0,\"event\":\"reply-completed\",\"eventual_quiescence_verified\":false,\"handler_weak_zero\":true,\"incoming_carrier_weak_zero\":true,\"live_canvas_verified\":false,\"mode\":\"drop\",\"native_reply_destructions\":1}\n",
+        "stderr": "",
+        "owned_child_waited": true
+      },
+      "events": [
+        {
+          "loaded_uuids": {
+            "PreviewsMessagingHost": "9bfdeacec3883b08ab57650ea386b508",
+            "PreviewsPlatforms": "1b5d3d7d72f23dd8a31956d989c4bf0d"
+          },
+          "receiver_alignment": 8,
+          "receiver_methods_invoked": false,
+          "receiver_size": 16,
+          "receiver_storage_initialized": false,
+          "receiver_stride": 16,
+          "receiver_witness_offsets": [
+            "b8918",
+            "d780",
+            "d790"
+          ],
+          "relay_field_offset": 0,
+          "scope": "Native metadata/conformance qualification only; no message delivery or live Canvas",
+          "state": "passed"
+        },
+        {
+          "event": "relay-field-contract",
+          "field": "messageRelay",
+          "field_offset": 0,
+          "receive_invoked": false,
+          "receiver_storage_initialized": false,
+          "resolved_type": "@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()",
+          "scope": "Native metadata field resolution only; no callback argument copy or delivery",
+          "symbolic_name_bytes": 18
+        },
+        {
+          "descriptor_live": true,
+          "encoded_callbacks": 0,
+          "event": "reply-retained",
+          "handler_weak_live": true,
+          "incoming_carrier_weak_live": true,
+          "mode": "drop"
+        },
+        {
+          "context_match": 0,
+          "empty_dictionary": 0,
+          "encoded_callbacks": 0,
+          "error_present": 0,
+          "event": "reply-action",
+          "handler_weak_live": true,
+          "mode": "drop",
+          "payload_present": 0
+        },
+        {
+          "captures": 1,
+          "context_deinits": 1,
+          "descriptor_closed": true,
+          "descriptor_closes": 1,
+          "encoded_callbacks": 0,
+          "event": "reply-completed",
+          "eventual_quiescence_verified": false,
+          "handler_weak_zero": true,
+          "incoming_carrier_weak_zero": true,
+          "live_canvas_verified": false,
+          "mode": "drop",
+          "native_reply_destructions": 1
+        }
+      ]
+    }
+  ],
+  "reply_contract_verified": true,
+  "live_canvas_verified": false,
+  "source_sha256": {
+    "tools/re/native-canvas-receiver-qualification/metadata.swift": "216dbff27aa108ae0252942b3a3dbb9224734254855d017b511651ec9437779f",
+    "tools/re/native-canvas-relay-contract/field.swift": "f4a8e35d96a51d8a6035f114afe51a8896f800af01278780c0dc863439bde588",
+    "tools/re/native-canvas-relay-contract/carrier.m": "f0775fe3641df497e99af65b660d3541478f0551a503e6342917863b298fe609",
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-reply-runtime/reply.swift": "effb1d2b0747a25dc60ac7328eefcb28530bd245f0b14c9a94d392cbf8feaf44",
+    "tools/re/native-canvas-reply-runtime/reply.m": "25f9ce09490da126b8d8634e14aac2e078ee5db9c209045e77c097c2f0a7b9c8",
+    "tools/re/native-canvas-reply-runtime/reply.s": "d809951f51a0a2da200d06840d7c43ae3b8a50da7264f6c0c5b01fa30bab2885",
+    "tools/re/native-canvas-reply-runtime/reply.h": "2cf3845e0cddeeff3b0c85478a6361275e798d28413782be7a1f77be32e27352",
+    "tools/re/native-canvas-reply-runtime/run.py": "c7e23cc518025c75f0e149a30979c3a9d4d23f0862d72d9f13378ffabc564284",
+    "tools/re/native-canvas-reply-runtime/README.md": "36637a5888e1af64e14dee7b9354424fd6c9c28774639dc1e982182a2a78edd3"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "wrong_relay_type_control": {
+    "pid": 43389,
+    "returncode": 65,
+    "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"event\":\"rejected\",\"reason\":\"relay callable contract\",\"receive_invoked\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  }
+}
