@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:26:47.326774+00:00",
+  "updated_at": "2026-12-05T02:08:11.067895+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas: native-owned callback buffers now survive creator/receive/carrier scopes and pass complete dictionary parsing plus two native throw controls. Copy destruction and error releases execute; live frame association, SwiftUI rendering and portable Apple runtime remain open.",
+  "current_focus": "Actual Xcode Canvas: current native two-way reply Unit/drop controls pass. Unit produces one native empty-dictionary acknowledgement; retained handler/UV weak lifetimes and two owned descriptor closures are measured. Actual frame association/live SwiftUI and portable Apple runtime remain open.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native reply acknowledgement and context release pass",
+      "detail": "Unit returns one real UV empty-dictionary callback; drop yields none during bounded execution. Both copied replies retain original handler contexts past caller scope, then weak-zero/deinit and owned FD closures pass. No live IPC/frame/SwiftUI or eventual-quiescence claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Native relay buffer and parser controls pass",
@@ -1185,5 +1190,21 @@
     "stream_byte_parity_verified": false,
     "live_canvas_verified": false,
     "next": "Qualify two-way reply/context lifetime or actual frame/identifier consumer; no repetition of scalar/copy/parser gates. Xcode launch exception pending."
+  },
+  "canvas_27_reply_runtime_checkpoint": {
+    "at": "2026-12-05T02:08:11.067895+00:00",
+    "evidence": "research/evidence/canvas-reply-runtime-2026-12-05",
+    "state": "Current native Unit/drop reply and retained handler context controls pass",
+    "two_way_receives": 2,
+    "native_reply_copies": 2,
+    "native_unit_sends": 1,
+    "encoded_callbacks": 1,
+    "native_reply_destructions": 2,
+    "handler_weak_scope_controls": 2,
+    "probe_descriptor_closes": 2,
+    "helper_negative_controls": 1,
+    "eventual_quiescence_verified": false,
+    "live_canvas_verified": false,
+    "next": "Actual frame/identifier consumer association; do not repeat basic reply/lifetime or codec gates. Xcode launch exception pending."
   }
 }
