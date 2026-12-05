@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-05 — native-owned relay buffer and lazy parser boundary
+
+Changed C adapter captures three actual native callback values via explicit initializeWithCopy; after receive/creator/carrier scopes end, current native lazy getter returns the complete original dictionary or throws for malformed/array input. All4nested data bytes and full semantic tree match;3carrier weak-scope controls,3native copy destructions/owned allocation releases,2explicit error releases and a helper type-guard negative pass. Prior Swift generic callback crashes remain unresolved/frozen. No live IPC, frame association, SwiftUI render/input or portable Apple runtime claim. [Normative native trace and predeclared contract](research/evidence/canvas-relay-buffer-2026-12-05/README.md).
+
 ## 2026-12-05 — actual native relay field and scalar callbacks
 
 Changed route resolves the exact current messageRelay callable type without unavailable SPI. Three owned current one-way receives complete through a C observer that reads only the borrowed discriminant: each produces one synchronous callback with case1/tag1. Three carrier weak live/zero scope controls pass; wrong expected type rejects in our helper before receive. No payload copy/byte equality, parser rejection, reply contents, frame/live SwiftUI or portable Apple runtime claim. Prior Swift generic adapter crashes remain unresolved and frozen. [Contract and normative native traces](research/evidence/canvas-relay-contract-2026-12-05/README.md).
