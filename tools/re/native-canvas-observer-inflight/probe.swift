@@ -57,7 +57,7 @@ func record(_ context:UnsafeRawPointer?,_ opaqueTrace:UnsafeRawPointer?) {
  let probe=Unmanaged<Probe>.fromOpaque(context!).takeUnretainedValue()
  logLock.lock();callbackNames.append(probe.name);logLock.unlock()
  emit(["event":"callback","name":probe.name,"trace_argument_nonnull":true])
- if mode == "cancel-inflight" {
+ if mode == "cancel-inflight" || (mode == "cancel-pending-after-drain" && probe.name == "a") {
   emit(["event":"callback-entered","fd_open":!closed(probe.fd)])
   callbackEntered.signal()
   precondition(callbackResume.wait(timeout:.now()+2) == .success,"original callback gate deadline")
@@ -77,7 +77,32 @@ func invalidate(){emit(["event":"invalidate-begin"]);canvas_invalidate(invalidat
 func cancel(_ t:UnsafeMutableRawPointer){emit(["event":"cancel-begin"]);precondition(canvas_call(cancelFunction,callsite,tokenMetadata,t,nil)==nil);emit(["event":"cancel-end"])}
 func dropToken(_ t:UnsafeMutableRawPointer){emit(["event":"token-drop-begin"]);if t.load(as:UInt.self) != 0 {precondition(canvas_call(destroy,t,tokenMetadata,nil,nil)==nil)};t.deallocate();emit(["event":"token-drop-end"])}
 func releaseHandle(){emit(["event":"handle-release-begin"]);Unmanaged<AnyObject>.fromOpaque(h).release();precondition(handleObservation==nil);emit(["event":"handle-release-end","weak_zero":true])}
-if mode=="cancel-inflight" || mode=="cancel-before" {
+if mode=="cancel-pending-after-drain" || mode=="cancel-pending-before-drain" {
+ var a:Probe?=Probe("a"),b:Probe?=Probe("b");weak var wa=a,wb=b;let fa=a!.fd,fb=b!.fd
+ let ta=add(a!),tb=add(b!);a=nil;b=nil
+ precondition(wa != nil && wb != nil && !closed(fa) && !closed(fb))
+ emit(["event":"caller-dropped","native_contexts_live":true])
+ if mode=="cancel-pending-after-drain" {
+  DispatchQueue.global().async {invalidate();invalidationDone.signal()}
+  precondition(callbackEntered.wait(timeout:.now()+2) == .success,"first actual callback entered")
+  emit(["event":"main-observed-callback-entered"])
+  cancel(tb)
+  precondition(wa != nil && wb != nil && !closed(fa) && !closed(fb) && callbackSnapshot()==["a"])
+  emit(["event":"pending-cancel-returned","pending_observer_live":true,"pending_fd_open":true,"pending_callback_not_entered":true])
+  emit(["event":"callback-release-gate"]);callbackResume.signal()
+  precondition(invalidationDone.wait(timeout:.now()+2) == .success,"native batch returned")
+  emit(["event":"invalidation-worker-joined"])
+  precondition(callbackSnapshot()==["a","b"])
+ } else {
+  cancel(tb);precondition(wb==nil && closed(fb) && wa != nil && !closed(fa))
+  emit(["event":"pending-before-drain-cleaned","pending_observer_weak_zero":true,"pending_fd_closed":true])
+  invalidate();precondition(callbackSnapshot()==["a"])
+ }
+ precondition(wa==nil && wb==nil && closed(fa) && closed(fb))
+ cancel(tb);invalidate()
+ emit(["event":"contexts-cleaned","fds_closed":true])
+ dropToken(ta);dropToken(tb);releaseHandle()
+} else if mode=="cancel-inflight" || mode=="cancel-before" {
  var p:Probe?=Probe("p");weak var observed=p;let fd=p!.fd;let t=add(p!);p=nil
  precondition(observed != nil && !closed(fd));emit(["event":"caller-dropped","native_contexts_live":true])
  if mode=="cancel-inflight" {
