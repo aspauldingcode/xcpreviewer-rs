@@ -1,0 +1,9 @@
+# Original async ABI prerequisite for actual Canvas snapshot
+
+This is original-code runtime verification, **not private Canvas snapshot execution**. The macOS27/SDK27+ compiler emits an async function descriptor containing a relative entry and context allocation size. A separate original adapter preserves the compiler async context and moves the stable heap self pointer into the method self register. Never treat a raw instruction address as an async function value. Configure the descriptor once before use; do not retarget it after invocation.
+
+The resilient original struct method suspends through Task.yield and returns a complete 1x1 CGImage, nil, or an original typed Swift error. All three cases passed; the owned token/file descriptor remained live before and after await, then weak reference zero, deinit count, successful close count and EBADF passed after typed model destruction. A mismatched expected entry exited65 before invocation. Both child processes were waited under8s process-group bounds and an exclusive controller lock. Swift builds use30s/64MiB bounds. Exact traces and source hashes are in runtime.json.
+
+Reproduce with `python3 tools/re/native-canvas-snapshot-abi/run.py --output <fresh-private-directory>` on the qualified arm64 Mac with SDK27+. This does not launch Xcode, use user projects, forward native UI input or exercise Apple SwiftUI. Review found the adapter intentionally single-target per process; its mutable descriptor must never be reused for a second implementation. Native async descriptor identity, actual surface binding, snapshot pixels, live Canvas and Apple SwiftUI/WASM remain open.
+
+Next gate: separately guarded private IOSurfacePreviewViewable.snapshot invocation on a fresh owned CPU-synchronized IOSurface kept alive across await, with ID0, byte-for-byte pixels, source mutation and resource ownership controls. Do not reuse released numeric surface IDs.
