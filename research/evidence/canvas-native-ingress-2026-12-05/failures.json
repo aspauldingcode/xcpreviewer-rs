@@ -1,0 +1,1104 @@
+{
+  "classification": "Actual route/observer readiness refusals; no native callback verification from these runs",
+  "caution": "Historical failed-prototype native_transport_invoked:false is an unchanged default, NOT evidence of no native calls. Native-initialized/activated traces prove constructor/activate ran. Unobserved cleanup callbacks remain unknown. Suppress/FD/late-direct cases were not exercised.",
+  "cases": [
+    {
+      "case": "interpose-original",
+      "result": {
+        "state": "failed",
+        "image_sha256": {
+          "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+          "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+          "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+          "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+        },
+        "native_transport_invoked": false,
+        "source_sha256": {
+          "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+          "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+          "tools/re/native-canvas-ingress/transport.swift": "015667b1601213b98ca98a9b0bff37fe88e6468771da58e30b4c58624bc05f48",
+          "tools/re/native-canvas-ingress/main.swift": "f862133b6442eb923063026c27a04634d31d7a38b5d4c9a992c9ee828b35db43",
+          "tools/re/native-canvas-ingress/peer.m": "a3af7a3cf4acb3f29795f96b51463dcc814fb720a49063892efba85092428113",
+          "tools/re/native-canvas-ingress/bridge.s": "00b9d2cafc2bafe782b50b0388b3a7dc34646c70e5b0950c2b9235c56b614e7d",
+          "tools/re/native-canvas-ingress/bridge.h": "adb418109300eb7a425e33243c5b57ca02c4c98a01f4d0366f0989ea71ea86be",
+          "tools/re/native-canvas-ingress/run.py": "ecafe57b9000a6f6fc556b713944f5b34479ead5db1d62c502200e5de889e884",
+          "tools/re/native-canvas-ingress/README.md": "4a8a8509fa1085b283bea07010d8d2ef1a6cdfcadf6f88da68a62a597389b26e",
+          "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+          "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+          "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+          "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+          "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+          "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+          "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+          "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+        },
+        "controller_lock_acquired": true,
+        "current_source_interface": {
+          "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+          "services_unslid_base": "0x2a3aa3000",
+          "cache_file_count": 84,
+          "current_reader_bounds": {
+            "files": 128,
+            "mappings_per_file": 64,
+            "read_bytes": 4194304
+          },
+          "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+          "ranges": [
+            {
+              "name": "class-metadata",
+              "offset": "0x9a2c",
+              "bytes": 36,
+              "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+            },
+            {
+              "name": "raw-initializer",
+              "offset": "0xaca4",
+              "bytes": 260,
+              "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+            },
+            {
+              "name": "ordinary-allocation-window",
+              "offset": "0xae8c",
+              "bytes": 44,
+              "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+            },
+            {
+              "name": "outer-forwarders",
+              "offset": "0x359c",
+              "bytes": 272,
+              "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+            },
+            {
+              "name": "activate-wrapper",
+              "offset": "0x50b8",
+              "bytes": 52,
+              "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+            },
+            {
+              "name": "send-oneway",
+              "offset": "0x50ec",
+              "bytes": 640,
+              "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+            },
+            {
+              "name": "invalidate",
+              "offset": "0x4df4",
+              "bytes": 708,
+              "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+            }
+          ],
+          "bindings": [
+            {
+              "call": "0xacf0",
+              "export": "_swift_allocObject",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad00",
+              "export": "_swift_weakInit",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad60",
+              "export": "__Block_copy",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0xad70",
+              "export": "_swift_unknownObjectRetain",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad78",
+              "export": "_swift_release",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad84",
+              "export": "_xpc_connection_set_event_handler",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            },
+            {
+              "call": "0xad8c",
+              "export": "__Block_release",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0x9a40",
+              "export": "_objc_opt_self",
+              "image": "/usr/lib/libobjc.A.dylib",
+              "uuid": "1ff743de675d30f982eca3b6801513d7"
+            },
+            {
+              "call": "0x5320",
+              "export": "_xpc_connection_send_message",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            }
+          ],
+          "runtime_slots": [
+            {
+              "instruction": "0x50d4",
+              "slot_relative_to_image": "0x34604668",
+              "expected_export": "xpc_connection_activate",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            },
+            {
+              "instruction": "0x505c",
+              "slot_relative_to_image": "0x34604670",
+              "expected_export": "xpc_connection_cancel",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            }
+          ],
+          "source_only": true,
+          "ordinary_service_factory_invoked": false,
+          "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+        },
+        "sdk": "27.2",
+        "deployment_target": "arm64-apple-macos27.0",
+        "fixture_sha256": {
+          "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+          "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+        },
+        "forward": {
+          "pid": 29199,
+          "returncode": 65,
+          "stdout": "{\"class_size\":112,\"event\":\"native-initialized\",\"real_raw_constructor\":true,\"uv_dictionary_initializer_offset\":6332}\n{\"event\":\"native-activated\"}\n{\"event\":\"rejected\",\"reason\":\"actual native handler interposition\"}\n",
+          "stderr": "",
+          "owned_child_waited": true
+        },
+        "error": "",
+        "cleanup": {}
+      },
+      "frozen_changed_sources": {
+        "failed-main.swift": "import Foundation\nimport Darwin\n@main struct NativeIngressMain {\n    static func main() {\n        require(CommandLine.arguments.count==2,\"declared ingress profile\")\n        let profile=CommandLine.arguments[1]\n        let bindings=qualifyServices(profile==\"bad-uuid\")\n        require(profile==\"forward\" || profile==\"suppress\",\"declared profile\")\n        let transport=OwnedNativeTransport(bindings)\n        require(owned_ingress_hooks()==1,\"actual native handler interposition\")\n        let before=owned_ingress_stats()!\n        require((before[\"observer_weak_live\"] as! NSNumber).boolValue && (before[\"fd_live\"] as! NSNumber).boolValue,\"observer token/FD positive\")\n        require(owned_ingress_send()==1 && owned_ingress_wait()==1,\"SDK dictionary ingress and observed handler return\")\n        emit([\"event\":\"dictionary-ingress\",\"stats\":owned_ingress_stats()!])\n        require(owned_ingress_cancel_peer()==1 && owned_ingress_wait()==1,\"SDK error ingress and observed handler return\")\n        let observed=owned_ingress_stats()!\n        require((observed[\"sdk_dictionaries\"] as! Int)==1 && (observed[\"sdk_errors\"] as! Int)==1,\"bounded SDK event types\")\n        let expected=profile==\"forward\" ? 2 : 0\n        require((observed[\"native_forwarded\"] as! Int)==expected && (observed[\"native_returned\"] as! Int)==expected,\"forward/suppress native callback controls\")\n        emit([\"event\":\"error-ingress\",\"stats\":observed])\n        transport.close()\n        if profile==\"forward\" { owned_ingress_late();emit([\"event\":\"direct-late-native-call-returned\",\"sdk_delivery\":false]) }\n        require(owned_ingress_observer_released()==1,\"original observer token/FD release\")\n        emit([\"event\":\"completed\",\"profile\":profile,\"native_sdk_callback_returns\":expected,\"direct_late_native_calls\":profile==\"forward\" ? 1 : 0,\"observer_weak_zero\":true,\"observer_deinits\":1,\"fd_closes\":1,\"registered_native_receiver_verified\":false,\"swiftui_rendering_verified\":false])\n    }\n}\n",
+        "failed-peer.m": "#import <Foundation/Foundation.h>\n#import <objc/runtime.h>\n#import <xpc/xpc.h>\n#include <unistd.h>\n#include <assert.h>\nstatic xpc_connection_t listener,client,remote;\nstatic dispatch_queue_t queue;\nstatic dispatch_semaphore_t received;\nstatic dispatch_semaphore_t accepted;\nstatic NSData *data;\nstatic unsigned peers,dictionaries,identity;\nvoid *owned_frame_peer_create(void) {\n    queue=dispatch_queue_create(\"org.xclibre.owned-frame-peer\",DISPATCH_QUEUE_SERIAL);\n    received=dispatch_semaphore_create(0);accepted=dispatch_semaphore_create(0);\n    listener=xpc_connection_create(NULL,queue);if(!listener)return NULL;\n    xpc_connection_set_event_handler(listener,^(xpc_object_t event){\n        if(xpc_get_type(event)!=XPC_TYPE_CONNECTION)return;\n        remote=event;peers++;\n        xpc_connection_set_event_handler(remote,^(xpc_object_t message){\n            if(xpc_get_type(message)!=XPC_TYPE_DICTIONARY)return;\n            dictionaries++;identity=xpc_connection_get_pid(remote)==getpid();\n            size_t n=0;const void *b=xpc_dictionary_get_data(message,\"data\",&n);\n            data=b?[NSData dataWithBytes:b length:n]:nil;\n            dispatch_semaphore_signal(received);\n        });\n        xpc_connection_activate(remote);dispatch_semaphore_signal(accepted);\n    });\n    xpc_connection_activate(listener);\n    xpc_endpoint_t endpoint=xpc_endpoint_create(listener);\n    client=xpc_connection_create_from_endpoint(endpoint);if(!client)return NULL;\n    xpc_connection_set_target_queue(client,queue);\n    return (__bridge_retained void *)client;\n}\nunsigned long owned_class_size(const void *p){return class_getInstanceSize((__bridge Class)p);}\nunsigned long owned_object_size(const void *p){return class_getInstanceSize(object_getClass((__bridge id)p));}\nunsigned owned_frame_uv_qualify(void){\n    Class c=NSClassFromString(@\"UVPropertyList\");Method m=class_getInstanceMethod(c,NSSelectorFromString(@\"initWithDictionary:\"));\n    if(!m||method_getNumberOfArguments(m)!=3)return 0;\n    char ret[32],arg[32];method_getReturnType(m,ret,sizeof(ret));method_getArgumentType(m,2,arg,sizeof(arg));\n    return !strcmp(ret,\"@\")&&!strcmp(arg,\"@\");\n}\nvoid *owned_frame_uv_initializer(void){return (void *)method_getImplementation(class_getInstanceMethod(NSClassFromString(@\"UVPropertyList\"),NSSelectorFromString(@\"initWithDictionary:\")));}\nvoid *owned_frame_uv_create(NSDictionary *input){\n    if(!owned_frame_uv_qualify())return NULL;\n    id object=[NSClassFromString(@\"UVPropertyList\") alloc];SEL sel=NSSelectorFromString(@\"initWithDictionary:\");\n    NSInvocation *call=[NSInvocation invocationWithMethodSignature:[object methodSignatureForSelector:sel]];\n    call.target=object;call.selector=sel;[call setArgument:&input atIndex:2];[call invoke];\n    __unsafe_unretained id value=nil;[call getReturnValue:&value];return (__bridge_retained void *)value;\n}\nvoid owned_frame_obj_release(const void *p){if(p)CFBridgingRelease(p);}\nNSDictionary *owned_frame_peer_read(void){\n    long timed=dispatch_semaphore_wait(received,dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC));\n    __block NSDictionary *result;\n    dispatch_sync(queue,^{result=@{@\"timed_out\":@(timed!=0),@\"peers\":@(peers),@\"dictionaries\":@(dictionaries),@\"same_process\":@(identity),@\"data\":data?:[NSData data]};});\n    return result;\n}\nunsigned owned_frame_peer_close(void){\n    __block unsigned calls=0;\n    dispatch_sync(queue,^{\n        if(client){xpc_connection_cancel(client);client=nil;calls++;}\n        if(remote){xpc_connection_cancel(remote);remote=nil;calls++;}\n        if(listener){xpc_connection_cancel(listener);listener=nil;calls++;}\n    });\n    return calls;\n}\n#import <dlfcn.h>\n#include <fcntl.h>\n#include <errno.h>\n#include <stdio.h>\n\n// Read-only prefix from Clang's documented Apple Block ABI; never edit it.\nstruct BlockPrefix { void *isa; int flags; int reserved; void (*invoke)(void *,...); };\nstatic unsigned hooks, sdkDicts, sdkErrors, forwarded, returned, lateCalls, closes, deinits;\nstatic dispatch_semaphore_t ingress;\nstatic xpc_handler_t savedNative;\nstatic int observerFD=-1;\n@interface OwnedIngressToken:NSObject\n@property(nonatomic,readonly) int fd;\n@end\n@implementation OwnedIngressToken\n-(instancetype)init { self=[super init];if(self){_fd=open(\"/dev/null\",O_RDONLY);assert(_fd>=0);}return self; }\n-(void)dealloc {deinits++;if(close(_fd)==0)closes++;}\n@end\nstatic __weak OwnedIngressToken *weakToken;\nstatic void observe_set_handler(xpc_connection_t connection,xpc_handler_t handler){\n    const struct BlockPrefix *prefix=(__bridge const void *)handler;\n    Dl_info info={0};\n    if(!handler || !dladdr((const void *)prefix->invoke,&info) || !info.dli_fname || strcmp(info.dli_fname,\"/System/Library/PrivateFrameworks/PreviewsServices.framework/Versions/A/PreviewsServices\") || (uintptr_t)prefix->invoke-(uintptr_t)info.dli_fbase!=0x71f0){\n        xpc_connection_set_event_handler(connection,handler);return;\n    }\n    assert(!hooks);hooks++;ingress=dispatch_semaphore_create(0);\n    savedNative=[handler copy];\n    OwnedIngressToken *token=[[OwnedIngressToken alloc]init];weakToken=token;observerFD=token.fd;\n    BOOL suppress=getenv(\"OWNED_INGRESS_SUPPRESS\")!=NULL;\n    xpc_connection_set_event_handler(connection,^(xpc_object_t event){\n        assert(token.fd>=0);\n        if(xpc_get_type(event)==XPC_TYPE_DICTIONARY)sdkDicts++;\n        else if(xpc_get_type(event)==XPC_TYPE_ERROR)sdkErrors++;\n        if(!suppress){forwarded++;handler(event);returned++;}\n        dispatch_semaphore_signal(ingress);\n    });\n}\n__attribute__((used)) static const struct {const void *replacement;const void *original;} interpose\n__attribute__((section(\"__DATA,__interpose\")))={(const void *)observe_set_handler,(const void *)xpc_connection_set_event_handler};\nunsigned owned_ingress_hooks(void){return hooks;}\nunsigned owned_ingress_send(void){\n    if(dispatch_semaphore_wait(accepted,dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC)))return 0;\n    dispatch_sync(queue,^{xpc_object_t message=xpc_dictionary_create(NULL,NULL,0);xpc_dictionary_set_string(message,\"ownedMarker\",\"native-nil-receiver\");xpc_connection_send_message(remote,message);});return 1;\n}\nunsigned owned_ingress_cancel_peer(void){dispatch_sync(queue,^{assert(remote);xpc_connection_cancel(remote);});return 1;}\nunsigned owned_ingress_wait(void){return dispatch_semaphore_wait(ingress,dispatch_time(DISPATCH_TIME_NOW,2*NSEC_PER_SEC))==0;}\nNSDictionary *owned_ingress_stats(void){\n    __block NSDictionary *r;dispatch_sync(queue,^{r=@{@\"hooks\":@(hooks),@\"sdk_dictionaries\":@(sdkDicts),@\"sdk_errors\":@(sdkErrors),@\"native_forwarded\":@(forwarded),@\"native_returned\":@(returned),@\"late_direct_calls\":@(lateCalls),@\"observer_weak_live\":@(weakToken!=nil),@\"fd_live\":@(observerFD>=0&&fcntl(observerFD,F_GETFD)!=-1),@\"observer_deinits\":@(deinits),@\"fd_closes\":@(closes)};});return r;\n}\nvoid owned_ingress_late(void){assert(savedNative);xpc_object_t message=xpc_dictionary_create(NULL,NULL,0);xpc_dictionary_set_bool(message,\"ownedLate\",true);savedNative(message);lateCalls++;savedNative=nil;}\nunsigned owned_ingress_observer_released(void){\n    savedNative=nil;\n    for(unsigned i=0;i<200;i++){if(!weakToken)break;usleep(10000);}\n    errno=0;return !weakToken&&deinits==1&&closes==1&&fcntl(observerFD,F_GETFD)==-1&&errno==EBADF;\n}\n"
+      }
+    },
+    {
+      "case": "interpose-admission",
+      "result": {
+        "state": "failed",
+        "image_sha256": {
+          "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+          "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+          "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+          "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+        },
+        "native_transport_invoked": false,
+        "source_sha256": {
+          "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+          "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+          "tools/re/native-canvas-ingress/transport.swift": "015667b1601213b98ca98a9b0bff37fe88e6468771da58e30b4c58624bc05f48",
+          "tools/re/native-canvas-ingress/main.swift": "3f21ee4e4584bedb50754deb74925af956d7768a39454ff032f29b02a179fc1c",
+          "tools/re/native-canvas-ingress/peer.m": "dd8ead27c4f7252e2561090df05ddc3b55b218d73a2231f3df2bae986869b84d",
+          "tools/re/native-canvas-ingress/bridge.s": "00b9d2cafc2bafe782b50b0388b3a7dc34646c70e5b0950c2b9235c56b614e7d",
+          "tools/re/native-canvas-ingress/bridge.h": "adb418109300eb7a425e33243c5b57ca02c4c98a01f4d0366f0989ea71ea86be",
+          "tools/re/native-canvas-ingress/run.py": "ecafe57b9000a6f6fc556b713944f5b34479ead5db1d62c502200e5de889e884",
+          "tools/re/native-canvas-ingress/README.md": "4a8a8509fa1085b283bea07010d8d2ef1a6cdfcadf6f88da68a62a597389b26e",
+          "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+          "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+          "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+          "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+          "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+          "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+          "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+          "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+        },
+        "controller_lock_acquired": true,
+        "current_source_interface": {
+          "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+          "services_unslid_base": "0x2a3aa3000",
+          "cache_file_count": 84,
+          "current_reader_bounds": {
+            "files": 128,
+            "mappings_per_file": 64,
+            "read_bytes": 4194304
+          },
+          "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+          "ranges": [
+            {
+              "name": "class-metadata",
+              "offset": "0x9a2c",
+              "bytes": 36,
+              "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+            },
+            {
+              "name": "raw-initializer",
+              "offset": "0xaca4",
+              "bytes": 260,
+              "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+            },
+            {
+              "name": "ordinary-allocation-window",
+              "offset": "0xae8c",
+              "bytes": 44,
+              "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+            },
+            {
+              "name": "outer-forwarders",
+              "offset": "0x359c",
+              "bytes": 272,
+              "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+            },
+            {
+              "name": "activate-wrapper",
+              "offset": "0x50b8",
+              "bytes": 52,
+              "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+            },
+            {
+              "name": "send-oneway",
+              "offset": "0x50ec",
+              "bytes": 640,
+              "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+            },
+            {
+              "name": "invalidate",
+              "offset": "0x4df4",
+              "bytes": 708,
+              "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+            }
+          ],
+          "bindings": [
+            {
+              "call": "0xacf0",
+              "export": "_swift_allocObject",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad00",
+              "export": "_swift_weakInit",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad60",
+              "export": "__Block_copy",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0xad70",
+              "export": "_swift_unknownObjectRetain",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad78",
+              "export": "_swift_release",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad84",
+              "export": "_xpc_connection_set_event_handler",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            },
+            {
+              "call": "0xad8c",
+              "export": "__Block_release",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0x9a40",
+              "export": "_objc_opt_self",
+              "image": "/usr/lib/libobjc.A.dylib",
+              "uuid": "1ff743de675d30f982eca3b6801513d7"
+            },
+            {
+              "call": "0x5320",
+              "export": "_xpc_connection_send_message",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            }
+          ],
+          "runtime_slots": [
+            {
+              "instruction": "0x50d4",
+              "slot_relative_to_image": "0x34604668",
+              "expected_export": "xpc_connection_activate",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            },
+            {
+              "instruction": "0x505c",
+              "slot_relative_to_image": "0x34604670",
+              "expected_export": "xpc_connection_cancel",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            }
+          ],
+          "source_only": true,
+          "ordinary_service_factory_invoked": false,
+          "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+        },
+        "sdk": "27.2",
+        "deployment_target": "arm64-apple-macos27.0",
+        "fixture_sha256": {
+          "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+          "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+        },
+        "forward": {
+          "pid": 29999,
+          "returncode": 65,
+          "stdout": "{\"class_size\":112,\"event\":\"native-initialized\",\"real_raw_constructor\":true,\"uv_dictionary_initializer_offset\":6332}\n{\"event\":\"native-activated\"}\n{\"event\":\"observer-admission-failed\",\"stats\":{\"fd_closes\":0,\"fd_live\":0,\"hooks\":0,\"invoke_offset_matches\":0,\"invoke_resolved\":0,\"invoke_services\":0,\"late_direct_calls\":0,\"native_forwarded\":0,\"native_returned\":0,\"observer_deinits\":0,\"observer_weak_live\":0,\"sdk_dictionaries\":0,\"sdk_errors\":0,\"setters_observed\":0}}\n{\"event\":\"rejected\",\"reason\":\"three owned SDK connection cancellations\"}\n",
+          "stderr": "",
+          "owned_child_waited": true
+        },
+        "error": "",
+        "cleanup": {}
+      },
+      "frozen_changed_sources": {
+        "failed-main.swift": "import Foundation\nimport Darwin\n@main struct NativeIngressMain {\n    static func main() {\n        require(CommandLine.arguments.count==2,\"declared ingress profile\")\n        let profile=CommandLine.arguments[1]\n        let bindings=qualifyServices(profile==\"bad-uuid\")\n        require(profile==\"forward\" || profile==\"suppress\",\"declared profile\")\n        let transport=OwnedNativeTransport(bindings)\n        if owned_ingress_hooks() != 1 {\n            emit([\"event\":\"observer-admission-failed\",\"stats\":owned_ingress_stats()!])\n            transport.close()\n            exit(65)\n        }\n        let before=owned_ingress_stats()!\n        require((before[\"observer_weak_live\"] as! NSNumber).boolValue && (before[\"fd_live\"] as! NSNumber).boolValue,\"observer token/FD positive\")\n        require(owned_ingress_send()==1 && owned_ingress_wait()==1,\"SDK dictionary ingress and observed handler return\")\n        emit([\"event\":\"dictionary-ingress\",\"stats\":owned_ingress_stats()!])\n        require(owned_ingress_cancel_peer()==1 && owned_ingress_wait()==1,\"SDK error ingress and observed handler return\")\n        let observed=owned_ingress_stats()!\n        require((observed[\"sdk_dictionaries\"] as! Int)==1 && (observed[\"sdk_errors\"] as! Int)==1,\"bounded SDK event types\")\n        let expected=profile==\"forward\" ? 2 : 0\n        require((observed[\"native_forwarded\"] as! Int)==expected && (observed[\"native_returned\"] as! Int)==expected,\"forward/suppress native callback controls\")\n        emit([\"event\":\"error-ingress\",\"stats\":observed])\n        transport.close()\n        if profile==\"forward\" { owned_ingress_late();emit([\"event\":\"direct-late-native-call-returned\",\"sdk_delivery\":false]) }\n        require(owned_ingress_observer_released()==1,\"original observer token/FD release\")\n        emit([\"event\":\"completed\",\"profile\":profile,\"native_sdk_callback_returns\":expected,\"direct_late_native_calls\":profile==\"forward\" ? 1 : 0,\"observer_weak_zero\":true,\"observer_deinits\":1,\"fd_closes\":1,\"registered_native_receiver_verified\":false,\"swiftui_rendering_verified\":false])\n    }\n}\n",
+        "failed-peer.m": "#import <Foundation/Foundation.h>\n#import <objc/runtime.h>\n#import <xpc/xpc.h>\n#include <unistd.h>\n#include <assert.h>\nstatic xpc_connection_t listener,client,remote;\nstatic dispatch_queue_t queue;\nstatic dispatch_semaphore_t received;\nstatic dispatch_semaphore_t accepted;\nstatic NSData *data;\nstatic unsigned peers,dictionaries,identity;\nvoid *owned_frame_peer_create(void) {\n    queue=dispatch_queue_create(\"org.xclibre.owned-frame-peer\",DISPATCH_QUEUE_SERIAL);\n    received=dispatch_semaphore_create(0);accepted=dispatch_semaphore_create(0);\n    listener=xpc_connection_create(NULL,queue);if(!listener)return NULL;\n    xpc_connection_set_event_handler(listener,^(xpc_object_t event){\n        if(xpc_get_type(event)!=XPC_TYPE_CONNECTION)return;\n        remote=event;peers++;\n        xpc_connection_set_event_handler(remote,^(xpc_object_t message){\n            if(xpc_get_type(message)!=XPC_TYPE_DICTIONARY)return;\n            dictionaries++;identity=xpc_connection_get_pid(remote)==getpid();\n            size_t n=0;const void *b=xpc_dictionary_get_data(message,\"data\",&n);\n            data=b?[NSData dataWithBytes:b length:n]:nil;\n            dispatch_semaphore_signal(received);\n        });\n        xpc_connection_activate(remote);dispatch_semaphore_signal(accepted);\n    });\n    xpc_connection_activate(listener);\n    xpc_endpoint_t endpoint=xpc_endpoint_create(listener);\n    client=xpc_connection_create_from_endpoint(endpoint);if(!client)return NULL;\n    xpc_connection_set_target_queue(client,queue);\n    return (__bridge_retained void *)client;\n}\nunsigned long owned_class_size(const void *p){return class_getInstanceSize((__bridge Class)p);}\nunsigned long owned_object_size(const void *p){return class_getInstanceSize(object_getClass((__bridge id)p));}\nunsigned owned_frame_uv_qualify(void){\n    Class c=NSClassFromString(@\"UVPropertyList\");Method m=class_getInstanceMethod(c,NSSelectorFromString(@\"initWithDictionary:\"));\n    if(!m||method_getNumberOfArguments(m)!=3)return 0;\n    char ret[32],arg[32];method_getReturnType(m,ret,sizeof(ret));method_getArgumentType(m,2,arg,sizeof(arg));\n    return !strcmp(ret,\"@\")&&!strcmp(arg,\"@\");\n}\nvoid *owned_frame_uv_initializer(void){return (void *)method_getImplementation(class_getInstanceMethod(NSClassFromString(@\"UVPropertyList\"),NSSelectorFromString(@\"initWithDictionary:\")));}\nvoid *owned_frame_uv_create(NSDictionary *input){\n    if(!owned_frame_uv_qualify())return NULL;\n    id object=[NSClassFromString(@\"UVPropertyList\") alloc];SEL sel=NSSelectorFromString(@\"initWithDictionary:\");\n    NSInvocation *call=[NSInvocation invocationWithMethodSignature:[object methodSignatureForSelector:sel]];\n    call.target=object;call.selector=sel;[call setArgument:&input atIndex:2];[call invoke];\n    __unsafe_unretained id value=nil;[call getReturnValue:&value];return (__bridge_retained void *)value;\n}\nvoid owned_frame_obj_release(const void *p){if(p)CFBridgingRelease(p);}\nNSDictionary *owned_frame_peer_read(void){\n    long timed=dispatch_semaphore_wait(received,dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC));\n    __block NSDictionary *result;\n    dispatch_sync(queue,^{result=@{@\"timed_out\":@(timed!=0),@\"peers\":@(peers),@\"dictionaries\":@(dictionaries),@\"same_process\":@(identity),@\"data\":data?:[NSData data]};});\n    return result;\n}\nunsigned owned_frame_peer_close(void){\n    __block unsigned calls=0;\n    dispatch_sync(queue,^{\n        if(client){xpc_connection_cancel(client);client=nil;calls++;}\n        if(remote){xpc_connection_cancel(remote);remote=nil;calls++;}\n        if(listener){xpc_connection_cancel(listener);listener=nil;calls++;}\n    });\n    return calls;\n}\n#import <dlfcn.h>\n#include <fcntl.h>\n#include <errno.h>\n#include <stdio.h>\n\n// Read-only prefix from Clang's documented Apple Block ABI; never edit it.\nstruct BlockPrefix { void *isa; int flags; int reserved; void (*invoke)(void *,...); };\nstatic unsigned observedSetters, invokeResolved, invokeServices, invokeOffsetMatch;\nstatic unsigned hooks, sdkDicts, sdkErrors, forwarded, returned, lateCalls, closes, deinits;\nstatic dispatch_semaphore_t ingress;\nstatic xpc_handler_t savedNative;\nstatic int observerFD=-1;\n@interface OwnedIngressToken:NSObject\n@property(nonatomic,readonly) int fd;\n@end\n@implementation OwnedIngressToken\n-(instancetype)init { self=[super init];if(self){_fd=open(\"/dev/null\",O_RDONLY);assert(_fd>=0);}return self; }\n-(void)dealloc {deinits++;if(close(_fd)==0)closes++;}\n@end\nstatic __weak OwnedIngressToken *weakToken;\nstatic void observe_set_handler(xpc_connection_t connection,xpc_handler_t handler){\n    observedSetters++;\n    const struct BlockPrefix *prefix=(__bridge const void *)handler;\n    Dl_info info={0};\n    if(handler && dladdr((const void *)prefix->invoke,&info)){invokeResolved++;if(info.dli_fname && !strcmp(info.dli_fname,\"/System/Library/PrivateFrameworks/PreviewsServices.framework/Versions/A/PreviewsServices\")){invokeServices++;if((uintptr_t)prefix->invoke-(uintptr_t)info.dli_fbase==0x71f0)invokeOffsetMatch++;}}\n    if(!handler || !dladdr((const void *)prefix->invoke,&info) || !info.dli_fname || strcmp(info.dli_fname,\"/System/Library/PrivateFrameworks/PreviewsServices.framework/Versions/A/PreviewsServices\") || (uintptr_t)prefix->invoke-(uintptr_t)info.dli_fbase!=0x71f0){\n        xpc_connection_set_event_handler(connection,handler);return;\n    }\n    assert(!hooks);hooks++;ingress=dispatch_semaphore_create(0);\n    savedNative=[handler copy];\n    OwnedIngressToken *token=[[OwnedIngressToken alloc]init];weakToken=token;observerFD=token.fd;\n    BOOL suppress=getenv(\"OWNED_INGRESS_SUPPRESS\")!=NULL;\n    xpc_connection_set_event_handler(connection,^(xpc_object_t event){\n        assert(token.fd>=0);\n        if(xpc_get_type(event)==XPC_TYPE_DICTIONARY)sdkDicts++;\n        else if(xpc_get_type(event)==XPC_TYPE_ERROR)sdkErrors++;\n        if(!suppress){forwarded++;handler(event);returned++;}\n        dispatch_semaphore_signal(ingress);\n    });\n}\n__attribute__((used)) static const struct {const void *replacement;const void *original;} interpose\n__attribute__((section(\"__DATA,__interpose\")))={(const void *)observe_set_handler,(const void *)xpc_connection_set_event_handler};\nunsigned owned_ingress_hooks(void){return hooks;}\nunsigned owned_ingress_send(void){\n    if(dispatch_semaphore_wait(accepted,dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC)))return 0;\n    dispatch_sync(queue,^{xpc_object_t message=xpc_dictionary_create(NULL,NULL,0);xpc_dictionary_set_string(message,\"ownedMarker\",\"native-nil-receiver\");xpc_connection_send_message(remote,message);});return 1;\n}\nunsigned owned_ingress_cancel_peer(void){dispatch_sync(queue,^{assert(remote);xpc_connection_cancel(remote);});return 1;}\nunsigned owned_ingress_wait(void){return dispatch_semaphore_wait(ingress,dispatch_time(DISPATCH_TIME_NOW,2*NSEC_PER_SEC))==0;}\nNSDictionary *owned_ingress_stats(void){\n    __block NSDictionary *r;dispatch_sync(queue,^{r=@{@\"setters_observed\":@(observedSetters),@\"invoke_resolved\":@(invokeResolved),@\"invoke_services\":@(invokeServices),@\"invoke_offset_matches\":@(invokeOffsetMatch),@\"hooks\":@(hooks),@\"sdk_dictionaries\":@(sdkDicts),@\"sdk_errors\":@(sdkErrors),@\"native_forwarded\":@(forwarded),@\"native_returned\":@(returned),@\"late_direct_calls\":@(lateCalls),@\"observer_weak_live\":@(weakToken!=nil),@\"fd_live\":@(observerFD>=0&&fcntl(observerFD,F_GETFD)!=-1),@\"observer_deinits\":@(deinits),@\"fd_closes\":@(closes)};});return r;\n}\nvoid owned_ingress_late(void){assert(savedNative);xpc_object_t message=xpc_dictionary_create(NULL,NULL,0);xpc_dictionary_set_bool(message,\"ownedLate\",true);savedNative(message);lateCalls++;savedNative=nil;}\nunsigned owned_ingress_observer_released(void){\n    savedNative=nil;\n    for(unsigned i=0;i<200;i++){if(!weakToken)break;usleep(10000);}\n    errno=0;return !weakToken&&deinits==1&&closes==1&&fcntl(observerFD,F_GETFD)==-1&&errno==EBADF;\n}\n"
+      }
+    },
+    {
+      "case": "interpose-typed",
+      "result": {
+        "state": "failed",
+        "image_sha256": {
+          "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+          "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+          "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+          "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+        },
+        "native_transport_invoked": false,
+        "source_sha256": {
+          "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+          "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+          "tools/re/native-canvas-ingress/transport.swift": "cdc2e2d751ead02e34d0e81a7d9f2b77db149707103157fbb5c36fef9187db79",
+          "tools/re/native-canvas-ingress/main.swift": "3f21ee4e4584bedb50754deb74925af956d7768a39454ff032f29b02a179fc1c",
+          "tools/re/native-canvas-ingress/peer.m": "daa46d15ff35d075e2cddcef32e520f06dddda0f522389f7bf0141f45ca61418",
+          "tools/re/native-canvas-ingress/bridge.s": "264695131da96b5c2820639b0e53e6f37c9f26d27236fbf9b35ed81c4f3ffb4c",
+          "tools/re/native-canvas-ingress/bridge.h": "adb418109300eb7a425e33243c5b57ca02c4c98a01f4d0366f0989ea71ea86be",
+          "tools/re/native-canvas-ingress/run.py": "ecafe57b9000a6f6fc556b713944f5b34479ead5db1d62c502200e5de889e884",
+          "tools/re/native-canvas-ingress/README.md": "4a8a8509fa1085b283bea07010d8d2ef1a6cdfcadf6f88da68a62a597389b26e",
+          "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+          "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+          "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+          "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+          "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+          "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+          "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+          "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+        },
+        "controller_lock_acquired": true,
+        "current_source_interface": {
+          "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+          "services_unslid_base": "0x2a3aa3000",
+          "cache_file_count": 84,
+          "current_reader_bounds": {
+            "files": 128,
+            "mappings_per_file": 64,
+            "read_bytes": 4194304
+          },
+          "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+          "ranges": [
+            {
+              "name": "class-metadata",
+              "offset": "0x9a2c",
+              "bytes": 36,
+              "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+            },
+            {
+              "name": "raw-initializer",
+              "offset": "0xaca4",
+              "bytes": 260,
+              "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+            },
+            {
+              "name": "ordinary-allocation-window",
+              "offset": "0xae8c",
+              "bytes": 44,
+              "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+            },
+            {
+              "name": "outer-forwarders",
+              "offset": "0x359c",
+              "bytes": 272,
+              "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+            },
+            {
+              "name": "activate-wrapper",
+              "offset": "0x50b8",
+              "bytes": 52,
+              "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+            },
+            {
+              "name": "send-oneway",
+              "offset": "0x50ec",
+              "bytes": 640,
+              "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+            },
+            {
+              "name": "invalidate",
+              "offset": "0x4df4",
+              "bytes": 708,
+              "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+            }
+          ],
+          "bindings": [
+            {
+              "call": "0xacf0",
+              "export": "_swift_allocObject",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad00",
+              "export": "_swift_weakInit",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad60",
+              "export": "__Block_copy",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0xad70",
+              "export": "_swift_unknownObjectRetain",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad78",
+              "export": "_swift_release",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad84",
+              "export": "_xpc_connection_set_event_handler",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            },
+            {
+              "call": "0xad8c",
+              "export": "__Block_release",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0x9a40",
+              "export": "_objc_opt_self",
+              "image": "/usr/lib/libobjc.A.dylib",
+              "uuid": "1ff743de675d30f982eca3b6801513d7"
+            },
+            {
+              "call": "0x5320",
+              "export": "_xpc_connection_send_message",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            }
+          ],
+          "runtime_slots": [
+            {
+              "instruction": "0x50d4",
+              "slot_relative_to_image": "0x34604668",
+              "expected_export": "xpc_connection_activate",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            },
+            {
+              "instruction": "0x505c",
+              "slot_relative_to_image": "0x34604670",
+              "expected_export": "xpc_connection_cancel",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            }
+          ],
+          "source_only": true,
+          "ordinary_service_factory_invoked": false,
+          "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+        },
+        "sdk": "27.2",
+        "deployment_target": "arm64-apple-macos27.0",
+        "fixture_sha256": {
+          "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+          "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+        },
+        "forward": {
+          "pid": 31789,
+          "returncode": 65,
+          "stdout": "{\"class_size\":112,\"event\":\"native-initialized\",\"real_raw_constructor\":true,\"uv_dictionary_initializer_offset\":6332}\n{\"event\":\"native-activated\"}\n{\"event\":\"observer-admission-failed\",\"stats\":{\"fd_closes\":0,\"fd_live\":0,\"hooks\":0,\"invoke_offset_matches\":0,\"invoke_resolved\":0,\"invoke_services\":0,\"late_direct_calls\":0,\"native_forwarded\":0,\"native_returned\":0,\"observer_deinits\":0,\"observer_weak_live\":0,\"sdk_dictionaries\":0,\"sdk_errors\":0,\"setters_observed\":0}}\n{\"event\":\"native-cleaned\",\"native_object_weak_zero\":true,\"sdk_cancel_calls\":2}\n",
+          "stderr": "",
+          "owned_child_waited": true
+        },
+        "error": "",
+        "cleanup": {}
+      },
+      "frozen_changed_sources": {}
+    },
+    {
+      "case": "debugger-no-bootstrap",
+      "result": {
+        "state": "failed",
+        "image_sha256": {
+          "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+          "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+          "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+          "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+        },
+        "native_transport_invoked": false,
+        "source_sha256": {
+          "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+          "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+          "tools/re/native-canvas-ingress-debugger/transport.swift": "cdc2e2d751ead02e34d0e81a7d9f2b77db149707103157fbb5c36fef9187db79",
+          "tools/re/native-canvas-ingress-debugger/main.swift": "250fc031273319786f2b4fcce9aecd9d25db6433aebee1137537e3e4604eb43a",
+          "tools/re/native-canvas-ingress-debugger/peer.m": "6d090c4097cea529668c36d8768bfbfd2bc9c9ddb9ab9ddb33202440934e5e47",
+          "tools/re/native-canvas-ingress-debugger/bridge.s": "00b9d2cafc2bafe782b50b0388b3a7dc34646c70e5b0950c2b9235c56b614e7d",
+          "tools/re/native-canvas-ingress-debugger/bridge.h": "7e34e24041d5a019b0f570adf3f3130eb4b5a85ebfbb25f0cf67b4ed24ef1f26",
+          "tools/re/native-canvas-ingress-debugger/observer.py": "aa60b7b8d0043495623e0b3ead1dd436a1210f96d615ef41ab241383efbf35b4",
+          "tools/re/native-canvas-ingress-debugger/run.py": "d6cbe8f321e26c3a7744161083423291c27be7159fbb338112bf9a3003bc0511",
+          "tools/re/native-canvas-ingress-debugger/README.md": "2f36e4eb50768f28d1461bb3abba3f97f718977d27a4846172a1ae5f0a348a8d",
+          "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+          "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+          "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+          "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+          "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+          "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+          "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+          "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+        },
+        "controller_lock_acquired": true,
+        "current_source_interface": {
+          "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+          "services_unslid_base": "0x2a3aa3000",
+          "cache_file_count": 84,
+          "current_reader_bounds": {
+            "files": 128,
+            "mappings_per_file": 64,
+            "read_bytes": 4194304
+          },
+          "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+          "ranges": [
+            {
+              "name": "class-metadata",
+              "offset": "0x9a2c",
+              "bytes": 36,
+              "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+            },
+            {
+              "name": "raw-initializer",
+              "offset": "0xaca4",
+              "bytes": 260,
+              "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+            },
+            {
+              "name": "ordinary-allocation-window",
+              "offset": "0xae8c",
+              "bytes": 44,
+              "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+            },
+            {
+              "name": "outer-forwarders",
+              "offset": "0x359c",
+              "bytes": 272,
+              "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+            },
+            {
+              "name": "activate-wrapper",
+              "offset": "0x50b8",
+              "bytes": 52,
+              "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+            },
+            {
+              "name": "send-oneway",
+              "offset": "0x50ec",
+              "bytes": 640,
+              "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+            },
+            {
+              "name": "invalidate",
+              "offset": "0x4df4",
+              "bytes": 708,
+              "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+            }
+          ],
+          "bindings": [
+            {
+              "call": "0xacf0",
+              "export": "_swift_allocObject",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad00",
+              "export": "_swift_weakInit",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad60",
+              "export": "__Block_copy",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0xad70",
+              "export": "_swift_unknownObjectRetain",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad78",
+              "export": "_swift_release",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad84",
+              "export": "_xpc_connection_set_event_handler",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            },
+            {
+              "call": "0xad8c",
+              "export": "__Block_release",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0x9a40",
+              "export": "_objc_opt_self",
+              "image": "/usr/lib/libobjc.A.dylib",
+              "uuid": "1ff743de675d30f982eca3b6801513d7"
+            },
+            {
+              "call": "0x5320",
+              "export": "_xpc_connection_send_message",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            }
+          ],
+          "runtime_slots": [
+            {
+              "instruction": "0x50d4",
+              "slot_relative_to_image": "0x34604668",
+              "expected_export": "xpc_connection_activate",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            },
+            {
+              "instruction": "0x505c",
+              "slot_relative_to_image": "0x34604670",
+              "expected_export": "xpc_connection_cancel",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            }
+          ],
+          "source_only": true,
+          "ordinary_service_factory_invoked": false,
+          "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+        },
+        "sdk": "27.2",
+        "deployment_target": "arm64-apple-macos27.0",
+        "fixture_sha256": {
+          "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+          "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+        },
+        "ingress": {
+          "events": [],
+          "ready": false,
+          "error": null,
+          "pid": 33578,
+          "process_state_before_finish": 10,
+          "exit_status": 65
+        },
+        "error": "",
+        "cleanup": {}
+      },
+      "frozen_changed_sources": {
+        "failed-main.swift": "import Foundation\nimport Darwin\n@main struct NativeIngressDebuggerMain {\n    static func main() {\n        alarm(12)\n        require(CommandLine.arguments.count==2,\"declared profile\")\n        let profile=CommandLine.arguments[1]\n        let bindings=qualifyServices(profile==\"bad-uuid\")\n        require(profile==\"ingress\",\"declared ingress profile\")\n        let transport=OwnedNativeTransport(bindings)\n        require(owned_debug_connect()==1,\"owned accepted endpoint\")\n        owned_debug_ready()\n        owned_debug_mark(1)\n        require(owned_debug_send()==1 && owned_debug_wait(1)==1,\"observed private dictionary entry\")\n        owned_debug_barrier()\n        emit([\"event\":\"dictionary-callback-queue-barrier\"])\n        owned_debug_mark(2)\n        require(owned_debug_cancel_peer()==1 && owned_debug_wait(2)==1,\"observed private error entry\")\n        owned_debug_barrier()\n        emit([\"event\":\"error-callback-queue-barrier\"])\n        owned_debug_mark(3)\n        transport.close()\n        alarm(0)\n        emit([\"event\":\"completed\",\"native_receiver_stays_nil\":true,\"native_receiver_delivery_verified\":false,\"swiftui_rendering_verified\":false])\n    }\n}\n",
+        "failed-observer.py": "\"\"\"LLDB observer for one exact owned helper. No user attach or private calls.\"\"\"\nimport json\nimport os\nfrom pathlib import Path\nimport lldb\nTRACE = {'events': [], 'ready': False, 'error': None}\nKINDS = {}\n\ndef ready(frame, location, internal):\n    try:\n        target = frame.GetThread().GetProcess().GetTarget()\n        expected = Path(os.environ['OWNED_INGRESS_EXECUTABLE']).resolve()\n        assert Path(target.GetExecutable().GetPath()).resolve() == expected\n        process = target.GetProcess()\n        TRACE['pid'] = process.GetProcessID()\n        paths = ['/System/Library/PrivateFrameworks/PreviewsServices.framework/Versions/A/PreviewsServices']\n        modules = [m for m in target.module_iter() if m.GetFileSpec().GetPath() in paths]\n        assert len(modules) == 1\n        module = modules[0]\n        uuid = module.GetUUIDString().replace('-', '').lower()\n        assert uuid == '72aa1cfd473a3cb8beaa1e3b28096636'\n        base = module.GetObjectFileHeaderAddress().GetLoadAddress(target)\n        assert 0 < base < (1 << 63)\n        for kind, offset in [('block-entry', 0x71f0), ('swift-entry', 0x7274)]:\n            bp = target.BreakpointCreateByAddress(base + offset)\n            assert bp.IsValid() and bp.GetNumLocations() == 1\n            KINDS[bp.GetID()] = (kind, offset)\n            bp.SetScriptCallbackFunction(__name__ + '.entry')\n        TRACE.update(ready=True, services_uuid=uuid)\n        return False\n    except Exception as error:\n        TRACE['error'] = 'ready: ' + repr(error)\n        return True\n\ndef entry(frame, location, internal):\n    try:\n        target = frame.GetThread().GetProcess().GetTarget()\n        kind, offset = KINDS[location.GetBreakpoint().GetID()]\n        value = target.FindFirstGlobalVariable('owned_debug_phase')\n        assert value.IsValid()\n        phase = value.GetValueAsUnsigned()\n        row = dict(kind=kind, phase=phase, offset=offset)\n        TRACE['events'].append(row)\n        if kind == 'swift-entry':\n            expression = '((const char *(*)(void *))xpc_type_get_name)(((void *(*)(void *))xpc_get_type)((void *)$x0))'\n            options = lldb.SBExpressionOptions()\n            options.SetLanguage(lldb.eLanguageTypeC)\n            options.SetIgnoreBreakpoints(True)\n            options.SetUnwindOnError(True)\n            options.SetTimeoutInMicroSeconds(500000)\n            result = frame.EvaluateExpression(expression, options)\n            assert result.GetError().Success(), result.GetError().GetCString()\n            summary = result.GetSummary()\n            assert summary is not None\n            name = json.loads(summary)\n            row['public_xpc_type'] = name\n            if phase in (1, 2):\n                assert name == ('dictionary' if phase == 1 else 'error')\n                Path(os.environ['OWNED_INGRESS_DIRECTORY'], 'phase' + str(phase)).write_text('native-entry-observed\\n')\n        return False\n    except Exception as error:\n        TRACE['error'] = 'entry: ' + repr(error)\n        return True\n\ndef finish(debugger):\n    process = debugger.GetSelectedTarget().GetProcess()\n    TRACE['pid'] = process.GetProcessID()\n    TRACE['process_state_before_finish'] = process.GetState()\n    if process.GetState() != lldb.eStateExited:\n        TRACE['owned_kill_error'] = process.Kill().GetCString()\n    TRACE['exit_status'] = process.GetExitStatus()\n    Path(os.environ['OWNED_INGRESS_DIRECTORY'], 'debugger-trace.json').write_text(json.dumps(TRACE, indent=2) + '\\n')\n\ndef __lldb_init_module(debugger, internal):\n    target = debugger.GetSelectedTarget()\n    expected = Path(os.environ['OWNED_INGRESS_EXECUTABLE']).resolve()\n    assert Path(target.GetExecutable().GetPath()).resolve() == expected\n    bp = target.BreakpointCreateByName('owned_debug_ready')\n    assert bp.IsValid() and bp.GetNumLocations() == 1\n    bp.SetScriptCallbackFunction(__name__ + '.ready')\n"
+      },
+      "debugger_stdout_utf8": "(lldb) target create \"/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205/native-ingress-debugger\"\nCurrent executable set to '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205/native-ingress-debugger' (arm64).\n(lldb) settings set -- target.run-args  \"ingress\"\n(lldb) command source -s 0 '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205/ingress/commands.txt'\nExecuting commands in '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205/ingress/commands.txt'.\n(lldb) command script import /Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\n(lldb) run\n{\"class_size\":112,\"event\":\"native-initialized\",\"real_raw_constructor\":true,\"uv_dictionary_initializer_offset\":6332}\r\n{\"event\":\"native-activated\"}\r\n{\"event\":\"rejected\",\"reason\":\"owned accepted endpoint\"}\r\nProcess 33578 launched: '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205/native-ingress-debugger' (arm64)\nProcess 33578 exited with status = 65 (0x00000041)\n(lldb) script observer.finish(lldb.debugger)\n"
+    },
+    {
+      "case": "debugger-bootstrap-no-observer",
+      "result": {
+        "state": "failed",
+        "image_sha256": {
+          "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+          "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+          "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+          "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+        },
+        "native_transport_invoked": false,
+        "source_sha256": {
+          "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+          "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+          "tools/re/native-canvas-ingress-debugger/transport.swift": "cdc2e2d751ead02e34d0e81a7d9f2b77db149707103157fbb5c36fef9187db79",
+          "tools/re/native-canvas-ingress-debugger/main.swift": "9a93007f40977341698af0b1119459109fe677cf3bfd0e0342fe14df4aa0f9b6",
+          "tools/re/native-canvas-ingress-debugger/peer.m": "6d090c4097cea529668c36d8768bfbfd2bc9c9ddb9ab9ddb33202440934e5e47",
+          "tools/re/native-canvas-ingress-debugger/bridge.s": "00b9d2cafc2bafe782b50b0388b3a7dc34646c70e5b0950c2b9235c56b614e7d",
+          "tools/re/native-canvas-ingress-debugger/bridge.h": "7e34e24041d5a019b0f570adf3f3130eb4b5a85ebfbb25f0cf67b4ed24ef1f26",
+          "tools/re/native-canvas-ingress-debugger/observer.py": "aa60b7b8d0043495623e0b3ead1dd436a1210f96d615ef41ab241383efbf35b4",
+          "tools/re/native-canvas-ingress-debugger/run.py": "d6cbe8f321e26c3a7744161083423291c27be7159fbb338112bf9a3003bc0511",
+          "tools/re/native-canvas-ingress-debugger/README.md": "2f36e4eb50768f28d1461bb3abba3f97f718977d27a4846172a1ae5f0a348a8d",
+          "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+          "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+          "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+          "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+          "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+          "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+          "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+          "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+        },
+        "controller_lock_acquired": true,
+        "current_source_interface": {
+          "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+          "services_unslid_base": "0x2a3aa3000",
+          "cache_file_count": 84,
+          "current_reader_bounds": {
+            "files": 128,
+            "mappings_per_file": 64,
+            "read_bytes": 4194304
+          },
+          "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+          "ranges": [
+            {
+              "name": "class-metadata",
+              "offset": "0x9a2c",
+              "bytes": 36,
+              "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+            },
+            {
+              "name": "raw-initializer",
+              "offset": "0xaca4",
+              "bytes": 260,
+              "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+            },
+            {
+              "name": "ordinary-allocation-window",
+              "offset": "0xae8c",
+              "bytes": 44,
+              "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+            },
+            {
+              "name": "outer-forwarders",
+              "offset": "0x359c",
+              "bytes": 272,
+              "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+            },
+            {
+              "name": "activate-wrapper",
+              "offset": "0x50b8",
+              "bytes": 52,
+              "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+            },
+            {
+              "name": "send-oneway",
+              "offset": "0x50ec",
+              "bytes": 640,
+              "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+            },
+            {
+              "name": "invalidate",
+              "offset": "0x4df4",
+              "bytes": 708,
+              "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+            }
+          ],
+          "bindings": [
+            {
+              "call": "0xacf0",
+              "export": "_swift_allocObject",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad00",
+              "export": "_swift_weakInit",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad60",
+              "export": "__Block_copy",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0xad70",
+              "export": "_swift_unknownObjectRetain",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad78",
+              "export": "_swift_release",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad84",
+              "export": "_xpc_connection_set_event_handler",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            },
+            {
+              "call": "0xad8c",
+              "export": "__Block_release",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0x9a40",
+              "export": "_objc_opt_self",
+              "image": "/usr/lib/libobjc.A.dylib",
+              "uuid": "1ff743de675d30f982eca3b6801513d7"
+            },
+            {
+              "call": "0x5320",
+              "export": "_xpc_connection_send_message",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            }
+          ],
+          "runtime_slots": [
+            {
+              "instruction": "0x50d4",
+              "slot_relative_to_image": "0x34604668",
+              "expected_export": "xpc_connection_activate",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            },
+            {
+              "instruction": "0x505c",
+              "slot_relative_to_image": "0x34604670",
+              "expected_export": "xpc_connection_cancel",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            }
+          ],
+          "source_only": true,
+          "ordinary_service_factory_invoked": false,
+          "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+        },
+        "sdk": "27.2",
+        "deployment_target": "arm64-apple-macos27.0",
+        "fixture_sha256": {
+          "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+          "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+        },
+        "ingress": {
+          "events": [],
+          "ready": false,
+          "error": null,
+          "pid": 34029,
+          "process_state_before_finish": 10,
+          "exit_status": 65
+        },
+        "error": "",
+        "cleanup": {}
+      },
+      "frozen_changed_sources": {
+        "failed-main.swift": "import Foundation\nimport Darwin\n@main struct NativeIngressDebuggerMain {\n    static func main() {\n        alarm(12)\n        require(CommandLine.arguments.count==2,\"declared profile\")\n        let profile=CommandLine.arguments[1]\n        let bindings=qualifyServices(profile==\"bad-uuid\")\n        require(profile==\"ingress\",\"declared ingress profile\")\n        let transport=OwnedNativeTransport(bindings)\n        transport.send([\"ownedKick\":Int32(1)])\n        let peer=owned_frame_peer_read()!\n        require(!(peer[\"timed_out\"] as! NSNumber).boolValue && (peer[\"dictionaries\"] as! Int)==1,\"owned bootstrap dictionary receipt\")\n        require(owned_debug_connect()==1,\"owned accepted endpoint\")\n        owned_debug_ready()\n        owned_debug_mark(1)\n        require(owned_debug_send()==1 && owned_debug_wait(1)==1,\"observed private dictionary entry\")\n        owned_debug_barrier()\n        emit([\"event\":\"dictionary-callback-queue-barrier\"])\n        owned_debug_mark(2)\n        require(owned_debug_cancel_peer()==1 && owned_debug_wait(2)==1,\"observed private error entry\")\n        owned_debug_barrier()\n        emit([\"event\":\"error-callback-queue-barrier\"])\n        owned_debug_mark(3)\n        transport.close()\n        alarm(0)\n        emit([\"event\":\"completed\",\"native_receiver_stays_nil\":true,\"native_receiver_delivery_verified\":false,\"swiftui_rendering_verified\":false])\n    }\n}\n",
+        "failed-observer.py": "\"\"\"LLDB observer for one exact owned helper. No user attach or private calls.\"\"\"\nimport json\nimport os\nfrom pathlib import Path\nimport lldb\nTRACE = {'events': [], 'ready': False, 'error': None}\nKINDS = {}\n\ndef ready(frame, location, internal):\n    try:\n        target = frame.GetThread().GetProcess().GetTarget()\n        expected = Path(os.environ['OWNED_INGRESS_EXECUTABLE']).resolve()\n        assert Path(target.GetExecutable().GetPath()).resolve() == expected\n        process = target.GetProcess()\n        TRACE['pid'] = process.GetProcessID()\n        paths = ['/System/Library/PrivateFrameworks/PreviewsServices.framework/Versions/A/PreviewsServices']\n        modules = [m for m in target.module_iter() if m.GetFileSpec().GetPath() in paths]\n        assert len(modules) == 1\n        module = modules[0]\n        uuid = module.GetUUIDString().replace('-', '').lower()\n        assert uuid == '72aa1cfd473a3cb8beaa1e3b28096636'\n        base = module.GetObjectFileHeaderAddress().GetLoadAddress(target)\n        assert 0 < base < (1 << 63)\n        for kind, offset in [('block-entry', 0x71f0), ('swift-entry', 0x7274)]:\n            bp = target.BreakpointCreateByAddress(base + offset)\n            assert bp.IsValid() and bp.GetNumLocations() == 1\n            KINDS[bp.GetID()] = (kind, offset)\n            bp.SetScriptCallbackFunction(__name__ + '.entry')\n        TRACE.update(ready=True, services_uuid=uuid)\n        return False\n    except Exception as error:\n        TRACE['error'] = 'ready: ' + repr(error)\n        return True\n\ndef entry(frame, location, internal):\n    try:\n        target = frame.GetThread().GetProcess().GetTarget()\n        kind, offset = KINDS[location.GetBreakpoint().GetID()]\n        value = target.FindFirstGlobalVariable('owned_debug_phase')\n        assert value.IsValid()\n        phase = value.GetValueAsUnsigned()\n        row = dict(kind=kind, phase=phase, offset=offset)\n        TRACE['events'].append(row)\n        if kind == 'swift-entry':\n            expression = '((const char *(*)(void *))xpc_type_get_name)(((void *(*)(void *))xpc_get_type)((void *)$x0))'\n            options = lldb.SBExpressionOptions()\n            options.SetLanguage(lldb.eLanguageTypeC)\n            options.SetIgnoreBreakpoints(True)\n            options.SetUnwindOnError(True)\n            options.SetTimeoutInMicroSeconds(500000)\n            result = frame.EvaluateExpression(expression, options)\n            assert result.GetError().Success(), result.GetError().GetCString()\n            summary = result.GetSummary()\n            assert summary is not None\n            name = json.loads(summary)\n            row['public_xpc_type'] = name\n            if phase in (1, 2):\n                assert name == ('dictionary' if phase == 1 else 'error')\n                Path(os.environ['OWNED_INGRESS_DIRECTORY'], 'phase' + str(phase)).write_text('native-entry-observed\\n')\n        return False\n    except Exception as error:\n        TRACE['error'] = 'entry: ' + repr(error)\n        return True\n\ndef finish(debugger):\n    process = debugger.GetSelectedTarget().GetProcess()\n    TRACE['pid'] = process.GetProcessID()\n    TRACE['process_state_before_finish'] = process.GetState()\n    if process.GetState() != lldb.eStateExited:\n        TRACE['owned_kill_error'] = process.Kill().GetCString()\n    TRACE['exit_status'] = process.GetExitStatus()\n    Path(os.environ['OWNED_INGRESS_DIRECTORY'], 'debugger-trace.json').write_text(json.dumps(TRACE, indent=2) + '\\n')\n\ndef __lldb_init_module(debugger, internal):\n    target = debugger.GetSelectedTarget()\n    expected = Path(os.environ['OWNED_INGRESS_EXECUTABLE']).resolve()\n    assert Path(target.GetExecutable().GetPath()).resolve() == expected\n    bp = target.BreakpointCreateByName('owned_debug_ready')\n    assert bp.IsValid() and bp.GetNumLocations() == 1\n    bp.SetScriptCallbackFunction(__name__ + '.ready')\n",
+        "failed-peer.m": "#import <Foundation/Foundation.h>\n#import <objc/runtime.h>\n#import <xpc/xpc.h>\n#include <unistd.h>\n#include <assert.h>\nstatic xpc_connection_t listener,client,remote;\nstatic dispatch_queue_t queue;\nstatic dispatch_semaphore_t received;\nstatic dispatch_semaphore_t accepted;\nstatic NSData *data;\nstatic unsigned peers,dictionaries,identity;\nvoid *owned_frame_peer_create(void) {\n    queue=dispatch_queue_create(\"org.xclibre.owned-frame-peer\",DISPATCH_QUEUE_SERIAL);\n    received=dispatch_semaphore_create(0);accepted=dispatch_semaphore_create(0);\n    listener=xpc_connection_create(NULL,queue);if(!listener)return NULL;\n    xpc_connection_set_event_handler(listener,^(xpc_object_t event){\n        if(xpc_get_type(event)!=XPC_TYPE_CONNECTION)return;\n        remote=event;peers++;\n        xpc_connection_set_event_handler(remote,^(xpc_object_t message){\n            if(xpc_get_type(message)!=XPC_TYPE_DICTIONARY)return;\n            dictionaries++;identity=xpc_connection_get_pid(remote)==getpid();\n            size_t n=0;const void *b=xpc_dictionary_get_data(message,\"data\",&n);\n            data=b?[NSData dataWithBytes:b length:n]:nil;\n            dispatch_semaphore_signal(received);\n        });\n        xpc_connection_activate(remote);dispatch_semaphore_signal(accepted);\n    });\n    xpc_connection_activate(listener);\n    xpc_endpoint_t endpoint=xpc_endpoint_create(listener);\n    client=xpc_connection_create_from_endpoint(endpoint);if(!client)return NULL;\n    xpc_connection_set_target_queue(client,queue);\n    return (__bridge_retained void *)client;\n}\nunsigned long owned_class_size(const void *p){return class_getInstanceSize((__bridge Class)p);}\nunsigned long owned_object_size(const void *p){return class_getInstanceSize(object_getClass((__bridge id)p));}\nunsigned owned_frame_uv_qualify(void){\n    Class c=NSClassFromString(@\"UVPropertyList\");Method m=class_getInstanceMethod(c,NSSelectorFromString(@\"initWithDictionary:\"));\n    if(!m||method_getNumberOfArguments(m)!=3)return 0;\n    char ret[32],arg[32];method_getReturnType(m,ret,sizeof(ret));method_getArgumentType(m,2,arg,sizeof(arg));\n    return !strcmp(ret,\"@\")&&!strcmp(arg,\"@\");\n}\nvoid *owned_frame_uv_initializer(void){return (void *)method_getImplementation(class_getInstanceMethod(NSClassFromString(@\"UVPropertyList\"),NSSelectorFromString(@\"initWithDictionary:\")));}\nvoid *owned_frame_uv_create(NSDictionary *input){\n    if(!owned_frame_uv_qualify())return NULL;\n    id object=[NSClassFromString(@\"UVPropertyList\") alloc];SEL sel=NSSelectorFromString(@\"initWithDictionary:\");\n    NSInvocation *call=[NSInvocation invocationWithMethodSignature:[object methodSignatureForSelector:sel]];\n    call.target=object;call.selector=sel;[call setArgument:&input atIndex:2];[call invoke];\n    __unsafe_unretained id value=nil;[call getReturnValue:&value];return (__bridge_retained void *)value;\n}\nvoid owned_frame_obj_release(const void *p){if(p)CFBridgingRelease(p);}\nNSDictionary *owned_frame_peer_read(void){\n    long timed=dispatch_semaphore_wait(received,dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC));\n    __block NSDictionary *result;\n    dispatch_sync(queue,^{result=@{@\"timed_out\":@(timed!=0),@\"peers\":@(peers),@\"dictionaries\":@(dictionaries),@\"same_process\":@(identity),@\"data\":data?:[NSData data]};});\n    return result;\n}\nunsigned owned_frame_peer_close(void){\n    __block unsigned calls=0;\n    dispatch_sync(queue,^{\n        if(client){xpc_connection_cancel(client);client=nil;calls++;}\n        if(remote){xpc_connection_cancel(remote);remote=nil;calls++;}\n        if(listener){xpc_connection_cancel(listener);listener=nil;calls++;}\n    });\n    return calls;\n}\n\n#include <stdio.h>\n#include <fcntl.h>\nvolatile unsigned owned_debug_phase;\n__attribute__((noinline)) void owned_debug_ready(void){__asm__ volatile(\"\");}\nvoid owned_debug_mark(unsigned phase){owned_debug_phase=phase;}\nunsigned owned_debug_connect(void){return dispatch_semaphore_wait(accepted,dispatch_time(DISPATCH_TIME_NOW,3*NSEC_PER_SEC))==0;}\nunsigned owned_debug_send(void){dispatch_sync(queue,^{xpc_object_t event=xpc_dictionary_create(NULL,NULL,0);xpc_dictionary_set_string(event,\"ownedMarker\",\"native-nil-receiver\");xpc_connection_send_message(remote,event);});return 1;}\nunsigned owned_debug_cancel_peer(void){dispatch_sync(queue,^{assert(remote);xpc_connection_cancel(remote);});return 1;}\nunsigned owned_debug_wait(unsigned phase){\n    char path[4096];const char *folder=getenv(\"OWNED_INGRESS_DIRECTORY\");if(!folder)return 0;\n    int n=snprintf(path,sizeof(path),\"%s/phase%u\",folder,phase);if(n<0||n>=sizeof(path))return 0;\n    for(unsigned i=0;i<300;i++){int fd=open(path,O_RDONLY|O_NOFOLLOW);if(fd>=0){close(fd);return 1;}usleep(10000);}return 0;\n}\nvoid owned_debug_barrier(void){dispatch_sync(queue,^{});}\n"
+      },
+      "debugger_stdout_utf8": "(lldb) target create \"/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-bootstrap/native-ingress-debugger\"\nCurrent executable set to '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-bootstrap/native-ingress-debugger' (arm64).\n(lldb) settings set -- target.run-args  \"ingress\"\n(lldb) command source -s 0 '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-bootstrap/ingress/commands.txt'\nExecuting commands in '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-bootstrap/ingress/commands.txt'.\n(lldb) command script import /Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\n(lldb) run\n{\"class_size\":112,\"event\":\"native-initialized\",\"real_raw_constructor\":true,\"uv_dictionary_initializer_offset\":6332}\r\n{\"event\":\"native-activated\"}\r\n{\"event\":\"native-send-returned\"}\r\n2026-12-04 23:34:23.455406-0800 native-ingress-debugger[34029:8027947] [uv] UVPropertyList XPC dictionary could not be serialized: UVPropertyList missing serialization\r\n{\"event\":\"rejected\",\"reason\":\"observed private dictionary entry\"}\r\nProcess 34029 launched: '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-bootstrap/native-ingress-debugger' (arm64)\nProcess 34029 exited with status = 65 (0x00000041)\n(lldb) script observer.finish(lldb.debugger)\n"
+    },
+    {
+      "case": "debugger-entry-no-observer",
+      "result": {
+        "state": "failed",
+        "image_sha256": {
+          "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+          "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+          "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+          "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+        },
+        "native_transport_invoked": false,
+        "source_sha256": {
+          "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+          "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+          "tools/re/native-canvas-ingress-debugger/transport.swift": "cdc2e2d751ead02e34d0e81a7d9f2b77db149707103157fbb5c36fef9187db79",
+          "tools/re/native-canvas-ingress-debugger/main.swift": "9a93007f40977341698af0b1119459109fe677cf3bfd0e0342fe14df4aa0f9b6",
+          "tools/re/native-canvas-ingress-debugger/peer.m": "c9a2870e83285918019c6878254e3dfd279edafea1b2b721ce663819be6ba5cb",
+          "tools/re/native-canvas-ingress-debugger/bridge.s": "00b9d2cafc2bafe782b50b0388b3a7dc34646c70e5b0950c2b9235c56b614e7d",
+          "tools/re/native-canvas-ingress-debugger/bridge.h": "7e34e24041d5a019b0f570adf3f3130eb4b5a85ebfbb25f0cf67b4ed24ef1f26",
+          "tools/re/native-canvas-ingress-debugger/observer.py": "8b532805df620f306497455329626003e8af1254cfb6d2116ba44fd8ec18bdf4",
+          "tools/re/native-canvas-ingress-debugger/run.py": "2a9b4ada647b6fc6399418bab1aff534f7bf1de38786d6424a56d9472fab75d0",
+          "tools/re/native-canvas-ingress-debugger/README.md": "2f36e4eb50768f28d1461bb3abba3f97f718977d27a4846172a1ae5f0a348a8d",
+          "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+          "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+          "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+          "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+          "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+          "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+          "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+          "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+        },
+        "controller_lock_acquired": true,
+        "current_source_interface": {
+          "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+          "services_unslid_base": "0x2a3aa3000",
+          "cache_file_count": 84,
+          "current_reader_bounds": {
+            "files": 128,
+            "mappings_per_file": 64,
+            "read_bytes": 4194304
+          },
+          "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+          "ranges": [
+            {
+              "name": "class-metadata",
+              "offset": "0x9a2c",
+              "bytes": 36,
+              "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+            },
+            {
+              "name": "raw-initializer",
+              "offset": "0xaca4",
+              "bytes": 260,
+              "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+            },
+            {
+              "name": "ordinary-allocation-window",
+              "offset": "0xae8c",
+              "bytes": 44,
+              "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+            },
+            {
+              "name": "outer-forwarders",
+              "offset": "0x359c",
+              "bytes": 272,
+              "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+            },
+            {
+              "name": "activate-wrapper",
+              "offset": "0x50b8",
+              "bytes": 52,
+              "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+            },
+            {
+              "name": "send-oneway",
+              "offset": "0x50ec",
+              "bytes": 640,
+              "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+            },
+            {
+              "name": "invalidate",
+              "offset": "0x4df4",
+              "bytes": 708,
+              "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+            }
+          ],
+          "bindings": [
+            {
+              "call": "0xacf0",
+              "export": "_swift_allocObject",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad00",
+              "export": "_swift_weakInit",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad60",
+              "export": "__Block_copy",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0xad70",
+              "export": "_swift_unknownObjectRetain",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad78",
+              "export": "_swift_release",
+              "image": "/usr/lib/swift/libswiftCore.dylib",
+              "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+            },
+            {
+              "call": "0xad84",
+              "export": "_xpc_connection_set_event_handler",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            },
+            {
+              "call": "0xad8c",
+              "export": "__Block_release",
+              "image": "/usr/lib/system/libsystem_blocks.dylib",
+              "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+            },
+            {
+              "call": "0x9a40",
+              "export": "_objc_opt_self",
+              "image": "/usr/lib/libobjc.A.dylib",
+              "uuid": "1ff743de675d30f982eca3b6801513d7"
+            },
+            {
+              "call": "0x5320",
+              "export": "_xpc_connection_send_message",
+              "image": "/usr/lib/system/libxpc.dylib",
+              "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+            }
+          ],
+          "runtime_slots": [
+            {
+              "instruction": "0x50d4",
+              "slot_relative_to_image": "0x34604668",
+              "expected_export": "xpc_connection_activate",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            },
+            {
+              "instruction": "0x505c",
+              "slot_relative_to_image": "0x34604670",
+              "expected_export": "xpc_connection_cancel",
+              "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+            }
+          ],
+          "source_only": true,
+          "ordinary_service_factory_invoked": false,
+          "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+        },
+        "sdk": "27.2",
+        "deployment_target": "arm64-apple-macos27.0",
+        "fixture_sha256": {
+          "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+          "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+        },
+        "ingress": {
+          "events": [],
+          "ready": false,
+          "error": null,
+          "pid": 35012,
+          "process_state_before_finish": 10,
+          "breakpoints": [],
+          "exit_status": 65
+        },
+        "error": "",
+        "cleanup": {}
+      },
+      "frozen_changed_sources": {
+        "failed-observer.py": "\"\"\"LLDB observer for one exact owned helper. No user attach or private calls.\"\"\"\nimport json\nimport os\nfrom pathlib import Path\nimport lldb\nTRACE = {'events': [], 'ready': False, 'error': None}\nKINDS = {}\n\ndef ready(frame, location, internal):\n    try:\n        target = frame.GetThread().GetProcess().GetTarget()\n        expected = Path(os.environ['OWNED_INGRESS_EXECUTABLE']).resolve()\n        assert Path(target.GetExecutable().GetPath()).resolve() == expected\n        process = target.GetProcess()\n        TRACE['pid'] = process.GetProcessID()\n        paths = ['/System/Library/PrivateFrameworks/PreviewsServices.framework/Versions/A/PreviewsServices']\n        modules = [m for m in target.module_iter() if m.GetFileSpec().GetPath() in paths]\n        assert len(modules) == 1\n        module = modules[0]\n        uuid = module.GetUUIDString().replace('-', '').lower()\n        assert uuid == '72aa1cfd473a3cb8beaa1e3b28096636'\n        base = module.GetObjectFileHeaderAddress().GetLoadAddress(target)\n        assert 0 < base < (1 << 63)\n        for kind, offset in [('block-entry', 0x71f0), ('swift-entry', 0x7274)]:\n            bp = target.BreakpointCreateByAddress(base + offset)\n            assert bp.IsValid() and bp.GetNumLocations() == 1\n            KINDS[bp.GetID()] = (kind, offset)\n            bp.SetScriptCallbackFunction(__name__ + '.entry')\n        TRACE.update(ready=True, services_uuid=uuid)\n        return False\n    except Exception as error:\n        TRACE['error'] = 'ready: ' + repr(error)\n        return True\n\ndef entry(frame, location, internal):\n    try:\n        target = frame.GetThread().GetProcess().GetTarget()\n        kind, offset = KINDS[location.GetBreakpoint().GetID()]\n        value = target.FindFirstGlobalVariable('owned_debug_phase')\n        assert value.IsValid()\n        phase = value.GetValueAsUnsigned()\n        row = dict(kind=kind, phase=phase, offset=offset)\n        TRACE['events'].append(row)\n        if kind == 'swift-entry':\n            expression = '((const char *(*)(void *))xpc_type_get_name)(((void *(*)(void *))xpc_get_type)((void *)$x0))'\n            options = lldb.SBExpressionOptions()\n            options.SetLanguage(lldb.eLanguageTypeC)\n            options.SetIgnoreBreakpoints(True)\n            options.SetUnwindOnError(True)\n            options.SetTimeoutInMicroSeconds(500000)\n            result = frame.EvaluateExpression(expression, options)\n            assert result.GetError().Success(), result.GetError().GetCString()\n            summary = result.GetSummary()\n            assert summary is not None\n            name = json.loads(summary)\n            row['public_xpc_type'] = name\n            if phase in (1, 2):\n                assert name == ('dictionary' if phase == 1 else 'error')\n                Path(os.environ['OWNED_INGRESS_DIRECTORY'], 'phase' + str(phase)).write_text('native-entry-observed\\n')\n        return False\n    except Exception as error:\n        TRACE['error'] = 'entry: ' + repr(error)\n        return True\n\ndef finish(debugger):\n    process = debugger.GetSelectedTarget().GetProcess()\n    TRACE['pid'] = process.GetProcessID()\n    TRACE['process_state_before_finish'] = process.GetState()\n    if process.GetState() != lldb.eStateExited:\n        TRACE['owned_kill_error'] = process.Kill().GetCString()\n    target=process.GetTarget()\n    TRACE['breakpoints']=[dict(id=b.GetID(),hits=b.GetHitCount(),locations=b.GetNumLocations()) for b in target.breakpoint_iter()]\n    TRACE['exit_status'] = process.GetExitStatus()\n    Path(os.environ['OWNED_INGRESS_DIRECTORY'], 'debugger-trace.json').write_text(json.dumps(TRACE, indent=2) + '\\n')\n\ndef __lldb_init_module(debugger, internal):\n    target = debugger.GetSelectedTarget()\n    expected = Path(os.environ['OWNED_INGRESS_EXECUTABLE']).resolve()\n    assert Path(target.GetExecutable().GetPath()).resolve() == expected\n    contexts=target.FindFunctions('owned_debug_ready')\n    assert contexts.GetSize()>=1\n    function=contexts.GetContextAtIndex(0).GetFunction()\n    assert function.IsValid()\n    address=function.GetStartAddress().GetLoadAddress(target)\n    bp = target.BreakpointCreateByAddress(address)\n    assert bp.IsValid() and bp.GetNumLocations() == 1\n    bp.SetScriptCallbackFunction(__name__ + '.ready')\n"
+      },
+      "observer-install-diagnostic.json": {
+        "rc": 0,
+        "stdout": "(lldb) target create \"/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger\"\nCurrent executable set to '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger' (arm64).\n(lldb) image lookup -n owned_debug_ready\n1 match found in /Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger:\n        Address: native-ingress-debugger[0x000000010000bb44] (native-ingress-debugger.__TEXT.__text + 43196)\n        Summary: native-ingress-debugger`owned_debug_ready at peer.m:70:77\n(lldb) command script import /Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\n(lldb) script print(observer.__file__)\n/Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\n(lldb) breakpoint list\nNo breakpoints currently set.\n",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\", line 79, in __lldb_init_module\n    assert Path(target.GetExecutable().GetPath()).resolve() == expected\nTypeError: GetPath() missing 2 required positional arguments: 'dst_path' and 'dst_len'\n"
+      },
+      "observer-install-fixed.json": {
+        "rc": 0,
+        "stdout": "(lldb) target create \"/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger\"\nCurrent executable set to '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger' (arm64).\n(lldb) command script import /Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\n(lldb) breakpoint list\nCurrent breakpoints:\n1: address = native-ingress-debugger[0x000000010000bb44], locations = 1\n    Breakpoint commands (Python):\n      observer.ready(frame, bp_loc, internal_dict)\n\n  1.1: where = native-ingress-debugger`owned_debug_ready at peer.m:70:77, address = native-ingress-debugger[0x000000010000bb44], unresolved, hit count = 0 \n\n",
+        "stderr": "",
+        "native_target_launched": false
+      },
+      "debugger_stdout_utf8": "(lldb) target create \"/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger\"\nCurrent executable set to '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger' (arm64).\n(lldb) settings set -- target.run-args  \"ingress\"\n(lldb) command source -s 0 '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/ingress/commands.txt'\nExecuting commands in '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/ingress/commands.txt'.\n(lldb) command script import /Users/8amps/xcpreviewer-rs/tools/re/native-canvas-ingress-debugger/observer.py\n(lldb) run\n{\"class_size\":112,\"event\":\"native-initialized\",\"real_raw_constructor\":true,\"uv_dictionary_initializer_offset\":6332}\r\n{\"event\":\"native-activated\"}\r\n{\"event\":\"native-send-returned\"}\r\n{\"event\":\"rejected\",\"reason\":\"observed private dictionary entry\"}\r\nProcess 35012 launched: '/Users/8amps/.cache/libre-canvas/canvas-native-ingress-debugger-20261205-entry-address/native-ingress-debugger' (arm64)\nProcess 35012 exited with status = 65 (0x00000041)\n(lldb) script observer.finish(lldb.debugger)\n"
+    }
+  ]
+}

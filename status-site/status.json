@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T06:26:37.210528+00:00",
+  "updated_at": "2026-12-05T07:47:25.885221+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: current private one-way XPC transport delivers owned frame bodies to a public SDK peer; the received valid body reaches the private snapshot with all128 provider bytes matching. Missing-ID body reaches the factory and throws; native object weak cleanup passes. Native receiver/production frame envelope, live SwiftUI and Apple SwiftUI/WASM remain unverified.",
+  "current_focus": "Actual Xcode Canvas first: owned debugger directly observes current native XPC Block and Swift event callbacks for a dictionary and errors, with nil receiver. Callback queue-return boundaries, weak cleanup and wrong-UUID controls pass. Registered native receiver/frame publication, live SwiftUI and Apple SwiftUI/WASM remain unverified.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Actual native XPC callback entries observed",
+      "detail": "Three private Block and three Swift event entries: dictionary, peer-cancellation error, cleanup error. Two synchronous queue boundaries; weak-zero/three SDK cancel requests. WrongUUID rejects before ready/entries. Nil receiver only; no native receiver delivery, owner-loss late call, full settlement or SwiftUI claim. Failed interposer frozen; changed owned debugger route passes."
+    },
     {
       "date": "2026-12-05",
       "title": "Native XPC body reaches private snapshot consumer",
@@ -1301,5 +1306,28 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Qualify actual native inbound receiver registration/dispatch on genuine owned transport; no manual receiver fields or fake outer service context. Xcode launch exception remains pending."
+  },
+  "canvas_27_native_ingress_checkpoint": {
+    "at": "2026-12-05T07:47:25.885221+00:00",
+    "evidence": "research/evidence/canvas-native-ingress-2026-12-05",
+    "classification": "Actual private callback entries under owned debugger, nil receiver; public type classification/queue boundaries separate",
+    "native_block_entries": 3,
+    "native_swift_entries": 3,
+    "observed_event_types": [
+      "dictionary",
+      "error",
+      "error"
+    ],
+    "synchronous_callback_queue_boundaries": 2,
+    "native_object_weak_zero": true,
+    "public_sdk_cancel_calls": 3,
+    "wrong_uuid_private_breakpoint_hits": 0,
+    "registered_native_receiver_verified": false,
+    "late_after_owner_loss_verified": false,
+    "observer_fd_capture_release_verified": false,
+    "frame_publication_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Acquire real typed native receiver setter or genuine outer context; no receiver field patch/fake service. Nil-receiver ingress gate is complete; do not repeat failed interposition or these callbacks unchanged. Xcode launch exception pending."
   }
 }
