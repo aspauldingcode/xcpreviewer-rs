@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:08:11.067895+00:00",
+  "updated_at": "2026-12-05T02:30:30.727734+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas: current native two-way reply Unit/drop controls pass. Unit produces one native empty-dictionary acknowledgement; retained handler/UV weak lifetimes and two owned descriptor closures are measured. Actual frame association/live SwiftUI and portable Apple runtime remain open.",
+  "current_focus": "Actual Xcode Canvas: current native IOSurface viewable factory preserves originating IDs and maps1x/2x point sizes to native pixel geometry. Borrowed-input/error lifetime controls pass. Async snapshot, resource binding, pixels and live SwiftUI remain unverified.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native surface-viewable factory value mapping passes",
+      "detail": "Current native factory maps3x2pt@2x and6x4pt@1x to6x4pixel geometry, preserves supplied IDs and accepts ID0 as value; missing ID throws. Four borrowed-input weak controls pass. Public owner released once, no lookup/snapshot/pixels or live Canvas claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Native reply acknowledgement and context release pass",
@@ -1206,5 +1211,21 @@
     "eventual_quiescence_verified": false,
     "live_canvas_verified": false,
     "next": "Actual frame/identifier consumer association; do not repeat basic reply/lifetime or codec gates. Xcode launch exception pending."
+  },
+  "canvas_27_viewable_factory_checkpoint": {
+    "at": "2026-12-05T02:30:30.727734+00:00",
+    "evidence": "research/evidence/canvas-viewable-factory-2026-12-05",
+    "state": "Actual native surface-viewable value factory and geometry controls pass",
+    "native_factory_calls": 4,
+    "successes": 3,
+    "native_throws": 1,
+    "input_weak_scope_controls": 4,
+    "helper_uuid_negative_controls": 1,
+    "public_surface_owner_release_calls": 1,
+    "snapshot_invoked": false,
+    "resource_binding_verified": false,
+    "native_2x_pixels_verified": false,
+    "live_canvas_verified": false,
+    "next": "Qualify actual current private async snapshot ABI/resource consumer using owned surfaces; do not repeat value factory/codec gates. Xcode launch exception pending."
   }
 }
