@@ -1,0 +1,139 @@
+{
+  "state": "passed",
+  "image_sha256": {
+    "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+    "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "snapshot_invoked": false,
+  "resource_binding_verified": false,
+  "source_sha256": {
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-static-context/probe.swift": "36ba10efa21d2195f0bb75cdd698cc122bab9275c253ac2784207591f3cddc11",
+    "tools/re/native-canvas-static-context/run.py": "d25b953b3d4a5c4bfa933c972a0fe4d639d1b0fbcb6c0112582db11d4f8f3f7d",
+    "tools/re/native-canvas-static-context/README.md": "98b1f55403146393b7d0fdc4d91a14bccee89fa84dd02fb4102a2abb08c7a153"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "acquisition": {
+    "pid": 66538,
+    "returncode": 0,
+    "stdout": "{\"context\":\"archiver\",\"context_value_constructed\":false,\"event\":\"context-qualified\",\"fields\":[{\"index\":0,\"name\":\"platformSupport\",\"offset\":0,\"type\":\"PreviewsDeveloperTools.LocalMacPlatformSupport\"},{\"index\":1,\"name\":\"agentBundle\",\"offset\":88,\"type\":\"PreviewsPipeline.PreviewAgentBundle\"},{\"index\":2,\"name\":\"agentPid\",\"offset\":336,\"type\":\"Swift.Int32\"},{\"index\":3,\"name\":\"isCanvasHosted\",\"offset\":340,\"type\":\"Swift.Bool\"}],\"handoff_invoked\":false,\"size\":341,\"stride\":344,\"type\":\"PreviewsDeveloperTools.(unknown context at $1072d80a8).DefaultMacOSPreviewArchiver\"}\n{\"context\":\"support\",\"context_value_constructed\":false,\"event\":\"context-qualified\",\"fields\":[{\"index\":0,\"name\":\"platform\",\"offset\":0,\"type\":\"PreviewsPipeline.Platform\"},{\"index\":1,\"name\":\"dyldPlatform\",\"offset\":24,\"type\":\"Swift.Int32\"},{\"index\":2,\"name\":\"previewKitRelativePath\",\"offset\":32,\"type\":\"Swift.String\"},{\"index\":3,\"name\":\"previewKitAbsoluteURL\",\"offset\":48,\"type\":\"Foundation.URL\"},{\"index\":4,\"name\":\"frameworkModeAgentRelativePath\",\"offset\":64,\"type\":\"Swift.String\"},{\"index\":5,\"name\":\"staticRenderingMethod\",\"offset\":80,\"type\":\"PreviewsDeveloperTools.MacOSStaticRenderingMethod\"},{\"index\":6,\"name\":\"serviceVariant\",\"offset\":81,\"type\":\"PreviewsDeveloperTools.LocalMacPlatformSupport.ServiceVariant\"}],\"handoff_invoked\":false,\"size\":82,\"stride\":88,\"type\":\"PreviewsDeveloperTools.LocalMacPlatformSupport\"}\n{\"async_context_size\":48,\"context_value_constructed\":false,\"event\":\"completed\",\"frame_publication_verified\":false,\"handoff_invoked\":false,\"native_contexts_qualified\":2,\"resume_offset\":157428,\"witness_offset\":157400}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "events": [
+    {
+      "context": "archiver",
+      "context_value_constructed": false,
+      "event": "context-qualified",
+      "fields": [
+        {
+          "index": 0,
+          "name": "platformSupport",
+          "offset": 0,
+          "type": "PreviewsDeveloperTools.LocalMacPlatformSupport"
+        },
+        {
+          "index": 1,
+          "name": "agentBundle",
+          "offset": 88,
+          "type": "PreviewsPipeline.PreviewAgentBundle"
+        },
+        {
+          "index": 2,
+          "name": "agentPid",
+          "offset": 336,
+          "type": "Swift.Int32"
+        },
+        {
+          "index": 3,
+          "name": "isCanvasHosted",
+          "offset": 340,
+          "type": "Swift.Bool"
+        }
+      ],
+      "handoff_invoked": false,
+      "size": 341,
+      "stride": 344,
+      "type": "PreviewsDeveloperTools.(unknown context at $1072d80a8).DefaultMacOSPreviewArchiver"
+    },
+    {
+      "context": "support",
+      "context_value_constructed": false,
+      "event": "context-qualified",
+      "fields": [
+        {
+          "index": 0,
+          "name": "platform",
+          "offset": 0,
+          "type": "PreviewsPipeline.Platform"
+        },
+        {
+          "index": 1,
+          "name": "dyldPlatform",
+          "offset": 24,
+          "type": "Swift.Int32"
+        },
+        {
+          "index": 2,
+          "name": "previewKitRelativePath",
+          "offset": 32,
+          "type": "Swift.String"
+        },
+        {
+          "index": 3,
+          "name": "previewKitAbsoluteURL",
+          "offset": 48,
+          "type": "Foundation.URL"
+        },
+        {
+          "index": 4,
+          "name": "frameworkModeAgentRelativePath",
+          "offset": 64,
+          "type": "Swift.String"
+        },
+        {
+          "index": 5,
+          "name": "staticRenderingMethod",
+          "offset": 80,
+          "type": "PreviewsDeveloperTools.MacOSStaticRenderingMethod"
+        },
+        {
+          "index": 6,
+          "name": "serviceVariant",
+          "offset": 81,
+          "type": "PreviewsDeveloperTools.LocalMacPlatformSupport.ServiceVariant"
+        }
+      ],
+      "handoff_invoked": false,
+      "size": 82,
+      "stride": 88,
+      "type": "PreviewsDeveloperTools.LocalMacPlatformSupport"
+    },
+    {
+      "async_context_size": 48,
+      "context_value_constructed": false,
+      "event": "completed",
+      "frame_publication_verified": false,
+      "handoff_invoked": false,
+      "native_contexts_qualified": 2,
+      "resume_offset": 157428,
+      "witness_offset": 157400
+    }
+  ],
+  "wrong_uuid_control": {
+    "pid": 66541,
+    "returncode": 65,
+    "stdout": "{\"event\":\"rejected\",\"reason\":\"loaded-image-uuid\",\"type_metadata_queried\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "context_metadata_qualified": true,
+  "context_value_constructed": false,
+  "handoff_invoked": false,
+  "frame_publication_verified": false
+}

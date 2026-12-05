@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:20:23.994036+00:00",
+  "updated_at": "2026-12-05T03:31:49.262507+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: current private async snapshot now consumes an owned IOSurface, returns exact pixels, observes changed source in a second snapshot and preserves the first copy. ID0 nil and model/public-owner cleanup controls pass. Live SwiftUI/frame publication/input and Apple SwiftUI/WASM remain unverified.",
+  "current_focus": "Actual Xcode Canvas first: private async snapshot consumer controls pass. Current static handoff context metadata is qualified; a genuine initialized341-byte archiver and its typed witness inputs are still required. No static handoff/frame publication or live SwiftUI call has been verified; Apple SwiftUI/WASM remains open.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Static handoff context qualified; invocation remains open",
+      "detail": "Native metadata resolves the341/344-byte archiver and82/88-byte support with exact fields/offsets. Current async witness context is48 bytes. No context object constructed or handoff called; support cannot substitute for the full archiver."
+    },
     {
       "date": "2026-12-05",
       "title": "Actual private Canvas async snapshot consumes owned pixels",
@@ -1249,5 +1254,23 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Qualify valid current preview-update/frame publication and consumer handoff; normal-preferences Xcode launch exception remains pending."
+  },
+  "canvas_27_static_context_checkpoint": {
+    "at": "2026-12-05T03:31:49.262507+00:00",
+    "evidence": "research/evidence/canvas-static-context-2026-12-05",
+    "classification": "Native metadata and targeted source interface qualification only",
+    "native_context_metadata_qualified": 2,
+    "archiver_size_stride": [
+      341,
+      344
+    ],
+    "support_size_stride": [
+      82,
+      88
+    ],
+    "context_value_constructed": false,
+    "handoff_invoked": false,
+    "frame_publication_verified": false,
+    "next": "Acquire genuine initialized archiver and other witness inputs through a qualified native factory/owned host, or qualify a valid owned transport endpoint; never substitute the first support field for the archiver. Xcode launch exception remains pending."
   }
 }
