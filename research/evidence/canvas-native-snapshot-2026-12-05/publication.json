@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-05T03:25:03.961984+00:00",
+  "development_source_commit": "eb216689",
+  "master_source_commit": "966cd82d",
+  "matching_issue": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7431003609",
+  "automation_updated": true,
+  "phone_route_exclusion_guards_passed": true,
+  "scope": "Actual private async snapshot resource consumer on one owned CPU surface profile; not live SwiftUI/Canvas frame publication/input or portable Apple SwiftUI.",
+  "workflow_observations": [
+    {
+      "id": 47472823336,
+      "name": "Canvas status Pages",
+      "attempt": 2,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47472823338,
+      "name": "Portable Canvas Linux subset",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "public_native_snapshot_checkpoint_observed": true,
+  "pages_initial_failure": {
+    "at": "2026-12-05T03:23:42.272858+00:00",
+    "run": 47472823336,
+    "attempt": 1,
+    "artifact_visible": true,
+    "artifact_id": 15912242391,
+    "failed_step": "actions/deploy-pages@v5",
+    "deployment_created": true,
+    "error": "Deployment failed, try again later.",
+    "recovery": "One rerun of failed job requested; new workflow attempt uses a distinct attempt artifact name. No code failure or native regression inferred."
+  }
+}
