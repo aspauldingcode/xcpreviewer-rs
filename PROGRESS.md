@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-05 — unused native RE clients closed
+
+At the user’s request, nine owned native demo servers and seven live native hosts are now absent. Preserved26 private frame/log files (44,712,469 bytes); nine identified portable preview processes remained unchanged. Native demo URLs are intentionally offline; browser tabs/source were not rewritten. An absent executable stopped the first cleanup attempt before signals; loaded-executable qualification resolved ownership. Current27.2 compiler import of PreviewsServices fails; no genuine typed connection/receiver registration acquired. This is cleanup/interface admission, not new native Canvas or Apple SwiftUI/WASM verification. [Evidence and limits](research/evidence/canvas-owned-client-cleanup-2026-12-05/README.md).
+
 ## 2026-12-05 — actual native surface-viewable factory value mapping
 
 Current IOSurfacePreviewViewable.create(from:) now runs:3successful ID/geometry values and1native missing-ID throw. Native1x/2x point-to-pixel mapping yields6x4; supplied originating ID preserved, ID0 accepted only as a value. Factory borrows PropertyList (copies before consuming decoder);4weak input scope controls pass. Public owned surface reference released once while model remains usable, without resource lookup. Snapshot/pixels, resource binding, native2x rendering, frame publication/live SwiftUI and portable Apple runtime remain unverified. [Exact factory contract and trace](research/evidence/canvas-viewable-factory-2026-12-05/README.md).
