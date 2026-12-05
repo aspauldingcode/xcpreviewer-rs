@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:46:48.917605+00:00",
+  "updated_at": "2026-12-05T11:47:15.188428+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: native observer callbacks now exercise registration and invalidation reentry with measured ordering, closure lifetimes and FD cleanup. Genuine XPC receiver registration, file/build notifications, live SwiftUI and Apple SwiftUI/WASM remain unresolved.",
+  "current_focus": "Actual Xcode Canvas first: native cancellation returns while an entered observer callback is held, then callback/cleanup completes under explicit synchronization. Genuine XPC receiver construction, file/build notifications, live SwiftUI and Apple SwiftUI/WASM remain unresolved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native cancellation during active callback exercised",
+      "detail": "One controlled overlap: native cancel returns before callback gate release; callback resumes once and cleanup follows. Before-cancel suppresses dispatch. One callback/two original FD closes/wrongUUID guard. Not all races, XPC receiver/file/build/SwiftUI or full resources."
+    },
     {
       "date": "2026-12-05",
       "title": "Native observer reentry ordering verified",
@@ -1381,5 +1386,22 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine native XPC receiver construction/registration remains unresolved; no unchanged observer reentry reruns."
+  },
+  "canvas_27_observer_inflight_checkpoint": {
+    "at": "2026-12-05T11:47:15.188428+00:00",
+    "evidence": "research/evidence/canvas-observer-inflight-2026-12-05",
+    "classification": "Actual private native cancellation during one deliberately blocked observer callback",
+    "native_profiles": 2,
+    "actual_callbacks": 1,
+    "original_probe_fd_closes": 2,
+    "cancel_returns_before_callback_gate_release": true,
+    "cancel_before_invalidation_suppresses_callback": true,
+    "wrong_uuid_before_constructor": true,
+    "all_interleavings_or_stress_verified": false,
+    "registered_xpc_receiver_verified": false,
+    "file_or_build_notification_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine service/receiver construction remains unresolved; no unchanged overlap/reentry/nil-receiver reruns."
   }
 }

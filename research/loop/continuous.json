@@ -21185,5 +21185,22 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Genuine native XPC receiver construction/registration remains unresolved; no unchanged observer reentry reruns."
+  },
+  "canvas_27_observer_inflight_checkpoint": {
+    "at": "2026-12-05T11:47:15.188428+00:00",
+    "evidence": "research/evidence/canvas-observer-inflight-2026-12-05",
+    "classification": "Actual private native cancellation during one deliberately blocked observer callback",
+    "native_profiles": 2,
+    "actual_callbacks": 1,
+    "original_probe_fd_closes": 2,
+    "cancel_returns_before_callback_gate_release": true,
+    "cancel_before_invalidation_suppresses_callback": true,
+    "wrong_uuid_before_constructor": true,
+    "all_interleavings_or_stress_verified": false,
+    "registered_xpc_receiver_verified": false,
+    "file_or_build_notification_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine service/receiver construction remains unresolved; no unchanged overlap/reentry/nil-receiver reruns."
   }
 }
