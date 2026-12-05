@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-05 — actual native relay field and scalar callbacks
+
+Changed route resolves the exact current messageRelay callable type without unavailable SPI. Three owned current one-way receives complete through a C observer that reads only the borrowed discriminant: each produces one synchronous callback with case1/tag1. Three carrier weak live/zero scope controls pass; wrong expected type rejects in our helper before receive. No payload copy/byte equality, parser rejection, reply contents, frame/live SwiftUI or portable Apple runtime claim. Prior Swift generic adapter crashes remain unresolved and frozen. [Contract and normative native traces](research/evidence/canvas-relay-contract-2026-12-05/README.md).
+
 ## 2026-12-05 — owned receiver adapter failed; unsafe route stopped
 
 Two owned current native receiver experiments reach our callback stack, then fail during generic reflection/copy (SIGBUS/SIGSEGV); no complete delivery, lazy parse, cleanup or lifetime control passes. Explicit VWT copy did not fix the failure. A changed metadata-only control rules against different LazyPropertyList lookup metadata; field SPI helper fails compilation without native execution. Prototypes are frozen as non-executable evidence, with matching-PID sanitized stacks and waited children. No user Xcode/project action or Apple defect claim. Next qualifies the exact callback argument representation before another receive attempt. [Failures and limits](research/evidence/canvas-receiver-runtime-2026-12-04/README.md).

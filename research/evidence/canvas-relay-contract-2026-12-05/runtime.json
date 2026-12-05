@@ -1,0 +1,99 @@
+{
+  "state": "passed",
+  "receive_invoked": true,
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "acquisition": {
+    "pid": 31740,
+    "returncode": 0,
+    "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"carrier_weak_zero\":true,\"case\":\"dictionary\",\"count\":1,\"event\":\"scalar-callback\",\"native_enum_case\":1,\"tag_byte_16\":1,\"value_copied_or_reflected\":false}\n{\"carrier_weak_zero\":true,\"case\":\"malformed-bytes\",\"count\":2,\"event\":\"scalar-callback\",\"native_enum_case\":1,\"tag_byte_16\":1,\"value_copied_or_reflected\":false}\n{\"carrier_weak_zero\":true,\"case\":\"array-root\",\"count\":3,\"event\":\"scalar-callback\",\"native_enum_case\":1,\"tag_byte_16\":1,\"value_copied_or_reflected\":false}\n{\"callback_count\":3,\"event\":\"scalar-completed\",\"lazy_parse_verified\":false,\"live_canvas_verified\":false,\"payload_bytes_verified\":false,\"receive_invoked\":true,\"receiver_setup\":\"Original closure-pair setup; not native DaemonConnection construction\"}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "scalar_shape_matches_expected": true,
+  "wrong_relay_type_control": {
+    "pid": 31746,
+    "returncode": 65,
+    "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"event\":\"rejected\",\"reason\":\"relay callable contract\",\"receive_invoked\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "events": [
+    {
+      "loaded_uuids": {
+        "PreviewsMessagingHost": "9bfdeacec3883b08ab57650ea386b508",
+        "PreviewsPlatforms": "1b5d3d7d72f23dd8a31956d989c4bf0d"
+      },
+      "receiver_alignment": 8,
+      "receiver_methods_invoked": false,
+      "receiver_size": 16,
+      "receiver_storage_initialized": false,
+      "receiver_stride": 16,
+      "receiver_witness_offsets": [
+        "b8918",
+        "d780",
+        "d790"
+      ],
+      "relay_field_offset": 0,
+      "scope": "Native metadata/conformance qualification only; no message delivery or live Canvas",
+      "state": "passed"
+    },
+    {
+      "event": "relay-field-contract",
+      "field": "messageRelay",
+      "field_offset": 0,
+      "receive_invoked": false,
+      "receiver_storage_initialized": false,
+      "resolved_type": "@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()",
+      "scope": "Native metadata field resolution only; no callback argument copy or delivery",
+      "symbolic_name_bytes": 18
+    },
+    {
+      "carrier_weak_zero": true,
+      "case": "dictionary",
+      "count": 1,
+      "event": "scalar-callback",
+      "native_enum_case": 1,
+      "tag_byte_16": 1,
+      "value_copied_or_reflected": false
+    },
+    {
+      "carrier_weak_zero": true,
+      "case": "malformed-bytes",
+      "count": 2,
+      "event": "scalar-callback",
+      "native_enum_case": 1,
+      "tag_byte_16": 1,
+      "value_copied_or_reflected": false
+    },
+    {
+      "carrier_weak_zero": true,
+      "case": "array-root",
+      "count": 3,
+      "event": "scalar-callback",
+      "native_enum_case": 1,
+      "tag_byte_16": 1,
+      "value_copied_or_reflected": false
+    },
+    {
+      "callback_count": 3,
+      "event": "scalar-completed",
+      "lazy_parse_verified": false,
+      "live_canvas_verified": false,
+      "payload_bytes_verified": false,
+      "receive_invoked": true,
+      "receiver_setup": "Original closure-pair setup; not native DaemonConnection construction"
+    }
+  ],
+  "source_sha256": {
+    "tools/re/native-canvas-receiver-qualification/metadata.swift": "216dbff27aa108ae0252942b3a3dbb9224734254855d017b511651ec9437779f",
+    "tools/re/native-canvas-relay-contract/field.swift": "f4a8e35d96a51d8a6035f114afe51a8896f800af01278780c0dc863439bde588",
+    "tools/re/native-canvas-relay-contract/run.py": "f5246fce4298d2fde4a0ed8739a05fdf1f08d97e2bc462d771ce4cb4acfbbbf8",
+    "tools/re/native-canvas-relay-contract/observe.swift": "7cfeb03853146c0e20cf4c44e5f21d11d91e62f9e2e10f9d9b443e7889725355",
+    "tools/re/native-canvas-relay-contract/observe.c": "ade8d6fa56d65726643fc9ad8c3316046159607b3a5f1aaace1c819dea71fe5e",
+    "tools/re/native-canvas-relay-contract/observe.s": "26a0979f3fb69a0fa2d5ffcc9289f4ac5dfdc8885266ff5c2f3ce79ba7c79300",
+    "tools/re/native-canvas-relay-contract/observe.h": "6fb21a40aff26df2a3cd15e6cdb448e700c93ae46fac226a51b5374e62539e03",
+    "tools/re/native-canvas-relay-contract/carrier.m": "f0775fe3641df497e99af65b660d3541478f0551a503e6342917863b298fe609"
+  }
+}

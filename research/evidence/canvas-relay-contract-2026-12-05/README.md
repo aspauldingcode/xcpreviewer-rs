@@ -1,0 +1,19 @@
+# Current native relay field and scalar callback contract
+
+The changed route avoids the failed Swift callback value-copy/reflection adapters. It resolves only the actual current relay field metadata, then observes native callback discriminants in an original C observer. Those previous failed adapters remain frozen; their root cause is unresolved.
+
+Current field resolution returns `@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()` for messageRelay at offset0. Current receiver descriptor0xd4ee4/field descriptor0xd8b74, one12-byte field record and an18-byte symbolic type name are guarded. Runtime resolver is SwiftCC `swift_getTypeByMangledNameInContext2`; no SPI `_forEachField` is used. This is native metadata qualification, not a callback result by itself.
+
+Final owned child PID31740 exits0/empty stderr with **three actual one-way native receive calls and three synchronous C callbacks**. Dictionary-bplist, malformed-byte and array-root inputs each yield native enum case1 and tag byte16=1. No Swift payload value is copied, reflected or retained. This verifies scalar callback dispatch only: contents/byte equality and native lazy parsing are untested, so the malformed inputs are not parser-rejection controls. Each original carrier has a live weak positive before receive and weak zero after the autorelease scope; full resource retirement is unqualified.
+
+Wrong expected relay-type child PID31746 exits65/empty stderr before receiver setup or receive. It tests our guard, not Apple's error handling. Both children/wrappers are waited under the exclusive controller lock with8s process-group deadlines. SDK27.2/macOS27 deployment, framework hashes/loaded UUIDs, offsets and actual UV initializer identity are checked. Original XPC dictionary values only; no endpoint/connection/listener, user Xcode/project or UI action.
+
+Receiver closure-pair setup is original and layout-qualified, not native DaemonConnection construction. No retained context, optional reply contents, two-way replies, payload lifetime, frame association, live Canvas/SwiftUI rendering/input, or portable Apple SwiftUI is verified. The nil-context receiver destroy witness is invoked; this does not prove framework resource completion.
+
+An earlier metadata-only acquisition PID29404 and scalar acquisition PID30299 passed before final guard/reporting changes. They are preliminary and not additional coverage. Final source hashes and complete trace are normative in runtime.json; linked-inputs.json records original shared helper inputs.
+
+Reproduce with `python3 tools/re/native-canvas-relay-contract/run.py --observe --output <new-private-directory>`. Default mode resolves field metadata only. `verify.py` reads retained evidence and checks source seals; it does not reacquire native execution. Original sources are under tools/re/native-canvas-relay-contract. Apple binaries/disassembly stay private.
+
+ABI guides, not substitutes for current runtime evidence: [Swift reflection record layout](https://github.com/swiftlang/swift/blob/main/include/swift/RemoteInspection/Records.h), [symbolic reference lengths](https://github.com/swiftlang/swift/blob/main/docs/ABI/Mangling.rst), and [runtime function conventions](https://github.com/swiftlang/swift/blob/main/include/swift/Runtime/RuntimeFunctions.def). The resolver uses SwiftCC; the enum discriminator reader uses C_CC. These source documents guide the original adapters; current pinned native controls establish the scoped observations.
+
+Next: use this exact field/type/scalar guard to qualify a native-owned buffer copy and parser boundary without the failing Swift generic callback adapter. Declare ownership/destruction/error controls before further calls. Actual Xcode host launch remains withheld while its preference exception is pending.
