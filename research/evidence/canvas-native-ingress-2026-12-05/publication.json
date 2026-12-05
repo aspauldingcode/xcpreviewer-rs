@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-05T07:53:57.357097+00:00",
+  "development_source_commit": "a3da4dd5",
+  "master_source_commit": "427e1310",
+  "matching_issue": "https://github.com/aspauldingcode/xcpreviewer-rs/issues/20#issuecomment-7434442525",
+  "automation_updated": true,
+  "phone_route_exclusion_guards_passed": true,
+  "public_scoped_native_ingress_checkpoint_observed": true,
+  "workflows": [
+    {
+      "id": 47496072006,
+      "name": "Canvas status Pages",
+      "attempt": 2,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47496071991,
+      "name": "Portable Canvas Linux subset",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "pages_first_attempt_failure": {
+    "run": 47496072006,
+    "steps": [
+      {
+        "job": "deploy",
+        "step": "Run actions/configure-pages@v5",
+        "conclusion": "failure"
+      }
+    ],
+    "errors": [
+      "2026-12-05T07:50:59.9545731Z ##[error]Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions, or consider exploring the `enablement` parameter for this action. Error: Connect Timeout Error",
+      "2026-12-05T07:50:59.9552686Z ##[error]HttpError: Connect Timeout Error",
+      "2026-12-05T07:50:59.9545692Z ##[error]Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions, or consider exploring the `enablement` parameter for this action. Error: Connect Timeout Error",
+      "2026-12-05T07:50:59.9552679Z ##[error]HttpError: Connect Timeout Error"
+    ]
+  },
+  "pages_recovery": "One failed-job retry, attempt2 success; no Pages configuration change",
+  "scope": "Actual private nil-receiver Block/Swift event entries under owned debugger. No registered native receiver/frame publication, late-after-owner-loss, FD capture destruction, complete resources, SwiftUI or Apple SwiftUI/WASM claim."
+}
