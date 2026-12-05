@@ -1,0 +1,364 @@
+{
+  "state": "passed",
+  "image_sha256": {
+    "PreviewsDeveloperTools": "3cf3351b6c149fac7caa08bbe32ad475869f09e1980a097df6fd67d7d9dfec08",
+    "PreviewsPipeline": "4c94878f1d7ceff421e2e3231b80f735273e6da8023c409a8bea3d752fc603fb",
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "native_event_entries_verified": true,
+  "source_sha256": {
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-late-callback/transport.swift": "ea734613344e92d6442568175cbda7c9cdbc4592b65683ff2256930dc9152c39",
+    "tools/re/native-canvas-late-callback/main.swift": "e5b249bf494aea379280b48873845c47afa258ab888674a0c6b2b4748c097fd6",
+    "tools/re/native-canvas-late-callback/peer.m": "11e7b56bf0c2e6938b9ba32485505b08771349e1b4cd5bcae83a5c892c542fd3",
+    "tools/re/native-canvas-late-callback/bridge.s": "00b9d2cafc2bafe782b50b0388b3a7dc34646c70e5b0950c2b9235c56b614e7d",
+    "tools/re/native-canvas-late-callback/bridge.h": "f129d5b2f86b79c1ce3926d8680a1168885d39c7f772e674894839790b5858fa",
+    "tools/re/native-canvas-late-callback/observer.py": "4b69d8d41968917c77f2fb42dcc4def51f45cc7348dc10aaef7bd410c883a7cd",
+    "tools/re/native-canvas-late-callback/run.py": "6b7f3421ecceb32d68a9860895c00516fc0fa8afd142086db612b6d7b167fda4",
+    "tools/re/native-canvas-late-callback/README.md": "b15ec23402e2e9334c4f0f63d6d95524bdb8dafefc630317ef62f8d410c3ae03",
+    "tools/re/native-canvas-xpc-frame/source.py": "8bf5a4aacb46bc40236e324f9a59d3c15932d1197201f87c1b7c698cf8c847c9",
+    "tools/re/native-canvas-xpc-frame/consumer.swift": "d2ed790ce5dabd3d26e14d80bd4bc7a35f9ddc478e2bd1cc121c0c48acdee00d",
+    "tools/re/native-canvas-snapshot-abi/bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+    "tools/re/native-canvas-snapshot-abi/bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+    "tools/re/native-canvas-snapshot-abi/bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+    "tools/re/native-canvas-snapshot-abi/Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+    "tools/re/native-canvas-snapshot/surface.m": "86d0480770b1fa4916f1a6e9bbc7d9a33adb8bd06700f0e7d7cefd4a0bccaa83",
+    "tools/re/native-canvas-snapshot/bridge.h": "86f294e3345bdbed0a3c6a4e13ce0d6016458d2a46164a39d8dd7e9cf40ba35e"
+  },
+  "controller_lock_acquired": true,
+  "current_source_interface": {
+    "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+    "services_unslid_base": "0x2a3aa3000",
+    "cache_file_count": 84,
+    "current_reader_bounds": {
+      "files": 128,
+      "mappings_per_file": 64,
+      "read_bytes": 4194304
+    },
+    "legacy_reader_failure": "64-file guard rejected84 current cache files before any native invocation; generic reader unchanged",
+    "ranges": [
+      {
+        "name": "class-metadata",
+        "offset": "0x9a2c",
+        "bytes": 36,
+        "sha256": "3d8282fe1df97f3d13cdb450e332c70ee16b3c976b8f62f7df6d6553b3a68710"
+      },
+      {
+        "name": "raw-initializer",
+        "offset": "0xaca4",
+        "bytes": 260,
+        "sha256": "b185476aa6891f755fd1e6023f4b529285787b253309b736ddfa0381eaeba05f"
+      },
+      {
+        "name": "ordinary-allocation-window",
+        "offset": "0xae8c",
+        "bytes": 44,
+        "sha256": "0c9d420d60a0efa0688adac95d60f165250fc84e4432194a021eb784676d8bec"
+      },
+      {
+        "name": "outer-forwarders",
+        "offset": "0x359c",
+        "bytes": 272,
+        "sha256": "1d8b10f8fbb588ddb767f00be9ac5bc15d78e2375c02beb25e5e1c636814627b"
+      },
+      {
+        "name": "activate-wrapper",
+        "offset": "0x50b8",
+        "bytes": 52,
+        "sha256": "c2c13d0471b130f8e0e1f5ffe949f83284d2fdb35ba3d25170a1825a90715f04"
+      },
+      {
+        "name": "send-oneway",
+        "offset": "0x50ec",
+        "bytes": 640,
+        "sha256": "ea315f42f2458bdff96ce0441afd92a45daee76c1e22cc8f4b3d0891c34d28df"
+      },
+      {
+        "name": "invalidate",
+        "offset": "0x4df4",
+        "bytes": 708,
+        "sha256": "db2b2f46cfe0493e7f1b83aec1514ed07318eceb3d25d7f1853173bb67445ff6"
+      }
+    ],
+    "bindings": [
+      {
+        "call": "0xacf0",
+        "export": "_swift_allocObject",
+        "image": "/usr/lib/swift/libswiftCore.dylib",
+        "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+      },
+      {
+        "call": "0xad00",
+        "export": "_swift_weakInit",
+        "image": "/usr/lib/swift/libswiftCore.dylib",
+        "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+      },
+      {
+        "call": "0xad60",
+        "export": "__Block_copy",
+        "image": "/usr/lib/system/libsystem_blocks.dylib",
+        "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+      },
+      {
+        "call": "0xad70",
+        "export": "_swift_unknownObjectRetain",
+        "image": "/usr/lib/swift/libswiftCore.dylib",
+        "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+      },
+      {
+        "call": "0xad78",
+        "export": "_swift_release",
+        "image": "/usr/lib/swift/libswiftCore.dylib",
+        "uuid": "ec0c27ecc327302780fa2f2ff76c4d52"
+      },
+      {
+        "call": "0xad84",
+        "export": "_xpc_connection_set_event_handler",
+        "image": "/usr/lib/system/libxpc.dylib",
+        "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+      },
+      {
+        "call": "0xad8c",
+        "export": "__Block_release",
+        "image": "/usr/lib/system/libsystem_blocks.dylib",
+        "uuid": "69165407ee1a37a4bc8229a711b02fe6"
+      },
+      {
+        "call": "0x9a40",
+        "export": "_objc_opt_self",
+        "image": "/usr/lib/libobjc.A.dylib",
+        "uuid": "1ff743de675d30f982eca3b6801513d7"
+      },
+      {
+        "call": "0x5320",
+        "export": "_xpc_connection_send_message",
+        "image": "/usr/lib/system/libxpc.dylib",
+        "uuid": "f6d8fb8f6ba03857b35621c448c954a1"
+      }
+    ],
+    "runtime_slots": [
+      {
+        "instruction": "0x50d4",
+        "slot_relative_to_image": "0x34604668",
+        "expected_export": "xpc_connection_activate",
+        "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+      },
+      {
+        "instruction": "0x505c",
+        "slot_relative_to_image": "0x34604670",
+        "expected_export": "xpc_connection_cancel",
+        "qualification": "Compare actual dyld-resolved slot against dlsym in owned helper before metadata/calls"
+      }
+    ],
+    "source_only": true,
+    "ordinary_service_factory_invoked": false,
+    "scope": "Current raw constructor and one-way lower XPC transport only; no hostToSim or outer service construction"
+  },
+  "selected_callback_source": [
+    {
+      "offset": "0x71f0",
+      "bytes": 132,
+      "sha256": "91a665816f3262f8381bc88652c6380e36322a23c1f9ce543ce2cb91bd7bd276"
+    },
+    {
+      "offset": "0x7274",
+      "bytes": 1588,
+      "sha256": "a8f8cd2813c5add20541ee368a988a8989423f7045115300c4f1177c265d219a"
+    },
+    {
+      "offset": "0xb99c",
+      "bytes": 8,
+      "sha256": "60511d65cf26ba0d44e285a886437d72950087bb5ec648edee1e67fb53915e06"
+    },
+    {
+      "offset": "0x7354",
+      "bytes": 4,
+      "sha256": "5b16306bbee695fcf348278768caaab0be1413f6191c6da4ab3c4ac23e5ae741"
+    }
+  ],
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "fixture_sha256": {
+    "expected-snapshot.bin": "644ef99b99570b3c0fbc258cc8da935a30e5cc3b18d7c853d6c89d8d46031ba2",
+    "expected-output.rgba": "c08f4b7f1995497902d5d75bec672f684ebb582ab7539b83f81effc144fb2e49"
+  },
+  "ingress-debugger": {
+    "debugger_pid": 50943,
+    "returncode": 0,
+    "owned_debugger_waited": true
+  },
+  "ingress": {
+    "events": [
+      {
+        "kind": "block-entry",
+        "phase": 1,
+        "offset": 29168,
+        "actual_block_copy_accepted": true
+      },
+      {
+        "kind": "swift-entry",
+        "phase": 1,
+        "offset": 29300,
+        "public_xpc_type": "dictionary"
+      },
+      {
+        "kind": "weak-owner-check",
+        "phase": 1,
+        "offset": 29524,
+        "owner_nonzero": true
+      },
+      {
+        "kind": "block-entry",
+        "phase": 2,
+        "offset": 29168
+      },
+      {
+        "kind": "swift-entry",
+        "phase": 2,
+        "offset": 29300,
+        "public_xpc_type": "error"
+      },
+      {
+        "kind": "weak-owner-check",
+        "phase": 2,
+        "offset": 29524,
+        "owner_nonzero": true
+      },
+      {
+        "kind": "block-entry",
+        "phase": 3,
+        "offset": 29168
+      },
+      {
+        "kind": "swift-entry",
+        "phase": 3,
+        "offset": 29300,
+        "public_xpc_type": "error"
+      },
+      {
+        "kind": "weak-owner-check",
+        "phase": 3,
+        "offset": 29524,
+        "owner_nonzero": false
+      },
+      {
+        "kind": "block-entry",
+        "phase": 4,
+        "offset": 29168
+      },
+      {
+        "kind": "swift-entry",
+        "phase": 4,
+        "offset": 29300,
+        "public_xpc_type": "dictionary"
+      },
+      {
+        "kind": "weak-owner-check",
+        "phase": 4,
+        "offset": 29524,
+        "owner_nonzero": false
+      }
+    ],
+    "ready": true,
+    "error": null,
+    "pid": 50958,
+    "services_uuid": "72aa1cfd473a3cb8beaa1e3b28096636",
+    "process_state_before_finish": 10,
+    "breakpoints": [
+      {
+        "id": 1,
+        "hits": 1,
+        "locations": 1
+      },
+      {
+        "id": 2,
+        "hits": 4,
+        "locations": 1
+      },
+      {
+        "id": 3,
+        "hits": 4,
+        "locations": 1
+      },
+      {
+        "id": 4,
+        "hits": 4,
+        "locations": 1
+      }
+    ],
+    "exit_status": 0,
+    "helper_events": [
+      {
+        "class_size": 112,
+        "event": "native-initialized",
+        "real_raw_constructor": true,
+        "uv_dictionary_initializer_offset": 6332
+      },
+      {
+        "event": "native-activated"
+      },
+      {
+        "event": "native-send-returned"
+      },
+      {
+        "event": "dictionary-callback-queue-barrier"
+      },
+      {
+        "event": "error-callback-queue-barrier"
+      },
+      {
+        "event": "native-cleaned",
+        "native_object_weak_zero": true,
+        "sdk_cancel_calls": 3
+      },
+      {
+        "event": "direct-late-returned",
+        "native_object_weak_zero": true,
+        "original_block_copy_calls": 1,
+        "original_block_release_calls": 1
+      },
+      {
+        "event": "completed",
+        "native_receiver_delivery_verified": false,
+        "native_receiver_stays_nil": true,
+        "swiftui_rendering_verified": false
+      }
+    ]
+  },
+  "direct_late_native_weak_zero_branch_verified": true,
+  "observed_native_block_entries": 4,
+  "observed_native_swift_entries": 4,
+  "synchronous_callback_queue_boundaries": 2,
+  "bad-uuid-debugger": {
+    "debugger_pid": 50965,
+    "returncode": 0,
+    "owned_debugger_waited": true
+  },
+  "bad-uuid": {
+    "events": [],
+    "ready": false,
+    "error": null,
+    "pid": 50967,
+    "process_state_before_finish": 10,
+    "breakpoints": [
+      {
+        "id": 1,
+        "hits": 0,
+        "locations": 1
+      }
+    ],
+    "exit_status": 65,
+    "helper_events": [
+      {
+        "event": "rejected",
+        "native_transport_invoked": false,
+        "reason": "loaded-services-uuid",
+        "type_metadata_queried": false
+      }
+    ]
+  },
+  "registered_native_receiver_verified": false,
+  "swiftui_rendering_verified": false
+}

@@ -21143,5 +21143,22 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Acquire real typed native receiver setter or genuine outer context; no receiver field patch/fake service. Nil-receiver ingress gate is complete; do not repeat failed interposition or these callbacks unchanged. Xcode launch exception pending."
+  },
+  "canvas_27_native_late_callback_checkpoint": {
+    "at": "2026-12-05T08:36:55.490015+00:00",
+    "evidence": "research/evidence/canvas-native-late-callback-2026-12-05",
+    "classification": "Actual private retained Block direct-call weak-owner suppression; nil receiver",
+    "live_weak_result_nonzero": true,
+    "post_owner_release_direct_call_weak_result_zero": true,
+    "actual_block_copy_calls": 1,
+    "original_block_release_calls": 1,
+    "native_block_swift_weak_check_entries_each": 4,
+    "wrong_uuid_private_entries": 0,
+    "naturally_late_xpc_delivery_verified": false,
+    "registered_receiver_verified": false,
+    "captured_context_destruction_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine typed native receiver construction/registration remains unresolved; no fake contexts or unchanged callback reruns."
   }
 }

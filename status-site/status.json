@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T07:47:25.885221+00:00",
+  "updated_at": "2026-12-05T08:36:55.490015+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas first: owned debugger directly observes current native XPC Block and Swift event callbacks for a dictionary and errors, with nil receiver. Callback queue-return boundaries, weak cleanup and wrong-UUID controls pass. Registered native receiver/frame publication, live SwiftUI and Apple SwiftUI/WASM remain unverified.",
+  "current_focus": "Actual Xcode Canvas first: retained native callback directly exercised after measured owner release; live and nil native weak-load results observed. Genuine receiver registration/frame publication and Apple SwiftUI/WASM remain unresolved.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native callback weak-owner suppression exercised",
+      "detail": "Actual retained native Block invoked after native weak-zero: Block\u2192Swift\u2192nil weak-load branch, normal return, one copy/release. Live-owner positive and wrongUUID controls pass. Direct invocation only; no naturally late IPC, registered receiver, context retirement or SwiftUI claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Actual native XPC callback entries observed",
@@ -1329,5 +1334,22 @@
     "swiftui_rendering_verified": false,
     "portable_apple_swiftui_verified": false,
     "next": "Acquire real typed native receiver setter or genuine outer context; no receiver field patch/fake service. Nil-receiver ingress gate is complete; do not repeat failed interposition or these callbacks unchanged. Xcode launch exception pending."
+  },
+  "canvas_27_native_late_callback_checkpoint": {
+    "at": "2026-12-05T08:36:55.490015+00:00",
+    "evidence": "research/evidence/canvas-native-late-callback-2026-12-05",
+    "classification": "Actual private retained Block direct-call weak-owner suppression; nil receiver",
+    "live_weak_result_nonzero": true,
+    "post_owner_release_direct_call_weak_result_zero": true,
+    "actual_block_copy_calls": 1,
+    "original_block_release_calls": 1,
+    "native_block_swift_weak_check_entries_each": 4,
+    "wrong_uuid_private_entries": 0,
+    "naturally_late_xpc_delivery_verified": false,
+    "registered_receiver_verified": false,
+    "captured_context_destruction_verified": false,
+    "swiftui_rendering_verified": false,
+    "portable_apple_swiftui_verified": false,
+    "next": "Genuine typed native receiver construction/registration remains unresolved; no fake contexts or unchanged callback reruns."
   }
 }
