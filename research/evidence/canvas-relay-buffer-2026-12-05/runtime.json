@@ -1,0 +1,130 @@
+{
+  "state": "passed",
+  "image_sha256": {
+    "PreviewsMessagingHost": "a3ca9d560e6a6ea06e6454a1c4f2812c7a23f474991a0caf811030f40b11a8e0",
+    "PreviewsPlatforms": "13eb432339ee98ee90fd3bf0d98c340cd4e369f2cdf3953ac93bd974f2c1f077",
+    "PreviewsFoundationHost": "80b34abeda06c019dcba8c7d89d0c6e10cd33092c549e9148df4027f4dcabb9c"
+  },
+  "native_buffer_contract_verified": true,
+  "live_canvas_verified": false,
+  "source_sha256": {
+    "tools/re/native-canvas-receiver-qualification/metadata.swift": "216dbff27aa108ae0252942b3a3dbb9224734254855d017b511651ec9437779f",
+    "tools/re/native-canvas-relay-contract/field.swift": "f4a8e35d96a51d8a6035f114afe51a8896f800af01278780c0dc863439bde588",
+    "tools/re/native-canvas-relay-contract/carrier.m": "f0775fe3641df497e99af65b660d3541478f0551a503e6342917863b298fe609",
+    "tools/re/native-canvas-runtime/identity.c": "588f67f332351b4c4fba9ff5a8de4eec5c806db81273319e90162a3618c1d0ab",
+    "tools/re/native-canvas-qualification/identity.h": "3d0096185994122a7cb2cf5adddd2230ff37a35cf0b3f69a41e18e84c9bb39a5",
+    "tools/re/native-canvas-relay-buffer/buffer.swift": "c736b5d84d908d4a3007ffde063f6143c785bf110555c6fc90bdf3ee06df3c47",
+    "tools/re/native-canvas-relay-buffer/buffer.c": "0ea42b93dabefa4a1be8492039c5a7915d3ac3f35224198617d5c802f3754de6",
+    "tools/re/native-canvas-relay-buffer/buffer.s": "c5a97e26f9c867ac4424c054a47c6ee549956dd55c117b0e57ee8b85d76d2395",
+    "tools/re/native-canvas-relay-buffer/buffer.h": "5b0edc3232e10d280d8d3ca499b446bc65c4acff883154b75ca3433c9c8657ec",
+    "tools/re/native-canvas-relay-buffer/run.py": "cffe13f5c693ef801ea64f1076adee3cbf264f7a089ac8694bcc7c398422fdcd",
+    "tools/re/native-canvas-relay-buffer/README.md": "6ec463d2dc36963efe91c732c4ce0e8a47ed0f54b9ec973e096ef845456a5d9a"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "deployment_target": "arm64-apple-macos27.0",
+  "acquisition": {
+    "pid": 38637,
+    "returncode": 0,
+    "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"accepted\":true,\"callback_count\":1,\"carrier_weak_zero\":true,\"case\":\"dictionary\",\"copy_live_after_creator_and_receive_call\":true,\"dictionary\":{\"geometry\":{\"height\":1,\"width\":2},\"items\":[\"alpha\",\"beta\"],\"number\":7,\"owned\":\"native-buffer\",\"payload_hex\":\"410042ff\"},\"event\":\"buffer-parsed\",\"native_copy_destructions\":1,\"native_error_releases\":0,\"owned_copy_present_after_release\":false}\n{\"accepted\":false,\"callback_count\":2,\"carrier_weak_zero\":true,\"case\":\"malformed-bytes\",\"copy_live_after_creator_and_receive_call\":true,\"dictionary\":{},\"event\":\"buffer-parsed\",\"native_copy_destructions\":2,\"native_error_releases\":1,\"owned_copy_present_after_release\":false}\n{\"accepted\":false,\"callback_count\":3,\"carrier_weak_zero\":true,\"case\":\"array-root\",\"copy_live_after_creator_and_receive_call\":true,\"dictionary\":{},\"event\":\"buffer-parsed\",\"native_copy_destructions\":3,\"native_error_releases\":2,\"owned_copy_present_after_release\":false}\n{\"event\":\"buffer-completed\",\"live_canvas_verified\":false,\"native_captures\":3,\"native_copy_destructions\":3,\"native_errors_released\":2,\"native_parses\":3,\"owned_copy_present\":false,\"parse_successes\":1,\"stream_byte_parity_verified\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "events": [
+    {
+      "loaded_uuids": {
+        "PreviewsMessagingHost": "9bfdeacec3883b08ab57650ea386b508",
+        "PreviewsPlatforms": "1b5d3d7d72f23dd8a31956d989c4bf0d"
+      },
+      "receiver_alignment": 8,
+      "receiver_methods_invoked": false,
+      "receiver_size": 16,
+      "receiver_storage_initialized": false,
+      "receiver_stride": 16,
+      "receiver_witness_offsets": [
+        "b8918",
+        "d780",
+        "d790"
+      ],
+      "relay_field_offset": 0,
+      "scope": "Native metadata/conformance qualification only; no message delivery or live Canvas",
+      "state": "passed"
+    },
+    {
+      "event": "relay-field-contract",
+      "field": "messageRelay",
+      "field_offset": 0,
+      "receive_invoked": false,
+      "receiver_storage_initialized": false,
+      "resolved_type": "@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()",
+      "scope": "Native metadata field resolution only; no callback argument copy or delivery",
+      "symbolic_name_bytes": 18
+    },
+    {
+      "accepted": true,
+      "callback_count": 1,
+      "carrier_weak_zero": true,
+      "case": "dictionary",
+      "copy_live_after_creator_and_receive_call": true,
+      "dictionary": {
+        "geometry": {
+          "height": 1,
+          "width": 2
+        },
+        "items": [
+          "alpha",
+          "beta"
+        ],
+        "number": 7,
+        "owned": "native-buffer",
+        "payload_hex": "410042ff"
+      },
+      "event": "buffer-parsed",
+      "native_copy_destructions": 1,
+      "native_error_releases": 0,
+      "owned_copy_present_after_release": false
+    },
+    {
+      "accepted": false,
+      "callback_count": 2,
+      "carrier_weak_zero": true,
+      "case": "malformed-bytes",
+      "copy_live_after_creator_and_receive_call": true,
+      "dictionary": {},
+      "event": "buffer-parsed",
+      "native_copy_destructions": 2,
+      "native_error_releases": 1,
+      "owned_copy_present_after_release": false
+    },
+    {
+      "accepted": false,
+      "callback_count": 3,
+      "carrier_weak_zero": true,
+      "case": "array-root",
+      "copy_live_after_creator_and_receive_call": true,
+      "dictionary": {},
+      "event": "buffer-parsed",
+      "native_copy_destructions": 3,
+      "native_error_releases": 2,
+      "owned_copy_present_after_release": false
+    },
+    {
+      "event": "buffer-completed",
+      "live_canvas_verified": false,
+      "native_captures": 3,
+      "native_copy_destructions": 3,
+      "native_errors_released": 2,
+      "native_parses": 3,
+      "owned_copy_present": false,
+      "parse_successes": 1,
+      "stream_byte_parity_verified": false
+    }
+  ],
+  "wrong_relay_type_control": {
+    "pid": 38639,
+    "returncode": 65,
+    "stdout": "{\"loaded_uuids\":{\"PreviewsMessagingHost\":\"9bfdeacec3883b08ab57650ea386b508\",\"PreviewsPlatforms\":\"1b5d3d7d72f23dd8a31956d989c4bf0d\"},\"receiver_alignment\":8,\"receiver_methods_invoked\":false,\"receiver_size\":16,\"receiver_storage_initialized\":false,\"receiver_stride\":16,\"receiver_witness_offsets\":[\"b8918\",\"d780\",\"d790\"],\"relay_field_offset\":0,\"scope\":\"Native metadata\\/conformance qualification only; no message delivery or live Canvas\",\"state\":\"passed\"}\n{\"event\":\"relay-field-contract\",\"field\":\"messageRelay\",\"field_offset\":0,\"receive_invoked\":false,\"receiver_storage_initialized\":false,\"resolved_type\":\"@Sendable (PreviewsMessagingHost.LazyPropertyList, Swift.Optional<PreviewsMessagingHost.TransportReply>) -> ()\",\"scope\":\"Native metadata field resolution only; no callback argument copy or delivery\",\"symbolic_name_bytes\":18}\n{\"event\":\"rejected\",\"reason\":\"relay callable contract\",\"receive_invoked\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  }
+}

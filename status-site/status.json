@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:12:56.358704+00:00",
+  "updated_at": "2026-12-05T01:26:47.326774+00:00",
   "repository": "https://github.com/aspauldingcode/xcpreviewer-rs",
   "title": "Xcode Canvas recovery",
-  "current_focus": "Actual Xcode Canvas: exact relay field type qualified; three current one-way receives complete through a no-copy C scalar observer. Payload copy/parsing, frame association and live SwiftUI remain unverified; prior Swift adapter failures remain unresolved.",
+  "current_focus": "Actual Xcode Canvas: native-owned callback buffers now survive creator/receive/carrier scopes and pass complete dictionary parsing plus two native throw controls. Copy destruction and error releases execute; live frame association, SwiftUI rendering and portable Apple runtime remain open.",
   "milestones": [
     {
       "number": 1,
@@ -121,6 +121,11 @@
     ]
   },
   "recent": [
+    {
+      "date": "2026-12-05",
+      "title": "Native relay buffer and parser controls pass",
+      "detail": "Three native buffer copies survive receive/carrier scopes; full dictionary semantic equality and malformed/array native throws pass. Three native copy destructions, two error releases and helper preflight rejection complete. No live IPC/frame/SwiftUI or portable Apple runtime claim."
+    },
     {
       "date": "2026-12-05",
       "title": "Actual receiver scalar callbacks complete",
@@ -1164,5 +1169,21 @@
     "native_lazy_parse_verified": false,
     "live_canvas_verified": false,
     "next": "Guarded native-owned payload buffer and parser boundary; do not revive failed Swift generic adapters. Xcode launch exception pending."
+  },
+  "canvas_27_relay_buffer_checkpoint": {
+    "at": "2026-12-05T01:26:47.326774+00:00",
+    "evidence": "research/evidence/canvas-relay-buffer-2026-12-05",
+    "state": "Native-owned relay buffer/parser controls pass",
+    "native_captures": 3,
+    "native_lazy_getter_calls": 3,
+    "complete_dictionary_successes": 1,
+    "native_throw_controls": 2,
+    "native_error_releases": 2,
+    "native_copy_destructions": 3,
+    "carrier_weak_scope_controls": 3,
+    "helper_negative_controls": 1,
+    "stream_byte_parity_verified": false,
+    "live_canvas_verified": false,
+    "next": "Qualify two-way reply/context lifetime or actual frame/identifier consumer; no repetition of scalar/copy/parser gates. Xcode launch exception pending."
   }
 }
