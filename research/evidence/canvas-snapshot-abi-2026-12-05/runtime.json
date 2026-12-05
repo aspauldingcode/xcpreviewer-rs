@@ -1,0 +1,34 @@
+{
+  "state": "passed",
+  "private_snapshot_invoked": false,
+  "deployment_target": "arm64-apple-macos27.0",
+  "source_sha256": {
+    "run.py": "ecaa88558e2cfda2010e74bbf7efee51b329028a623bc9bbed79e5b3c6c25d83",
+    "Control.swift": "0f9e489cf753cbbc08863b4cad74adcb67d4eeefefb40b0c19bcf76903bb0e36",
+    "bridge.h": "6b794600c5e162b9ab6cca7160e97305764e164ee34bc0add071ae2744ef24c6",
+    "bridge.s": "3fc595be25f3ea2f6a4cb404d14831c5ceed1aa5532b60e3636734ca73de008c",
+    "Invoke.swift": "ec69bc776db36a554dcae7e031dc0b9aa98a707f0168399978287b9a00f0052a",
+    "README.md": "d6da4e0fa4ed906e7806af4695241b70efe63845a78b57806f29080869a72bdc",
+    "bridge.c": "8492ad0e51894af7e89d15cf173f9c699ad56b892e716093af933e371ca9a766",
+    "Main.swift": "85a1a8ce74a9dc24b743efc5d4a03059b615b19b7eac15f1414914c8c0836ba4"
+  },
+  "controller_lock_acquired": true,
+  "sdk": "27.2",
+  "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+  "original_compiler_ir_sha256": "5bc8ff27872e10b82b751659309a7e55f6ef03aef7a4e730a2e282b7d4dcd1e8",
+  "acquisition": {
+    "pid": 59961,
+    "returncode": 0,
+    "stdout": "{\"context_size\":96,\"event\":\"descriptor-qualified\",\"private_snapshot_invoked\":false,\"thin_function_bytes\":8}\n{\"descriptor_closed\":true,\"descriptor_closes\":1,\"event\":\"original-control\",\"expected_error\":false,\"image\":true,\"mode\":0,\"nil\":false,\"private_snapshot_invoked\":false,\"token_deinits\":1,\"token_weak_zero\":true}\n{\"descriptor_closed\":true,\"descriptor_closes\":2,\"event\":\"original-control\",\"expected_error\":false,\"image\":false,\"mode\":1,\"nil\":true,\"private_snapshot_invoked\":false,\"token_deinits\":2,\"token_weak_zero\":true}\n{\"descriptor_closed\":true,\"descriptor_closes\":3,\"event\":\"original-control\",\"expected_error\":true,\"image\":false,\"mode\":2,\"nil\":false,\"private_snapshot_invoked\":false,\"token_deinits\":3,\"token_weak_zero\":true}\n{\"event\":\"completed\",\"original_async_cases\":3,\"private_snapshot_invoked\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "entry_mismatch": {
+    "pid": 59963,
+    "returncode": 65,
+    "stdout": "{\"event\":\"expected-entry-rejected\",\"private_snapshot_invoked\":false}\n",
+    "stderr": "",
+    "owned_child_waited": true
+  },
+  "original_async_adapter_verified": true
+}
